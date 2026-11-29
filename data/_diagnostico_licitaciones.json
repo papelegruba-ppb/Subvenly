@@ -1,14 +1,30 @@
 {
- "fecha": "2026-11-28",
+ "fecha": "2026-11-29",
  "ficheros": 2,
- "encontradas": 0,
- "guardadas": 2224,
- "fuentes_correctas": [
+ "encontradas": 35,
+ "guardadas": 2233,
+ "fuentes_correctas": [],
+ "fuentes_parciales": [
   "perfiles",
   "agregadas"
  ],
- "fuentes_parciales": [],
  "errores": [],
- "estado": "completa",
- "ejemplo": null
+ "estado": "parcial",
+ "ejemplo": {
+  "id": "CONT/0053/2026",
+  "titulo": "Seguro de Vehículos Municipales 2027-2028",
+  "organo": "Junta de Gobierno del Ayuntamiento de Mula",
+  "territorio": "Murcia",
+  "nuts": "ES620",
+  "tipo": "Otros",
+  "cpv": "66514110",
+  "presupuesto": 53028,
+  "cierre": "2026-12-15",
+  "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=URPotTyOXL22gkLQ8TeYKA%3D%3D",
+  "visto": "2026-11-29",
+  "actualizada": "2026-11-28",
+  "feed": "perfiles",
+  "estadoEnCaptura": "PUB",
+  "fuente": "contrataciondelestado.es"
+ }
 }

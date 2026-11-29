@@ -1,12 +1,12 @@
 {
- "fecha": "2026-11-28",
- "recibidas": 2301,
- "relevantes": 1885,
+ "fecha": "2026-11-29",
+ "recibidas": 2166,
+ "relevantes": 1659,
  "detalles_pedidos": 100,
  "detalle_funciona": true,
  "estado": "correcta",
- "retroceso_desde": "2026-10-26",
- "retroceso_hasta": "2026-11-01",
+ "retroceso_desde": "2026-10-19",
+ "retroceso_hasta": "2026-10-25",
  "error_retroceso": "",
  "claves_primer_elemento": [
   "codigoInvente",
