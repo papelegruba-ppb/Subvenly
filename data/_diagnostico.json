@@ -1,12 +1,12 @@
 {
- "fecha": "2026-11-29",
- "recibidas": 2166,
- "relevantes": 1659,
+ "fecha": "2026-11-30",
+ "recibidas": 1474,
+ "relevantes": 1097,
  "detalles_pedidos": 100,
  "detalle_funciona": true,
  "estado": "correcta",
- "retroceso_desde": "2026-10-19",
- "retroceso_hasta": "2026-10-25",
+ "retroceso_desde": "2026-10-12",
+ "retroceso_hasta": "2026-10-18",
  "error_retroceso": "",
  "claves_primer_elemento": [
   "codigoInvente",
@@ -21,15 +21,15 @@
   "numeroConvocatoria"
  ],
  "ejemplo": {
-  "id": 1146965,
+  "id": 1146981,
   "mrr": false,
-  "numeroConvocatoria": "945404",
-  "descripcion": "CONVOCATORIA PARA LA CONCESIÓN DE SUBVENCIONES DE AYUDA A LA MATERNIDAD 2026 EN EL MUNICIPIO DE MOROS (Zaragoza",
+  "numeroConvocatoria": "945420",
+  "descripcion": "Convocatoria de ayudas de matrícula en estudios de doctorado de la Universidad de Murcia para el curso académico 2026/2027.",
   "descripcionLeng": null,
-  "fechaRecepcion": "2026-11-27",
-  "nivel1": "LOCAL",
-  "nivel2": "MOROS",
-  "nivel3": "AYUNTAMIENTO DE MOROS",
-  "codigoInvente": null
+  "fechaRecepcion": "2026-11-29",
+  "nivel1": "OTROS",
+  "nivel2": "UNIVERSIDAD DE MURCIA",
+  "nivel3": null,
+  "codigoInvente": "INV00005346"
  }
 }

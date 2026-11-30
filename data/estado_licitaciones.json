@@ -1,14 +1,14 @@
 {
- "ultima": "2026-11-29",
+ "ultima": "2026-11-30",
  "fuentes": [],
  "feeds": {
   "perfiles": {
    "corte": "2026-11-27",
-   "next": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261128_200244.atom"
+   "next": "https://contrataciondelestado.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_20261127_201859.atom"
   },
   "agregadas": {
    "corte": "2026-11-27",
-   "next": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261128_030105.atom"
+   "next": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261128_030105_1.atom"
   }
  }
 }
