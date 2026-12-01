@@ -3164,5 +3164,46 @@
     "categoria": "Violencia machista y protección",
     "perfil": "personal",
     "estadoManual": "Verificado en el portal del Departament d'Igualtat i Feminisme el 17/11/2026."
+  },
+  {
+    "id": 81,
+    "tipo": "Subvención",
+    "titulo": "Ayudas municipales para la rehabilitación de viviendas y mejora energética · Barcelona 2026",
+    "organo": "Consorci de l'Habitatge de Barcelona · Ajuntament de Barcelona",
+    "ambito": "Barcelona ciudad",
+    "plazo": "Hasta el 31/12/2026 o hasta agotar el presupuesto disponible, lo que suceda antes",
+    "cierre": "2026-12-31",
+    "importe": "Hasta 6.000 € por programa y hasta 9.000 € si se solicitan ambos programas, según la información de la convocatoria",
+    "resumen": "Convocatoria municipal para mejorar las condiciones de las viviendas, impulsar la eficiencia energética y adaptar los espacios a las necesidades de las personas residentes. Incluye dos líneas o programas: actuaciones de rehabilitación y adaptación de la vivienda, y actuaciones de mejora de la eficiencia energética. La cuantía puede alcanzar 6.000 € por programa y 9.000 € si se solicitan ambos. El plazo termina el 31 de diciembre de 2026, salvo que se agote antes el presupuesto.",
+    "reqs": {},
+    "requisitos": [
+      "La ayuda se dirige a actuaciones de rehabilitación de viviendas situadas en Barcelona ciudad.",
+      "Se contemplan actuaciones para mejorar y adaptar la vivienda a las necesidades de las personas que viven en ella.",
+      "También se contemplan actuaciones de mejora de la eficiencia energética.",
+      "Pueden existir condiciones distintas según el programa, el tipo de inmueble, la persona solicitante y las obras previstas.",
+      "La convocatoria indica un importe de hasta 6.000 € por programa y hasta 9.000 € si se solicitan los dos.",
+      "Plazo de solicitud: hasta el 31/12/2026 o hasta agotar el presupuesto disponible.",
+      "IMPORTANTE: los requisitos concretos y la elegibilidad de cada obra deben confirmarse directamente antes de iniciar la solicitud."
+    ],
+    "docs": [
+      "Antes de preparar la solicitud, consulta directamente si la vivienda, la persona solicitante y las obras previstas cumplen los requisitos de la línea correspondiente.",
+      "Pregunta qué documentación técnica, presupuestos, autorizaciones y justificantes deben aportarse para el tipo de obra.",
+      "Para comprobar requisitos, importes aplicables y disponibilidad presupuestaria, contacta directamente en el 602 256 211."
+    ],
+    "eval": "No se debe dar por confirmado el derecho a la subvención únicamente con el test de Subvenly. La elegibilidad depende del programa concreto y de las características de la vivienda y de las obras. Para conocer las condiciones exactas, la documentación y si todavía queda presupuesto, contactar directamente en el 602 256 211. La información facilitada para esta ficha indica un máximo de 6.000 € por programa y 9.000 € si se solicitan ambos; confirmar la cuantía aplicable en la convocatoria oficial.",
+    "link": "https://www.barcelona.cat/habitatge/ca/ajuts-i-serveis/ajuts-la-rehabilitacio?field_estat%5B%5D=oberta",
+    "links": [
+      [
+        "Convocatoria y consulta oficial · Ayuntamiento de Barcelona",
+        "https://www.barcelona.cat/habitatge/ca/ajuts-i-serveis/ajuts-la-rehabilitacio?field_estat%5B%5D=oberta"
+      ],
+      [
+        "Consultar requisitos por teléfono · 602 256 211",
+        "tel:602256211"
+      ]
+    ],
+    "categoria": "Vivienda y rehabilitación",
+    "perfil": "personal",
+    "estadoManual": "Convocatoria indicada como abierta a 01/12/2026. Fecha límite 31/12/2026 o hasta agotar presupuesto; confirmar disponibilidad y requisitos con el organismo antes de solicitar."
   }
 ]
