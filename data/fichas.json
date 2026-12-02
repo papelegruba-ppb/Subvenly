@@ -3213,7 +3213,9 @@
     "estadoManual": "Convocatoria PREE cerrada. No presentar nuevas solicitudes; consultar PREE5000 u otras líneas vigentes.",
     "importe": "Según actuación y convocatoria histórica; consultar infografía y bases",
     "resumen": "Programa PREE para actuaciones de rehabilitación energética en edificios existentes, tanto residenciales como de otros usos. Incluía actuaciones sobre la envolvente térmica, instalaciones de calefacción, climatización, ventilación y agua caliente sanitaria, e iluminación. La convocatoria está cerrada y no admite nuevas solicitudes; se conserva como referencia para identificar programas relacionados y consultar ayudas alternativas actualmente vigentes.",
-    "reqs": {},
+    "reqs": {
+      "ccaa": "Cataluña"
+    },
     "requisitos": [
       "La convocatoria histórica se dirigía a actuaciones en edificios existentes, tanto edificios completos como determinadas actuaciones en viviendas o locales según las bases.",
       "Las actuaciones debían cumplir objetivos de mejora energética, incluyendo mejora de la calificación energética o condiciones equivalentes y reducción del consumo de energía final.",
