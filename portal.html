@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mis expedientes · Subvenly</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#faf9f6;color:#2d2d33;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px}
+h1{font-size:1.4rem}
+.card{background:#fff;border:1px solid #e6e4df;border-radius:12px;padding:16px;margin:12px 0}
+input,select,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #cfccc5;width:100%;box-sizing:border-box;margin:4px 0}
+button{background:#5b4b8a;color:#fff;border:0;cursor:pointer}
+button.sec{background:#fff;color:#5b4b8a;border:1px solid #5b4b8a}
+.doc{border-top:1px solid #eee;padding:10px 0}
+.oblig{color:#a33}
+.ok{color:#2a7a3f}
+.muted{color:#777;font-size:.9rem}
+.err{color:#a33}
+</style>
+</head>
+<body>
+<main>
+<h1>Mis expedientes</h1>
+<div id="login" class="card">
+  <p>Introduce tu correo y te enviaremos un código de 6 dígitos. No necesitas contraseña.</p>
+  <input id="correo" type="email" placeholder="tu@correo.com" autocomplete="email">
+  <button id="btnEnviar">Enviar código</button>
+  <div id="pasoCodigo" hidden>
+    <input id="codigo" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos">
+    <button id="btnVerificar">Entrar</button>
+  </div>
+  <p id="msgLogin" class="muted"></p>
+</div>
+<div id="app" hidden>
+  <p class="muted"><span id="quien"></span> · <a href="#" id="salir">Salir</a></p>
+  <div id="expedientes"></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const sb = supabase.createClient("https://aduahajtbztdcabelluo.supabase.co", "sb_publishable_NiPHzXN_UC0wLvo_7-RGGw_Patw6CEM");
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let email = "";
+
+$("btnEnviar").onclick = async () => {
+  email = $("correo").value.trim();
+  if (!email) return;
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  $("msgLogin").textContent = error ? "No se pudo enviar el código. Inténtalo de nuevo." : "Te hemos enviado un código a tu correo.";
+  if (!error) $("pasoCodigo").hidden = false;
+};
+$("btnVerificar").onclick = async () => {
+  const { error } = await sb.auth.verifyOtp({ email, token: $("codigo").value.trim(), type: "email" });
+  if (error) { $("msgLogin").textContent = "Código incorrecto o caducado."; return; }
+  arrancar();
+};
+$("salir").onclick = async e => { e.preventDefault(); await sb.auth.signOut(); location.reload(); };
+
+async function arrancar() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return;
+  $("login").hidden = true; $("app").hidden = false; $("quien").textContent = user.email;
+  await sb.rpc("reclamar_cliente");
+  await cargar();
+}
+
+async function cargar() {
+  const { data: exps, error } = await sb.from("expedientes")
+    .select("id, estado, servicio_codigo, servicios(nombre, documentos)")
+    .order("created_at", { ascending: false });
+  const cont = $("expedientes");
+  cont.innerHTML = "";
+  if (error) { cont.textContent = "Error al cargar tus expedientes."; return; }
+  if (!exps || !exps.length) { cont.innerHTML = '<p class="card">Aún no tienes expedientes. Solicítalo desde la web y te contactaremos.</p>'; return; }
+  for (const x of exps) await pintarExpediente(x, cont);
+}
+
+async function pintarExpediente(x, cont) {
+  const { data: subidos } = await sb.from("documentos").select("id, tipo, nombre_original, estado, descripcion").eq("expediente_id", x.id);
+  const docs = (x.servicios && x.servicios.documentos) || [];
+  const tiposSubidos = new Set((subidos || []).map(d => d.tipo));
+  const faltan = docs.filter(d => d.obligatorio && !tiposSubidos.has(d.tipo)).map(d => d.nombre);
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<h2 style="font-size:1.1rem;margin:0">${esc(x.servicios ? x.servicios.nombre : x.servicio_codigo)}</h2>
+    <p class="muted">Expediente ${esc(x.id)} · Estado: ${esc(x.estado)}</p>
+    <p class="${faltan.length ? "err" : "ok"}">${faltan.length ? "Faltan obligatorios: " + esc(faltan.join(", ")) : "Tienes todos los documentos obligatorios."}</p>`;
+  for (const d of docs) {
+    const bloque = document.createElement("div");
+    bloque.className = "doc";
+    const subidosTipo = (subidos || []).filter(s => s.tipo === d.tipo);
+    bloque.innerHTML = `<strong>${esc(d.nombre)}</strong> ${d.obligatorio ? '<span class="oblig">*</span>' : '<span class="muted">(opcional)</span>'}
+      ${subidosTipo.map(s => `<div class="muted">✓ ${esc(s.nombre_original)} · ${esc(s.estado)}</div>`).join("")}
+      ${d.tipo === "otro" ? '<input type="text" placeholder="Descripción del documento" class="desc">' : ""}
+      <input type="file" accept="application/pdf,image/*" class="file">
+      <button class="sec subir">Subir</button>`;
+    bloque.querySelector(".subir").onclick = () => subir(x.id, d, bloque);
+    card.appendChild(bloque);
+  }
+  cont.appendChild(card);
+}
+
+async function subir(expId, doc, bloque) {
+  const file = bloque.querySelector(".file").files[0];
+  if (!file) return alert("Elige un archivo.");
+  const desc = bloque.querySelector(".desc") ? bloque.querySelector(".desc").value.trim() : "";
+  if (doc.tipo === "otro" && !desc) return alert("Describe el documento.");
+  const limpio = file.name.replace(/[^\w.\-]/g, "_");
+  const path = `${expId}/${doc.tipo}/${Date.now()}_${limpio}`;
+  const up = await sb.storage.from("expedientes").upload(path, file, { contentType: file.type });
+  if (up.error) return alert("No se pudo subir el archivo.");
+  const ins = await sb.from("documentos").insert({ expediente_id: expId, tipo: doc.tipo, storage_path: path, nombre_original: file.name, descripcion: desc || null });
+  if (ins.error) return alert("El archivo se subió pero no se pudo registrar. Avísanos.");
+  cargar();
+}
+
+sb.auth.getSession().then(({ data }) => { if (data.session) arrancar(); });
+</script>
+</body>
+</html>
