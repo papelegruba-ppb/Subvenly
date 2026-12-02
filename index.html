@@ -439,14 +439,33 @@ function drawDlg(){var a=cur,tabs=document.getElementById("tabs"),pane=document.
     Object.keys(a.reqs).forEach(function(k){var r=el("div","q");r.appendChild(txt("span",QUESTIONS[k]));
       var im=impl(k),separaResidencia=a.perfil==="personal"&&["autonomo","ambos"].indexOf(A.perfil)>=0&&["ccaa","municipioBarcelona","municipioMadrid"].indexOf(k)>=0;if(separaResidencia){var v=valorAid(k,a);r.appendChild(el("span","meta",v===undefined?"Indica la ubicación de residencia en el test.":"→ "+(v==="si"?"Sí":"No")+" según tu residencia"))}else if(im!==undefined){r.appendChild(el("span","meta","→ "+(im==="si"?"Sí":"No")+" (según tus respuestas)"))}else r.appendChild(seg(k,function(){renderProfile();refrescar();drawDlg()}));pane.appendChild(r)});
     var e=evalAid(a),box=el("div","res "+LBL[e.s][1]);
-    var m=!Object.keys(a.reqs).length?"Esta línea no tiene requisitos de perfil en el test: la decide la entidad de crédito según tu proyecto y tu solvencia.":e.s==="si"?"Con tus respuestas, cumples los requisitos que hemos comprobado."
+    var m=!Object.keys(a.reqs).length?"Esta ayuda no tiene requisitos comprobables en el test. Revisa las bases oficiales y la convocatoria para saber si encajas.":e.s==="si"?"Con tus respuestas, cumples los requisitos que hemos comprobado."
       :e.s==="mid"?"Todavía no podemos decirlo. Falta confirmar: "+e.unk.map(function(k){return falta(k,a)}).join("; ")+"."
       :"Para encajar te falta: "+e.bad.map(function(k){return falta(k,a)}).join("; ")+".";
     if(s.k==="closed")m+=" Además, la convocatoria está cerrada ahora mismo.";
     box.appendChild(txt("strong",LBL[e.s][0]));box.appendChild(txt("p",m));pane.appendChild(box);
-    var r2=el("div","row"),c=el("a","btn","Escríbenos y lo revisamos");
-    c.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Consulta sobre: "+a.titulo)+"&body="+encodeURIComponent("Hola, quiero consultar: "+a.titulo+mailBody());r2.appendChild(c);
-    if(s.k==="closed")r2.appendChild(alertLink(a,"alt"));pane.appendChild(r2)}
+    var r2=el("div","row"),c=el("button","btn","Pedir gestión de esta ayuda");c.type="button";
+    var fx=el("div","gestion");fx.hidden=true;c.onclick=function(){fx.hidden=!fx.hidden};r2.appendChild(c);
+    gestionForm(a,fx,m);
+    if(s.k==="closed")r2.appendChild(alertLink(a,"alt"));pane.appendChild(r2);pane.appendChild(fx)}
+}
+function gestionForm(a,box,resumen){
+  box.appendChild(txt("h4","Pedir gestión"));
+  box.appendChild(txt("p","Déjanos tu nombre y teléfono y te contestamos con el encaje de tu caso. No necesitas registrarte. Tu consulta se envía por correo a Subvenly y no se guarda en la web."));
+  var f=el("form");
+  function campo(label,tipo,name,req){var w=el("label","campo");w.style.display="block";w.style.margin="8px 0";w.appendChild(txt("span",label+(req?" *":" (opcional)")));var i=el("input");i.type=tipo;i.name=name;i.style.width="100%";i.style.display="block";if(req)i.required=true;w.appendChild(i);return w}
+  f.appendChild(campo("Nombre","text","nombre",true));
+  f.appendChild(campo("Teléfono","tel","telefono",true));
+  f.appendChild(campo("Correo electrónico","email","correo",false));
+  var ck=el("label","campo");ck.style.display="block";ck.style.margin="8px 0";var cb=el("input");cb.type="checkbox";cb.name="consentimiento";cb.required=true;ck.appendChild(cb);ck.appendChild(txt("span"," Acepto que Subvenly use estos datos solo para responder a esta consulta."));f.appendChild(ck);
+  var go=el("button","btn","Enviar consulta");go.type="submit";f.appendChild(go);
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=new FormData(f);
+    var cuerpo="Nombre: "+d.get("nombre")+"\nTeléfono: "+d.get("telefono")+(d.get("correo")?"\nCorreo: "+d.get("correo"):"")+"\n\nAyuda: "+a.titulo+"\n\n"+(resumen||"")+mailBody();
+    location.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Gestión: "+a.titulo)+"&body="+encodeURIComponent(cuerpo);
+  });
+  box.appendChild(f);
 }
 document.getElementById("close").onclick=function(){document.getElementById("dlg").close()};
 document.getElementById("dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
