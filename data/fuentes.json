@@ -1824,6 +1824,66 @@
       "monitor": true,
       "nota": "Servicio gratuito de atención tecnológica, jurídica y psicológica especializada en violencias machistas digitales. Contacto publicado: 670 70 70 90 (WhatsApp o Telegram) y atencio.siedigital.igualtat@gencat.cat. Confirmar horarios y vías de atención en la página oficial.",
       "oficial": true
+    },
+    {
+      "id": "fundae-convocatorias",
+      "nombre": "FUNDAE · Convocatorias de subvenciones de formación para el empleo",
+      "ambito": "Estatal",
+      "categoria": "Formación y empleo (empresas)",
+      "url": "https://www.fundae.es/convocatorias",
+      "monitor": true,
+      "nota": "Subvenciones de formación para empresas y trabajadores; verificar convocatoria, plazo y entidad beneficiaria.",
+      "oficial": true
+    },
+    {
+      "id": "interior-siga-ayudas",
+      "nombre": "Ministerio del Interior · Ayudas y subvenciones por siniestro y catástrofe",
+      "ambito": "Estatal",
+      "categoria": "Emergencias y catástrofes",
+      "url": "https://sede.interior.gob.es/portal/sede/tramites?codAgrupacion=SIGAY",
+      "monitor": true,
+      "nota": "Catálogo de procedimientos; cada convocatoria tiene su propio código SIA y su plazo. No presentar como abierta sin convocatoria vigente.",
+      "oficial": true
+    },
+    {
+      "id": "transparencia-subvenciones",
+      "nombre": "Portal de Transparencia · Subvenciones (Administración General del Estado)",
+      "ambito": "Estatal",
+      "categoria": "Control y transparencia",
+      "url": "https://transparencia.gob.es/publicidad-activa/por-materias/tramites/subvenciones",
+      "monitor": true,
+      "nota": "Fuente de control y referencia sobre subvenciones de la AGE; la base de convocatorias es la BDNS.",
+      "oficial": true
+    },
+    {
+      "id": "oepm-ayudas",
+      "nombre": "OEPM · Solicitud de ayudas para patentes y modelos de utilidad",
+      "ambito": "Estatal",
+      "categoria": "Pymes, marcas y diseños",
+      "url": "https://tramites2.oepm.es/solicitudAyudas/",
+      "monitor": true,
+      "nota": "Ayudas para el fomento de solicitudes de patentes y modelos de utilidad (Orden ICT/677/2019); verificar convocatoria vigente.",
+      "oficial": true
+    },
+    {
+      "id": "gencat-treball-proyectes-singulars",
+      "nombre": "Generalitat · Subvenciones para Proyectos Singulares (SOC-SINGULARES)",
+      "ambito": "Cataluña",
+      "categoria": "Empleo y formación",
+      "url": "https://web.gencat.cat/es/seu-electronica/tramitacio/22607-subvencions-per-al-financament-dels-projectes-singulars/mod/6",
+      "monitor": true,
+      "nota": "Trámite de aportación de documentación; el texto cacheado muestra plazos de 2024. Distinguir convocatoria abierta de trámite de documentación de expedientes ya concedidos.",
+      "oficial": true
+    },
+    {
+      "id": "becas-educacion",
+      "nombre": "Ministerios de Educación y de Universidades · Becas y ayudas",
+      "ambito": "Estatal",
+      "categoria": "Educación y becas",
+      "url": "https://www.becaseducacion.gob.es/becas-y-ayudas.html",
+      "monitor": true,
+      "nota": "Beca general y ayudas de apoyo educativo por curso; el plazo se publica por curso académico.",
+      "oficial": true
     }
   ],
   "coberturaTerritorial": [
