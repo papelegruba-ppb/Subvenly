@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Subvenly</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#faf9f6;color:#2d2d33;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid #e6e4df;border-radius:12px;padding:14px;margin:10px 0}
+input,select,button{font:inherit;padding:9px;border-radius:8px;border:1px solid #cfccc5;width:100%;box-sizing:border-box;margin:4px 0}
+button{background:#5b4b8a;color:#fff;border:0;cursor:pointer;width:auto;padding:8px 12px}
+button.sec{background:#fff;color:#5b4b8a;border:1px solid #5b4b8a}
+.muted{color:#777;font-size:.9rem}
+.err{color:#a33}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Expedientes</h1>
+<div id="login" class="card">
+  <input id="correo" type="email" placeholder="Tu correo de administrador">
+  <button id="btnEnviar">Enviar código</button>
+  <div id="pasoCodigo" hidden>
+    <input id="codigo" inputmode="numeric" maxlength="6" placeholder="Código de 6 dígitos">
+    <button id="btnVerificar">Entrar</button>
+  </div>
+  <p id="msgLogin" class="muted"></p>
+</div>
+<div id="app" hidden>
+  <p class="muted"><span id="quien"></span> · <a href="#" id="salir">Salir</a></p>
+  <h2>Solicitudes nuevas</h2>
+  <div id="solicitudes"></div>
+  <h2>Expedientes</h2>
+  <div id="expedientes"></div>
+  <div id="detalle"></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const sb = supabase.createClient("https://aduahajtbztdcabelluo.supabase.co", "sb_publishable_NiPHzXN_UC0wLvo_7-RGGw_Patw6CEM");
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let email = "";
+
+$("btnEnviar").onclick = async () => {
+  email = $("correo").value.trim();
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+  $("msgLogin").textContent = error ? "No se pudo enviar el código." : "Código enviado.";
+  if (!error) $("pasoCodigo").hidden = false;
+};
+$("btnVerificar").onclick = async () => {
+  const { error } = await sb.auth.verifyOtp({ email, token: $("codigo").value.trim(), type: "email" });
+  if (error) { $("msgLogin").textContent = "Código incorrecto o caducado."; return; }
+  arrancar();
+};
+$("salir").onclick = async e => { e.preventDefault(); await sb.auth.signOut(); location.reload(); };
+
+async function arrancar() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return;
+  const { data: esAdmin } = await sb.from("admins").select("user_id").eq("user_id", user.id);
+  if (!esAdmin || !esAdmin.length) {
+    $("msgLogin").textContent = "Esta cuenta no es de administrador.";
+    $("msgLogin").className = "err";
+    await sb.auth.signOut();
+    return;
+  }
+  $("login").hidden = true; $("app").hidden = false; $("quien").textContent = user.email;
+  await cargarSolicitudes();
+  await cargarExpedientes();
+}
+
+async function cargarSolicitudes() {
+  const { data } = await sb.from("solicitudes").select("*").order("created_at", { ascending: false });
+  const cont = $("solicitudes"); cont.innerHTML = "";
+  if (!data || !data.length) { cont.innerHTML = '<p class="muted">No hay solicitudes.</p>'; return; }
+  const { data: servicios } = await sb.from("servicios").select("codigo, nombre");
+  for (const s of data) {
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<strong>${esc(s.nombre)}</strong> · ${esc(s.telefono)} · ${esc(s.correo || "sin correo")}
+      <div class="muted">${esc(s.ayuda || "")} ${esc(s.mensaje || "")}</div>
+      <div class="row"><select class="perfil"><option value="particular">Particular</option><option value="autonomo">Autónomo</option><option value="empresa">Empresa</option></select>
+      <select class="serv">${(servicios || []).map(x => `<option value="${esc(x.codigo)}" ${x.codigo === s.servicio_codigo ? "selected" : ""}>${esc(x.nombre)}</option>`).join("")}</select>
+      <button>Crear expediente</button></div>`;
+    c.querySelector("button").onclick = () => crearExpediente(s, c.querySelector(".perfil").value, c.querySelector(".serv").value);
+    cont.appendChild(c);
+  }
+}
+
+async function crearExpediente(s, perfil, servicio) {
+  if (!s.correo) return alert("La solicitud no tiene correo; el cliente necesita uno para entrar al portal.");
+  const { data: cli, error: e1 } = await sb.from("clientes").insert({ perfil, nombre: s.nombre, telefono: s.telefono, correo: s.correo }).select().single();
+  if (e1) return alert("No se pudo crear el cliente: " + e1.message);
+  const { error: e2 } = await sb.from("expedientes").insert({ cliente_id: cli.id, servicio_codigo: servicio });
+  if (e2) return alert("No se pudo crear el expediente: " + e2.message);
+  alert("Expediente creado. El cliente puede entrar en el portal con su correo.");
+  cargarExpedientes();
+}
+
+async function cargarExpedientes() {
+  const { data, error } = await sb.from("expedientes")
+    .select("id, estado, servicio_codigo, created_at, clientes(nombre, correo, telefono, perfil)")
+    .order("created_at", { ascending: false });
+  const cont = $("expedientes"); cont.innerHTML = "";
+  if (error) { cont.textContent = "Error al cargar."; return; }
+  if (!data || !data.length) { cont.innerHTML = '<p class="muted">No hay expedientes.</p>'; return; }
+  for (const x of data) {
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<div class="row"><strong>${esc(x.id)}</strong> · ${esc(x.servicio_codigo)} · ${esc(x.estado)}</div>
+      <div class="muted">${esc(x.clientes ? x.clientes.nombre : "")} (${esc(x.clientes ? x.clientes.perfil : "")}) · ${esc(x.clientes ? x.clientes.correo : "")} · ${esc(x.clientes ? x.clientes.telefono : "")}</div>
+      <button class="sec">Ver documentos</button>`;
+    c.querySelector("button").onclick = () => verDocumentos(x.id);
+    cont.appendChild(c);
+  }
+}
+
+async function verDocumentos(expId) {
+  const { data: docs } = await sb.from("documentos").select("*").eq("expediente_id", expId).order("created_at");
+  const det = $("detalle"); det.innerHTML = `<h2>Documentos de ${esc(expId)}</h2>`;
+  if (!docs || !docs.length) { det.innerHTML += '<p class="muted">Aún no hay documentos.</p>'; return; }
+  for (const d of docs) {
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<strong>${esc(d.tipo)}</strong> · ${esc(d.nombre_original)} · ${esc(d.created_at.slice(0,16).replace("T"," "))}
+      ${d.descripcion ? '<div class="muted">' + esc(d.descripcion) + "</div>" : ""}
+      <div class="row"><select class="estado"><option value="recibido">Recibido</option><option value="valido">Válido</option><option value="rechazado">Rechazado</option></select>
+      <button class="sec guardar">Guardar estado</button><button class="sec abrir">Abrir archivo</button></div>`;
+    c.querySelector(".estado").value = d.estado;
+    c.querySelector(".guardar").onclick = async () => {
+      const { error } = await sb.from("documentos").update({ estado: c.querySelector(".estado").value }).eq("id", d.id);
+      alert(error ? "No se pudo guardar." : "Estado guardado.");
+    };
+    c.querySelector(".abrir").onclick = async () => {
+      const { data: url, error } = await sb.storage.from("expedientes").createSignedUrl(d.storage_path, 300);
+      if (error) return alert("No se pudo abrir el archivo.");
+      window.open(url.signedUrl, "_blank", "noopener");
+    };
+    det.appendChild(c);
+  }
+}
+
+sb.auth.getSession().then(({ data }) => { if (data.session) arrancar(); });
+</script>
+</body>
+</html>
