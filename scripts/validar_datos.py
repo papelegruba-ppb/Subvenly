@@ -241,6 +241,11 @@ def main():
     exigir(prueba_rutas.returncode == 0,
            "Fallaron las pruebas de rutas del test: " + (prueba_rutas.stdout + prueba_rutas.stderr).strip())
     print(prueba_rutas.stdout.strip())
+    prueba_compatibilidad = subprocess.run(["node", str(ROOT / "scripts" / "test_compatibilidad.js")],
+                                          capture_output=True, text=True, cwd=ROOT)
+    exigir(prueba_compatibilidad.returncode == 0,
+           "Fallaron las pruebas de compatibilidad: " + (prueba_compatibilidad.stdout + prueba_compatibilidad.stderr).strip())
+    print(prueba_compatibilidad.stdout.strip())
     prueba_actualizadores = subprocess.run([sys.executable, str(ROOT / "scripts" / "test_actualizadores.py")],
                                            capture_output=True, text=True, cwd=ROOT)
     exigir(prueba_actualizadores.returncode == 0,
