@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
-if (/\b(?:localStorage|sessionStorage)\.(?:getItem|setItem)\s*\(/.test(html)) {
+if (/\b(?:localStorage|sessionStorage)\.(?:getItem|setItem)\s*\(/.test(html) || /\bLS\./.test(html)) {
   throw new Error("Las respuestas del test no deben leerse ni persistirse en el almacenamiento del navegador.");
 }
 if (!html.includes('localStorage.removeItem("ans_subvenly")') || !html.includes('sessionStorage.removeItem("ans_subvenly")')) {
@@ -35,10 +35,13 @@ const context = {
 };
 vm.createContext(context);
 context.fmt = value => String(value || "");
-vm.runInContext([activeFunction("estado"), activeFunction("evalAid"), activeFunction("ccaaDe"), activeFunction("encajeNov")].join("\n"), context);
+vm.runInContext([activeFunction("estado"), activeFunction("estadoNov"), activeFunction("evalAid"), activeFunction("ccaaDe"), activeFunction("encajeNov")].join("\n"), context);
 
 assertEqual(context.ccaaDe("COMUNIDAD FORAL DE NAVARRA"), "Navarra", "La comunidad foral de Navarra debe reconocerse por su nombre oficial");
 assertEqual(context.ccaaDe("Provincia de Madrid"), "", "No debe inferirse la comunidad autónoma por una coincidencia parcial");
+assertEqual(context.estadoNov({estadoConvocatoria:"Cerrada"}), "cerrada", "Una novedad marcada como cerrada debe ocultarse");
+assertEqual(context.estadoNov({estadoManual:"Fuera de plazo"}), "cerrada", "Una novedad fuera de plazo debe ocultarse");
+assertEqual(context.estadoNov({cierreFechaHora:"2000-01-01T00:00:00Z"}), "cerrada", "Una novedad con hora de cierre pasada debe ocultarse");
 function testAid(label, answerValues, aid, expected) {
   Object.keys(values).forEach(k => delete values[k]);
   Object.assign(values, answerValues);
