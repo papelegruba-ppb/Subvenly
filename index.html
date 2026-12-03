@@ -637,16 +637,19 @@ Object.assign(QUESTIONS,{
  municipioBarcelona:"¿Resides en Barcelona ciudad?",
  municipioMadrid:"¿Resides en Madrid ciudad?",
   municipioMadrid5:"¿Has estado empadronado/a en el municipio de Madrid durante los cinco años ininterrumpidos inmediatamente anteriores al nacimiento o adopción?",
+  nacimientoAlta:"Al inicio del descanso, ¿estarás trabajando o en una situación asimilada al alta a efectos de esta prestación (por ejemplo, cobrando el paro contributivo)?",
+  nacimientoSubsidio:"¿Cobras únicamente un subsidio asistencial del SEPE, y no la prestación contributiva por desempleo?",
+  nacimientoCotizacionMinima:"¿Cumples la cotización mínima según tu edad? (21-25 años: 90 días en los últimos 7 años o 180 en total; 26 o más: 180 días en los últimos 7 años o 360 en total). Si tienes menos de 21 años no se exige mínimo.",
  direccionIgual:"¿La dirección fiscal y la del negocio/actividad es la misma?",
  ccaaResidencia:"Comunidad autónoma de residencia:",
  provinciaResidencia:"Provincia de residencia:",
  municipioResidencia:"Municipio de residencia:"
 });
-Object.assign(DEP,{nacimientoFecha:"familia",menores:"familia",contratoAlquiler:"alquiler",empadronamiento:"alquiler",familiaMonoparental:"familia",familiaNumerosa:"familia",municipioMadrid5:"municipioMadrid"});
+Object.assign(DEP,{nacimientoFecha:"familia",menores:"familia",contratoAlquiler:"alquiler",empadronamiento:"alquiler",familiaMonoparental:"familia",familiaNumerosa:"familia",municipioMadrid5:"municipioMadrid",nacimientoSubsidio:"nacimientoAlta",nacimientoCotizacionMinima:"nacimientoSubsidio"});
 delete DEP.familiaMonoparental;delete DEP.familiaNumerosa;
 Object.assign(FALTA,{
  ccaa:"residir o desarrollar la actividad en la comunidad autónoma indicada",municipioBarcelona:"residir en Barcelona ciudad si la convocatoria lo exige",municipioMadrid:"residir en Madrid ciudad si la convocatoria lo exige",
- familia:"tener una situación familiar contemplada en las bases",nacimientoFecha:"cumplir el plazo correspondiente a la fecha del nacimiento/adopción",menores:"tener menores a cargo según las condiciones",alquiler:"tener gastos de alquiler subvencionables",edad:"cumplir el tramo de edad de la convocatoria",unidad:"cumplir los requisitos de la unidad de convivencia",ingresos:"cumplir los límites de ingresos",contratoAlquiler:"disponer del contrato exigido",empadronamiento:"cumplir el requisito de empadronamiento si lo exige la convocatoria",residenciaLegal:"cumplir los requisitos de residencia",familiaMonoparental:"tener reconocida la condición si se solicita ese supuesto",familiaNumerosa:"tener reconocida la condición si se solicita ese supuesto",social:"cumplir los requisitos de la prestación concreta",fiscal:"cumplir los requisitos fiscales del beneficio concreto",emergencias:"estar dentro del ámbito territorial y acreditar los daños personales o en la vivienda",emergenciasActividad:"estar dentro del ámbito territorial y acreditar los daños sufridos por el negocio o centro de actividad",transporte:"pertenecer al sector y cumplir las condiciones de la medida de combustible"
+ familia:"tener una situación familiar contemplada en las bases",nacimientoFecha:"cumplir el plazo correspondiente a la fecha del nacimiento/adopción",nacimientoRequisitos:"confirmar la situación de alta o asimilada y la cotización mínima según edad; si falta cotización, revisar el subsidio especial no contributivo",menores:"tener menores a cargo según las condiciones",alquiler:"tener gastos de alquiler subvencionables",edad:"cumplir el tramo de edad de la convocatoria",unidad:"cumplir los requisitos de la unidad de convivencia",ingresos:"cumplir los límites de ingresos",contratoAlquiler:"disponer del contrato exigido",empadronamiento:"cumplir el requisito de empadronamiento si lo exige la convocatoria",residenciaLegal:"cumplir los requisitos de residencia",familiaMonoparental:"tener reconocida la condición si se solicita ese supuesto",familiaNumerosa:"tener reconocida la condición si se solicita ese supuesto",social:"cumplir los requisitos de la prestación concreta",fiscal:"cumplir los requisitos fiscales del beneficio concreto",emergencias:"estar dentro del ámbito territorial y acreditar los daños personales o en la vivienda",emergenciasActividad:"estar dentro del ámbito territorial y acreditar los daños sufridos por el negocio o centro de actividad",transporte:"pertenecer al sector y cumplir las condiciones de la medida de combustible"
 });
 Object.assign(FALTA,{euskadiNatalidadRequisitos:"tener un hijo de 0 a 4 años, o de 4 a 7 años si es tercero/sucesivo o pertenece a familia monoparental oficial",andaluciaNatalidadRequisitos:"tener parto múltiple o nacimiento del tercer hijo/sucesivo con otro hijo menor de 3 años y cumplir límites de renta",catalunyaResidencia5:"acreditar 5 años de residencia legal en Cataluña, incluidos 2 inmediatamente anteriores",catalunyaRenta:"no superar el límite de renta de la unidad familiar aplicable en 2026",madridNatalidadRequisitos:"cumplir simultáneamente edad máxima, residencia de 5 años en los últimos 10, renta y supuesto de embarazo/nacimiento/adopción",galiciaBenvidaRequisitos:"residir en Galicia, cumplir el supuesto de gestación/nacimiento/adopción de 2026 y los límites de renta",asturiasNatalidadRequisitos:"cumplir periodo de nacimiento/adopción, 12 meses de residencia e ingresos máximos de la convocatoria",maternidadRequisitos:"tener un hijo menor de 3 años y cumplir una de las vías de alta/cotización o prestación por desempleo previstas por la AEAT",familiaNumerosaRequisitos:"tener título oficial en vigor y cumplir los requisitos fiscales y de cotización, desempleo o pensión",perfilFiscalEligible:"estar buscando ayudas como persona particular, autónoma o en ambas situaciones",familiaCategoriaElegible:"tener título oficial de familia numerosa en vigor con categoría general o especial"});
 FALTA.bases="comprobar las bases oficiales completas, los requisitos que faltan y el estado vigente de la convocatoria";
@@ -657,6 +660,12 @@ function valorAid(k,a){
   if(k==="perfilFiscalEligible")return ["particular","autonomo","ambos"].indexOf(A.perfil)>=0?"si":"no";
   if(k==="residenciaLegal"&&A.nacionalidad==="espanola")return "no_aplica";
   if(k==="municipioMadrid5")return A.municipioMadrid5;
+  if(k==="nacimientoRequisitos"){
+   if(A.nacimientoAlta==="no"||A.nacimientoSubsidio==="si")return "no";
+   if(A.nacimientoAlta!=="si"||A.nacimientoSubsidio!=="no")return undefined;
+   if(Number(A.edad)<21)return "si";
+   return A.nacimientoCotizacionMinima==="si"?"si":undefined;
+  }
   if(k==="catalunyaResidencia5")return A.catalunyaResidencia5;
   if(k==="catalunyaRenta")return A.catalunyaRenta;
   if(k==="madridNatalidadRequisitos")return A.madridNatalidadEdad==="no"||A.madridNatalidadResidencia==="no"||A.madridNatalidadRenta==="no"||A.madridHijoMenor24==="no"?"no":[A.madridNatalidadEdad,A.madridNatalidadResidencia,A.madridNatalidadRenta,A.madridHijoMenor24].every(v=>v==="si")?"si":undefined;
@@ -702,6 +711,7 @@ function anadirRutaPersonal(l){
   l=l.concat(["#Nacimiento, adopción y crianza","familia","familiaEvento"]);
   if(A.familia==="si"&&A.familiaEvento){
    if(["primer_hijo","otro_hijo"].indexOf(A.familiaEvento)>=0)l.push("nacimientoFecha");
+   l=l.concat(["#Situación laboral para nacimiento y cuidado de menor","nacimientoAlta","nacimientoSubsidio","nacimientoCotizacionMinima"]);
    if(["otro_hijo","crianza"].indexOf(A.familiaEvento)>=0)l.push("menores");
    l=l.concat(["#Composición familiar y títulos","familiaComposicion","hijosTotal","hijosEdad","hijosDependencia","hijosDiscapacidad","progenitorDiscapacidad","partoMultiple","familiaNumerosa","familiaCategoria","familiaMonoparental","edad","unidad","ingresos","ingresosPorMiembro","menores14SinDni","tsiMenor","nacionalidad","residenciaLegal","unidadFamiliar"]);
    if(A.ccaa==="Cataluña")l=l.concat(["#Ayuda autonómica por nacimiento (Cataluña)","catalunyaResidencia5","catalunyaRenta"]);
@@ -786,6 +796,7 @@ function mostrar(k){
  if(k==="familia"&&A.situacionPersonal!=="familia"&&A.situacionPersonal!=="violencia")return false;
  if(k==="familiaEvento"&&(A.situacionPersonal!=="familia"||A.familia!=="si"))return false;
  if(k==="nacimientoFecha"&&(A.situacionPersonal!=="familia"||A.familia!=="si"||["primer_hijo","otro_hijo"].indexOf(A.familiaEvento)<0))return false;
+ if(k==="nacimientoCotizacionMinima"&&Number(A.edad)<21)return false;
  if(k==="menores"&&(A.situacionPersonal!=="familia"||A.familia!=="si"||["otro_hijo","crianza"].indexOf(A.familiaEvento)<0))return false;
  if(["familiaComposicion","hijosTotal","hijosEdad","hijosDependencia","hijosDiscapacidad","progenitorDiscapacidad","partoMultiple","familiaNumerosa","familiaMonoparental","ingresosPorMiembro","menores14SinDni"].indexOf(k)>=0&&(A.situacionPersonal!=="familia"||A.familia!=="si"||!A.familiaEvento))return false;
  if(k==="familiaCategoria"&&A.familiaNumerosa!=="si")return false;
