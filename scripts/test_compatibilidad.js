@@ -34,7 +34,8 @@ const context = {
   tiposBen: value => value && typeof value === "object" ? value : null
 };
 vm.createContext(context);
-vm.runInContext([activeFunction("evalAid"), activeFunction("ccaaDe"), activeFunction("encajeNov")].join("\n"), context);
+context.fmt = value => String(value || "");
+vm.runInContext([activeFunction("estado"), activeFunction("evalAid"), activeFunction("ccaaDe"), activeFunction("encajeNov")].join("\n"), context);
 
 assertEqual(context.ccaaDe("COMUNIDAD FORAL DE NAVARRA"), "Navarra", "La comunidad foral de Navarra debe reconocerse por su nombre oficial");
 assertEqual(context.ccaaDe("Provincia de Madrid"), "", "No debe inferirse la comunidad autónoma por una coincidencia parcial");
@@ -55,6 +56,7 @@ testAid("8. Valor numérico inferior al mínimo", {cotizados:"300"}, {reqs:{coti
 testAid("9. Ficha sin requisitos evaluables", {}, {reqs:{}}, "mid");
 testAid("10. Ficha pendiente de verificación", {alta:"si"}, {reqs:{alta:"si"},pend:true}, "mid");
 testAid("11. Beneficiarios sin verificar", {alta:"si"}, {beneficiarios:["por_verificar"],reqs:{alta:"si"}}, "mid");
+testAid("12. Convocatoria cerrada nunca puede encajar", {alta:"si"}, {cerrada:true,reqs:{alta:"si"}}, "no");
 
 function profile(overrides={}) {
   return Object.assign({perfil:"particular",particular:true,aut:false,soc:false,ccaa:"Cataluña",muni:"Barcelona",ccaaResidencia:"Cataluña",muniResidencia:"Barcelona"}, overrides);
@@ -88,4 +90,4 @@ novelty("19. Ayuda europea con beneficiarios compatibles",
 novelty("20. Ayuda europea sin beneficiarios identificados",
   {n1:"Unión Europea",n2:"Unión Europea",beneficiarios:""}, profile(), "mid");
 
-console.log("OK: 21 pruebas de compatibilidad (11 evalAid y 10 encajeNov).");
+console.log("OK: 22 pruebas de compatibilidad (12 evalAid y 10 encajeNov).");
