@@ -117,7 +117,7 @@ if (!html.includes('Buscaré coincidencias únicamente en las ayudas y subvencio
   throw new Error("El orientador debe filtrar el catálogo local de Subvenly");
 }
 const chatFn = activeFunction("initChatFilter");
-if (/fetch\\s*\\(|XMLHttpRequest|https?:\\/\\//i.test(chatFn)) {
+if (/fetch\s*\(|XMLHttpRequest|https?:\/\//i.test(chatFn)) {
   throw new Error("El orientador no debe realizar búsquedas externas");
 }
 console.log("OK: pruebas de compatibilidad, territorio, privacidad y orientador conversacional local.");
