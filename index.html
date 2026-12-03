@@ -109,6 +109,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .res{border-radius:12px;padding:12px 14px;margin-top:12px}
 .lead,.card p:not(.meta),.card li,.pane p,.pane li,.notice,.miss li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:520px){.lead,.card p:not(.meta),.card li,.pane p,.pane li,.notice,.miss li{text-align:left}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.chat-panel{margin:18px 0}.chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.chat-form .fld{min-width:0;margin:0}.chat-feedback{margin:10px 0 0;color:var(--mut);font-size:.9rem}
+@media(max-width:620px){.chat-form{grid-template-columns:1fr 1fr}.chat-form .fld{grid-column:1/-1}.chat-form button{width:100%}}
 </style>
 </head>
 <body>
@@ -125,6 +129,17 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
   <div class="section-tabs" role="tablist" aria-label="Tipo de oportunidades"><button type="button" id="tab-ayudas" aria-selected="true">Ayudas y subvenciones</button><button type="button" id="tab-licitaciones" aria-selected="false">Licitaciones</button></div>
   <div id="view-ayudas">
+  <section class="panel chat-panel" aria-labelledby="chat-title">
+    <h2 id="chat-title">Cuéntame qué necesitas</h2>
+    <p class="sub">Escribe tu situación con tus propias palabras. Buscaré coincidencias únicamente en las ayudas y subvenciones disponibles en Subvenly.</p>
+    <form id="chat-filter-form" class="chat-form">
+      <label class="sr-only" for="chat-filter-input">Describe qué ayuda necesitas</label>
+      <input id="chat-filter-input" class="fld" type="search" maxlength="240" placeholder="Ej. Soy autónomo y necesito contratar a una persona…" autocomplete="off">
+      <button class="btn" type="submit">Buscar en Subvenly</button>
+      <button class="btn alt" id="chat-filter-reset" type="button">Limpiar</button>
+    </form>
+    <p id="chat-filter-feedback" class="chat-feedback" role="status" aria-live="polite">No necesitas conocer el nombre de la ayuda. Cuéntanos qué quieres resolver.</p>
+  </section>
   <section class="panel" aria-labelledby="tt">
     <h2 id="tt">Cuéntame quién eres</h2>
     <p class="sub">Puedes contestar «No sé» o dejar preguntas en blanco. Responde solo a lo que sea necesario para encontrar ayudas que puedan encajar con tu situación.</p>
@@ -281,6 +296,7 @@ var AIDS=[],NOV={items:[]},LIC={items:[]},VIG={};
 
 // ===== LÓGICA =====
 var A={},VISTOS_FUENTES={},tipo="Todas",est="Todas",busquedaAyuda="",ambitoAyuda="",organoAyuda="",compatAyuda="",categoriaAyuda="";
+var chatTokens=[];
 // Las respuestas del test solo viven en memoria durante la sesión. Se eliminan
 // los datos heredados de versiones anteriores sin mostrarlos ni reutilizarlos.
 try{localStorage.removeItem("ans_subvenly")}catch(e){}
@@ -1038,8 +1054,9 @@ function renderList(){
   var pasaEstado=est==="Todas"||(est==="Cerradas"&&k==="closed")||(est==="Abiertas"&&(k==="open"||k==="perm"||k==="soon"))||(est==="Pendientes"&&k==="pending")||(est==="Por verificar"&&k==="verify");
   var texto=nrm([a.titulo,a.organo,a.ambito,a.tipo,a.categoria,a.resumen,a.importe,(a.requisitos||[]).join(" ")].join(" "));
   var pasaTexto=!qAyuda||texto.indexOf(qAyuda)>=0;
+  var pasaChat=!chatTokens.length||chatTokens.filter(function(term){return texto.indexOf(term)>=0}).length>=Math.max(1,Math.ceil(chatTokens.length*0.5));
   var pasaCompat=!compatAyuda||evalAid(a).s===compatAyuda;
-  return aplicaPerfil(a)&&(tipo==="Todas"||a.tipo===tipo)&&pasaEstado&&pasaTexto&&
+  return aplicaPerfil(a)&&(tipo==="Todas"||a.tipo===tipo)&&pasaEstado&&pasaTexto&&pasaChat&&
    (!categoriaAyuda||a.categoria===categoriaAyuda)&&(!ambitoAyuda||a.ambito===ambitoAyuda)&&
    (!organoAyuda||a.organo===organoAyuda)&&pasaCompat;
  }).map(function(a){return{a:a,e:evalAid(a)}});
@@ -1096,6 +1113,27 @@ function encajeNov(n,pf){
  else {var coincide=(pf.aut&&c.aut)||(pf.soc&&c.soc)||(pf.particular&&c.persona);if(!coincide){if(pf.perfil==="particular"&&!c.persona)unk=true;else if(pf.aut||pf.soc)bad=true;else unk=true;why.push("comprueba los beneficiarios exactos")}}
  return{s:bad?"no":unk?"mid":"si",why:why};
 }
+function initChatFilter(){
+ var form=document.getElementById("chat-filter-form"),input=document.getElementById("chat-filter-input"),feedback=document.getElementById("chat-filter-feedback");
+ var reset=document.getElementById("chat-filter-reset");if(!form||!input||!feedback||!reset)return;
+ var stop=(" para por con sin una uno unas unos el la los las de del al y o que necesito quiero necesito busco tengo soy estoy mi me en sobre ayuda subvencion subvenciones ayudas").split(" ");
+ var aliases={"autónomo":"autonom","autónoma":"autonom","autónomos":"autonom","autónomas":"autonom","empresa":"empresa","empresas":"empresa","pyme":"pyme","pymes":"pyme","contratar":"contrat","contratación":"contrat","empleado":"trabajador","empleada":"trabajador","trabajadores":"trabajador","trabajadoras":"trabajador","alquiler":"alquiler","vivienda":"vivienda","casa":"vivienda","nacimiento":"nacimiento","bebé":"nacimiento","hijo":"familia","hija":"familia","hijos":"familia","familia":"familia","estudiar":"estudio","estudios":"estudio","discapacidad":"discapacidad","dependencia":"dependencia","desempleo":"desempleo","paro":"desempleo","subsidio":"desempleo","jubilación":"jubilacion","jubilacion":"jubilacion","violencia":"violencia","mujer":"mujer","digital":"digital","energía":"energia","energia":"energia","rehabilitación":"rehabilitacion","rehabilitacion":"rehabilitacion","formación":"formacion","formacion":"formacion","inversión":"inversion","inversion":"inversion","crear":"crear","abrir":"crear","negocio":"empresa"};
+ function normalizar(t){return t.toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim()}
+ function buscar(texto){
+  var palabras=normalizar(texto).split(/\\s+/).filter(function(x){return x.length>2&&stop.indexOf(x)<0});
+  var vistos={};chatTokens=[];
+  palabras.forEach(function(p){var k=aliases[p]||p;if(!vistos[k]){vistos[k]=true;chatTokens.push(k)}});
+  chatTokens=chatTokens.slice(0,8);
+  busquedaAyuda="";tipo="Todas";est="Todas";categoriaAyuda="";ambitoAyuda="";organoAyuda="";compatAyuda="";
+  renderFilters();renderList();
+  var total=document.querySelectorAll("#list .card").length;
+  if(!chatTokens.length){feedback.textContent="Cuéntame un poco más: por ejemplo, si buscas una ayuda para tu vivienda, tu familia, tu actividad o una contratación.";return}
+  feedback.textContent=total?"He revisado el catálogo de Subvenly y hay "+total+" resultado(s) que contienen coincidencias con tu descripción. Revisa los requisitos y el ámbito de cada ficha.":"No encuentro coincidencias claras con esas palabras en el catálogo actual. Prueba a describir el objetivo de otra forma o utiliza las preguntas de abajo.";
+  document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ form.addEventListener("submit",function(e){e.preventDefault();buscar(input.value)});
+ reset.addEventListener("click",function(){input.value="";chatTokens=[];renderList();feedback.textContent="Búsqueda limpiada. Puedes volver a contarme qué necesitas.";});
+}
 function renderFilters(){
  var tipos=["Todas"].concat(Array.from(new Set(AIDS.map(function(a){return a.tipo}).filter(Boolean))).sort());
  chips("filters",tipos,function(){return tipo},function(t){tipo=t});
@@ -1142,7 +1180,7 @@ function renderSources(){
 function cambiarSeccion(nombre){var ayudas=nombre==="ayudas";document.getElementById("view-ayudas").hidden=!ayudas;document.getElementById("view-licitaciones").hidden=ayudas;document.getElementById("tab-ayudas").setAttribute("aria-selected",String(ayudas));document.getElementById("tab-licitaciones").setAttribute("aria-selected",String(!ayudas))}
 document.getElementById("tab-ayudas").onclick=function(){cambiarSeccion("ayudas")};document.getElementById("tab-licitaciones").onclick=function(){cambiarSeccion("licitaciones")};
 function init(){
- [["perfil",renderProfile],["filtros",renderFilters],["fichas",renderList],["cabecera de novedades",buildNovTop],["novedades",renderNovedades],["cabecera de licitaciones",buildLicTop],["licitaciones",renderLic],["cambios en fuentes",renderSourceChanges],["fuentes",renderSources]].forEach(function(paso){
+ [["orientador",initChatFilter],["perfil",renderProfile],["filtros",renderFilters],["fichas",renderList],["cabecera de novedades",buildNovTop],["novedades",renderNovedades],["cabecera de licitaciones",buildLicTop],["licitaciones",renderLic],["cambios en fuentes",renderSourceChanges],["fuentes",renderSources]].forEach(function(paso){
   try{paso[1]()}catch(e){console.error("Subvenly: no se ha podido renderizar la sección '"+paso[0]+"'.",e)}
  });
 }
