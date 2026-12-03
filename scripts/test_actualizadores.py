@@ -438,7 +438,7 @@ class TestLimpiezaConvocatoriasCerradas(unittest.TestCase):
             {"id": "cerrada", "estadoConvocatoria": "cerrada"},
             {"id": "vencida", "plazo_fin": "2026-11-30"},
             {"id": "abierta", "plazo_fin": "2026-12-10"},
-            {"id": "futura", "pend": True, "cierre": "2026-11-30"},
+            {"id": "futura", "pend": True, "cierre": "2027-01-30"},
             {"id": "permanente", "perm": True},
         ]
         with tempfile.TemporaryDirectory() as tmp:
