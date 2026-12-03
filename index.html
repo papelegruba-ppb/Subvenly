@@ -281,11 +281,11 @@ var AIDS=[],NOV={items:[]},LIC={items:[]},VIG={};
 
 // ===== LÓGICA =====
 var A={},tipo="Todas",est="Todas",busquedaAyuda="",ambitoAyuda="",organoAyuda="",compatAyuda="",categoriaAyuda="";
-var LS={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
-var SENSITIVE_KEYS=["situacionPersonal","tipoViolencia","acreditacionViolencia","dificultadEmpleo","ingresosAyuda27","ingresosArt27","ingresosCatalunya","prestacionesCatalunya","contratoActual","indemnizacionModalidad","indemnizacionPlazo","indemnizacionResidencia","indemnizacionDiscapacidadVIH","indemnizacionEdadHijo","indemnizacionConvivencia","pensionReconocida","pensionImpagada","pensionEjecucion","pensionResidencia","pensionIngresos","alquilerIRPFIngresos","alquilerMenorDiscapacidad","residenciaCatalunya","municipioBarcelona","empleoSituacion","demandaEmpleo","familia","alquiler","ingresosPersonales","unidadFamiliar","ccaa","provincia","municipio"];
-try{A=JSON.parse(LS.get("ans_subvenly")||"{}")||{}}catch(e){A={}}
-if(A.situacionPersonal==="violencia"){SENSITIVE_KEYS.forEach(function(k){delete A[k]});}
-function save(){var safe=Object.assign({},A);if(A.situacionPersonal==="violencia"){SENSITIVE_KEYS.forEach(function(k){delete safe[k]});}LS.set("ans_subvenly",JSON.stringify(safe))}
+// Las respuestas del test solo viven en memoria durante la sesión. Se eliminan
+// los datos heredados de versiones anteriores sin mostrarlos ni reutilizarlos.
+try{localStorage.removeItem("ans_subvenly")}catch(e){}
+try{sessionStorage.removeItem("ans_subvenly")}catch(e){}
+function save(){}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function txt(tag,s){var e=el(tag);e.textContent=s;return e}
 function fmt(d){var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
