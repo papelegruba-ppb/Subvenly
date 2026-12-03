@@ -53,7 +53,7 @@ function profile(overrides={}) {
 }
 function novelty(label, item, pf, expected) {
   const result = context.encajeNov(item, pf);
-  assertEqual(result.s, expected, label + (result.why.length ? " (" + result.why.join("; ") + ")" : ""));
+  assertEqual(result.s, expected, label + " " + JSON.stringify({result,pf,item}));
 }
 const persona = {persona:true,aut:false,soc:false};
 const empresa = {persona:false,aut:true,soc:true};
