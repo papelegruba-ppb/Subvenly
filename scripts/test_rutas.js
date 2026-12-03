@@ -71,8 +71,8 @@ setAnswers({perfil:"ambos",direccionIgual:"no",ccaa:"Comunidad de Madrid",provin
 q = sequence();
 assert(q.includes("ccaa") && q.includes("ccaaResidencia") && q.includes("municipioResidencia"),
   "El perfil mixto debe recoger por separado la ubicación de actividad y la residencia.");
-const personalAid = context.evalAid({perfil:"personal",reqs:{ccaa:"Cataluña"}});
-const businessAid = context.evalAid({perfil:"negocio",reqs:{ccaa:"Comunidad de Madrid"}});
+const personalAid = context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{ccaa:"Cataluña"}});
+const businessAid = context.evalAid({perfil:"negocio",beneficiarios:["pymes"],reqs:{ccaa:"Comunidad de Madrid"}});
 assert(personalAid.s === "si" && businessAid.s === "si",
   "Las ayudas personales deben evaluarse con la residencia y las empresariales con el centro de actividad.");
 
