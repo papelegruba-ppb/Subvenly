@@ -439,7 +439,7 @@
     "plazo": "Consultar requisitos y solicitud oficiales",
     "estadoManual": "Requisitos y condiciones: comprobar en la fuente oficial",
     "importe": "Según la base reguladora y la situación laboral",
-    "resumen": "Prestación estatal vinculada al nacimiento, adopción, guarda con fines de adopción o acogimiento, sujeta a los requisitos de Seguridad Social.",
+    "resumen": "Prestación estatal por nacimiento, adopción, guarda con fines de adopción o acogimiento. Como regla general exige estar en alta o situación asimilada al alta y cumplir la cotización mínima según la edad. IMPORTANTE: si se cobra la prestación contributiva por desempleo, se suspende en el SEPE y se solicita esta prestación al INSS. Si se cobra un subsidio asistencial por desempleo, el SEPE indica que se continúa cobrando el subsidio y no se reconoce esta prestación del INSS.",
     "reqs": {
       "familia": "si",
       "familiaEvento": {
@@ -450,17 +450,30 @@
       }
     },
     "requisitos": [
-      "Las condiciones pueden depender de la situación laboral y de cotización",
-      "Comprobar duración, requisitos y procedimiento vigentes en la Seguridad Social"
+      "Estar afiliado/a y en alta o en situación asimilada al alta al inicio del periodo de descanso, y cumplir los demás requisitos legales.",
+      "Acreditar el periodo mínimo de cotización exigible según la edad. Si se cumplen los demás requisitos pero no la cotización mínima, comprobar si procede el subsidio especial no contributivo por nacimiento y cuidado de menor.",
+      "Si se está cobrando la prestación contributiva por desempleo (el paro contributivo): solicitar primero su suspensión en el SEPE y después solicitar la prestación por nacimiento y cuidado de menor al INSS. Al finalizar, se puede pedir la reanudación del paro dentro del plazo indicado por el SEPE.",
+      "AVISO SOBRE SUBSIDIOS: si se está cobrando un subsidio asistencial por desempleo (por ejemplo, un subsidio del SEPE tras agotar el paro), no se cobra además la prestación del INSS por nacimiento y cuidado de menor; según el SEPE, se continúa percibiendo el subsidio en la misma cuantía y duración y se comunica la situación a la oficina de empleo.",
+      "No confundir el subsidio asistencial por desempleo con otras ayudas públicas: cobrar una ayuda distinta no excluye automáticamente el derecho; hay que revisar sus reglas de compatibilidad y los requisitos de alta/asimilada al alta y cotización."
     ],
     "docs": [
-      "Documentación indicada en el trámite oficial"
+      "Documentación indicada en el trámite oficial del INSS.",
+      "Si se cobra prestación contributiva por desempleo: justificante/documento del SEPE acreditando su suspensión para solicitar la prestación al INSS.",
+      "Si se cobra un subsidio asistencial: comunicar la situación al servicio público de empleo y seguir sus instrucciones."
     ],
-    "eval": "La ficha no determina el derecho individual; la Seguridad Social evalúa los requisitos aplicables.",
+    "eval": "La prestación contributiva por desempleo y el subsidio asistencial tienen un tratamiento diferente. El paro contributivo se suspende y puede dar paso a la prestación del INSS si se cumplen los requisitos. Si se percibe un subsidio asistencial por desempleo, el SEPE indica que se mantiene ese subsidio y no se reconoce la prestación del INSS por nacimiento y cuidado de menor. Esto no significa que cualquier ayuda pública sea incompatible. La Seguridad Social debe valorar cada supuesto y, cuando proceda, el subsidio especial no contributivo.",
     "links": [
       [
-        "Prestación oficial por nacimiento y cuidado de menor",
+        "Prestación oficial por nacimiento y cuidado de menor · Seguridad Social",
         "https://prestaciones.seg-social.es/servicio/prestacion-nacimiento-adopcion-cuidado-menor.html"
+      ],
+      [
+        "SEPE · Nacimiento y cuidado de menor mientras se cobra prestación o subsidio por desempleo",
+        "https://www.sepe.es/HomeSepe/prestaciones-desempleo/cobrando-prestacion-subsidio-desempleo/estoy-en-situacion-de-maternidad-paternidad.html"
+      ],
+      [
+        "Seguridad Social · Requisitos y subsidio especial no contributivo",
+        "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/6b96a085-4dc0-47af-b2cb-97e00716791e"
       ]
     ],
     "categoria": "Familia y nacimiento",
@@ -2815,6 +2828,128 @@
     ],
     "link": "https://icaen.gencat.cat/ca/energia/ajuts/idae",
     "categoria": "Eficiencia energética, rehabilitación e inversión",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 84,
+    "perfil": "personal",
+    "tipo": "Subvención",
+    "titulo": "Ayuda por nacimiento o adopción de menor · Ayuntamiento de Madrid 2026-2027",
+    "organo": "Ayuntamiento de Madrid · Área de Gobierno de Políticas Sociales, Familia e Igualdad",
+    "ambito": "Municipal · municipio de Madrid",
+    "plazo": "Abierta del 27/10/2026 al 31/12/2027. Plazo individual: dos meses desde el día siguiente al nacimiento o adopción; consultar el plazo específico para hechos causantes anteriores a la publicación.",
+    "cierre": "2027-12-31",
+    "importe": "500 € por el primer hijo; 750 € por el segundo; 1.000 € por el tercero y siguientes (pago único)",
+    "resumen": "Subvención municipal de pago único para progenitores y adoptantes por nacimiento o adopción de menores entre el 1/09/2026 y el 31/12/2027. No tiene límite de renta ni de edad de los progenitores. No confundir con la ayuda autonómica de 500 €/mes de la Comunidad de Madrid.",
+    "reqs": {
+      "familia": "si",
+      "familiaEvento": {
+        "oneOf": [
+          "primer_hijo",
+          "otro_hijo"
+        ]
+      },
+      "municipioMadrid": "si"
+    },
+    "requisitos": [
+      "Nacimiento o adopción producido entre el 1 de septiembre de 2026 y el 31 de diciembre de 2027.",
+      "La persona solicitante debe estar empadronada en el municipio de Madrid durante los cinco años ininterrumpidos inmediatamente anteriores al nacimiento o adopción.",
+      "Tener nacionalidad española o residencia legal en España.",
+      "En caso de adopción, el menor debe tener hasta cinco años en el momento de la adopción.",
+      "Importe único: 500 € por el primer hijo, 750 € por el segundo y 1.000 € por el tercero o siguientes.",
+      "No se exige límite de renta ni edad máxima de los progenitores.",
+      "Comprobar las causas de prohibición y el resto de condiciones de las bases oficiales."
+    ],
+    "docs": [
+      "Solicitud oficial firmada por uno de los progenitores o tutores.",
+      "Documentación identificativa y acreditación de residencia legal, cuando proceda.",
+      "Certificado de empadronamiento histórico que acredite los cinco años ininterrumpidos.",
+      "Certificado de nacimiento o documentación de adopción.",
+      "Documentación adicional prevista en las bases y en la sede electrónica."
+    ],
+    "eval": "La preevaluación utiliza el perfil familiar y el municipio. Subvenly no comprueba por sí solo los cinco años ininterrumpidos de empadronamiento ni todas las causas de exclusión; confirmar estos extremos en las bases antes de solicitar.",
+    "link": "https://sede.madrid.es/portal/site/tramites/menuitem.62876cb64654a55e2dbd7003a8a409a0/?vgnextchannel=d6e537c190180210VgnVCM100000c90da8c0RCRD&vgnextfmt=default&vgnextoid=a9f09bcc9a861a10VgnVCM200000f921e388RCRD",
+    "links": [
+      [
+        "Convocatoria y solicitud oficial 2026-2027",
+        "https://sede.madrid.es/portal/site/tramites/menuitem.62876cb64654a55e2dbd7003a8a409a0/?vgnextchannel=d6e537c190180210VgnVCM100000c90da8c0RCRD&vgnextfmt=default&vgnextoid=a9f09bcc9a861a10VgnVCM200000f921e388RCRD"
+      ],
+      [
+        "Decreto de aprobación de la convocatoria · BOAM 26/10/2026",
+        "https://sede.madrid.es/portal/site/tramites/menuitem.b4c91589e7f6a5d829da39e5a8a409a0/?vgnextchannel=741d814231ede410VgnVCM1000000b205a0aRCRD&vgnextfmt=pd&vgnextoid=3d5dbf5bab261a10VgnVCM200000f921e388RCRD"
+      ],
+      [
+        "Información del Ayuntamiento de Madrid",
+        "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Notas-de-prensa/El-Ayuntamiento-aprueba-destinar-15-4-millones-de-euros-a-una-nueva-convocatoria-de-ayudas-por-nacimiento-o-adopcion/?vgnextchannel=6091317d3d2a7010VgnVCM100000dc0ca8c0RCRD&vgnextfmt=default&vgnextoid=0db3bf5bab261a10VgnVCM200000f921e388RCRD"
+      ]
+    ],
+    "categoria": "Familia y nacimiento",
+    "estadoManual": "Convocatoria 2026-2027 abierta. La compatibilidad queda pendiente de verificar el empadronamiento ininterrumpido y las condiciones particulares.",
+    "consultado": "2026-11-13",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 85,
+    "perfil": "personal",
+    "tipo": "Ayuda",
+    "titulo": "Ayuda económica mensual por gestación, nacimiento o adopción · Comunidad de Madrid",
+    "organo": "Comunidad de Madrid · Consejería de Familia, Juventud y Asuntos Sociales",
+    "ambito": "Autonómico · Comunidad de Madrid",
+    "plazo": "Solicitud permanente durante el ejercicio, condicionada a la declaración de crédito presupuestario disponible.",
+    "perm": true,
+    "permTxt": "En plazo permanente · ejercicio 2026 sujeto a crédito presupuestario disponible",
+    "importe": "500 €/mes por hijo, hasta que cumpla 24 meses o hasta 24 meses desde la inscripción de la adopción, según el supuesto",
+    "resumen": "Ayuda económica mensual para personas de hasta 30 años por gestación desde la semana 21, nacimiento o adopción. La sede electrónica indica que el trámite está permanentemente en plazo, pero el pago requiere crédito presupuestario disponible.",
+    "reqs": {
+      "familia": "si",
+      "familiaEvento": {
+        "oneOf": [
+          "primer_hijo",
+          "otro_hijo",
+          "embarazo"
+        ]
+      },
+      "madridNatalidadRequisitos": "si",
+      "residenciaLegal": "si"
+    },
+    "requisitos": [
+      "Tener 30 años o menos en el momento de la solicitud.",
+      "Ser mujer embarazada desde la semana 21, madre de un hijo menor de 24 meses o persona que haya adoptado un menor desde enero de 2022.",
+      "Tener nacionalidad española o residencia legal en España.",
+      "Residir y estar empadronada/o en la Comunidad de Madrid al menos cinco años dentro de los diez años anteriores a la solicitud y mantener la residencia mientras se percibe la ayuda.",
+      "Renta anual inferior a 30.000 € individual o 36.200 € como unidad familiar, según el último IRPF vencido.",
+      "La solicitud está permanentemente abierta, pero la concesión y el pago requieren crédito presupuestario disponible."
+    ],
+    "docs": [
+      "Certificados de empadronamiento histórico y actual.",
+      "DNI/NIE o documentación acreditativa de residencia legal.",
+      "Informe médico acreditativo de la semana 21 o más de gestación, cuando se solicite por embarazo.",
+      "Certificado de nacimiento o inscripción de adopción, según el supuesto.",
+      "IRPF o certificado negativo de renta del último periodo impositivo vencido, cuando corresponda."
+    ],
+    "eval": "El test puede comprobar edad, situación familiar, residencia y renta declarada. Deben verificarse por separado los cinco años de empadronamiento dentro de los diez anteriores, la renta individual o familiar y la disponibilidad presupuestaria.",
+    "link": "https://sede.comunidad.madrid/ayudas-becas-subvenciones/ayudas-economicas-natalidad",
+    "links": [
+      [
+        "Trámite oficial y solicitud · sede electrónica",
+        "https://sede.comunidad.madrid/ayudas-becas-subvenciones/ayudas-economicas-natalidad"
+      ],
+      [
+        "Requisitos y explicación de la ayuda · Comunidad de Madrid",
+        "https://www.comunidad.madrid/asuntos-sociales/ayudas-economicas-natalidad"
+      ],
+      [
+        "Preguntas frecuentes oficiales",
+        "https://www.comunidad.madrid/asuntos-sociales/preguntas-frecuentes-ayuda-economica-natalidad-0"
+      ]
+    ],
+    "categoria": "Familia y nacimiento",
+    "estadoManual": "Solicitud permanente; comprobar crédito presupuestario disponible y requisitos económicos y de residencia antes de considerar la ayuda concedible.",
+    "consultado": "2026-11-13",
     "beneficiarios": [
       "particulares"
     ]
