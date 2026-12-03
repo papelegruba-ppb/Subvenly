@@ -497,8 +497,14 @@ function fuenteNov(n){
   return "Fuente por identificar";
 }
 function estadoNov(n){
-  var e=String(n&&n.estadoConvocatoria||"").toLowerCase();
-  if(e==="por verificar"||e==="próxima"||e==="en plazo"||e==="cerrada"||e==="pendiente")return e;
+  var hoy=new Date().toISOString().slice(0,10),fin=String(n&&(n.plazo_fin||n.cierre)||"").slice(0,10);
+  if(fin&&fin<hoy)return "cerrada";
+  if(n&&n.cierreFechaHora){var limite=new Date(n.cierreFechaHora);if(!isNaN(limite.getTime())&&limite.getTime()<Date.now())return "cerrada"}
+  var e=nrm(n&&(n.estadoConvocatoria||n.estadoManual)||"");
+  if(/cerrad|fuera de plazo|plazo vencido|fin de plazo|agotamiento de credito/.test(e))return "cerrada";
+  if(e.indexOf("proxima")>=0)return "próxima";
+  if(e.indexOf("en plazo")>=0)return "en plazo";
+  if(e.indexOf("pendiente")>=0)return "pendiente";
   return "por verificar";
 }
 function novItems(){var q=nrm(novQ),hoy=new Date().toISOString().slice(0,10),pf=perfilNov();
@@ -697,7 +703,7 @@ function valorAid(k,a){
  }
  return eff(k);
 }
-function evalAid(a){var bad=[],unk=[];var beneficiarios=Array.isArray(a.beneficiarios)?a.beneficiarios:[];if(!beneficiarios.length||beneficiarios.indexOf("por_verificar")>=0)unk.push("beneficiarios");var reqs=a.reqs||{};Object.keys(reqs).forEach(function(k){var v=valorAid(k,a),esperado=reqs[k];if(v===undefined||v===null||v===""||v==="nose"){unk.push(k);return}if(esperado&&typeof esperado==="object"&&!Array.isArray(esperado)){if(Array.isArray(esperado.oneOf)){if(esperado.oneOf.indexOf(v)<0)bad.push(k);return}if(esperado.min!==undefined||esperado.max!==undefined){var n=Number(v);if(!Number.isFinite(n)){unk.push(k);return}if((esperado.min!==undefined&&n<esperado.min)||(esperado.max!==undefined&&n>esperado.max))bad.push(k);return}unk.push(k);return}if(v!==esperado)bad.push(k)});if(!Object.keys(reqs).length)unk.push("bases");if(a.pend||a.estadoManual||a.verificacionPendiente)unk.push("bases");unk=Array.from(new Set(unk));return{s:bad.length?"no":unk.length?"mid":"si",bad:bad,unk:unk}}
+function evalAid(a){if(estado(a).k==="closed")return{s:"no",bad:["convocatoria_cerrada"],unk:[]};var bad=[],unk=[];var beneficiarios=Array.isArray(a.beneficiarios)?a.beneficiarios:[];if(!beneficiarios.length||beneficiarios.indexOf("por_verificar")>=0)unk.push("beneficiarios");var reqs=a.reqs||{};Object.keys(reqs).forEach(function(k){var v=valorAid(k,a),esperado=reqs[k];if(v===undefined||v===null||v===""||v==="nose"){unk.push(k);return}if(esperado&&typeof esperado==="object"&&!Array.isArray(esperado)){if(Array.isArray(esperado.oneOf)){if(esperado.oneOf.indexOf(v)<0)bad.push(k);return}if(esperado.min!==undefined||esperado.max!==undefined){var n=Number(v);if(!Number.isFinite(n)){unk.push(k);return}if((esperado.min!==undefined&&n<esperado.min)||(esperado.max!==undefined&&n>esperado.max))bad.push(k);return}unk.push(k);return}if(v!==esperado)bad.push(k)});if(!Object.keys(reqs).length)unk.push("bases");if(a.pend||a.estadoManual||a.verificacionPendiente)unk.push("bases");unk=Array.from(new Set(unk));return{s:bad.length?"no":unk.length?"mid":"si",bad:bad,unk:unk}}
 function camino(){
  if(!A.perfil)return "";
  if(A.perfil==="particular")return "particular";
