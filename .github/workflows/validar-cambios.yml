@@ -29,5 +29,7 @@ jobs:
         run: python scripts/test_actualizadores.py
       - name: Comprobar sintaxis Python
         run: python -m compileall -q scripts
+      - name: Retirar convocatorias cerradas de los datos de prueba
+        run: python scripts/limpiar_cerradas.py
       - name: Validar catálogo, fuentes, territorio y JavaScript
         run: python scripts/validar_datos.py
