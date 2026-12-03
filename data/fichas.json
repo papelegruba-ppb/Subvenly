@@ -2953,5 +2953,46 @@
     "beneficiarios": [
       "particulares"
     ]
+  },
+  {
+    "id": 86,
+    "perfil": "autonomo",
+    "tipo": "Subvención",
+    "titulo": "Cuota Cero Andalucía · Línea 1 · convocatoria prevista 2027",
+    "organo": "Junta de Andalucía · Consejería de Empleo, Empresa y Trabajo Autónomo",
+    "ambito": "Andalucía",
+    "plazo": "Futura convocatoria 2027 · pendiente de publicación",
+    "pend": true,
+    "estadoManual": "La Consejería comunicó por escrito que está prevista una nueva convocatoria para 2027, dirigida también a autónomos que no pudieron solicitar la convocatoria anterior por su finalización el 30/09/2026 y que cumplan los requisitos. La noticia presupuestaria de noviembre de 2026 anuncia dotación para Cuota Cero en 2027 y efectos retroactivos desde el 01/10/2026. No presentar como abierta hasta la publicación de la convocatoria y sus bases.",
+    "importe": "Reintegro de cuotas de Seguridad Social subvencionables; importe y condiciones de 2027 pendientes de convocatoria.",
+    "resumen": "Ayuda de la Junta de Andalucía para financiar cuotas de cotización a la Seguridad Social de personas trabajadoras autónomas acogidas a las reducciones o bonificaciones previstas en la normativa estatal. La edición 2024-2026 finalizó el 30/09/2026; la Consejería ha comunicado que prevé una nueva convocatoria para 2027.",
+    "requisitos": [
+      "Ser persona trabajadora autónoma y cumplir los requisitos que establezca la convocatoria 2027.",
+      "La Consejería ha indicado que la nueva convocatoria incluirá a autónomos que no pudieron solicitar la anterior por su finalización el 30/09/2026, siempre que cumplan los requisitos.",
+      "Los requisitos detallados, periodos subvencionables, cuantías y plazo de solicitud de 2027 están pendientes de publicación; no trasladar automáticamente todos los requisitos de 2024-2026."
+    ],
+    "docs": [
+      "Pendiente de las bases y del trámite de la convocatoria 2027."
+    ],
+    "eval": "Preclasificación: futura convocatoria, no solicitables todavía. Evidencia primaria aportada por la usuaria: respuesta de la Consejería a su PEG de 21/10/2026, que confirma que está prevista una nueva convocatoria para 2027. La información oficial de la edición 2024-2026 sirve solo como antecedente y no confirma por sí sola las condiciones de 2027.",
+    "links": [
+      [
+        "Información oficial Línea 1: Cuota Cero",
+        "https://www.juntadeandalucia.es/organismos/empleoempresaytrabajoautonomo/areas/trabajo-autonomo/fomento-trabajo-autonomo/paginas/subv-fomento-cuota-cero.html"
+      ],
+      [
+        "Preguntas frecuentes oficiales de la Línea 1",
+        "https://www.juntadeandalucia.es/organismos/empleoempresaytrabajoautonomo/areas/trabajo-autonomo/fomento-trabajo-autonomo/paginas/preguntas-frecuentes-l1.html"
+      ],
+      [
+        "Presupuesto 2027 y continuidad de Cuota Cero",
+        "https://www.juntadeandalucia.es/organismos/empleoempresaytrabajoautonomo/servicios/actualidad/noticias/detalle/691138.html"
+      ]
+    ],
+    "categoria": "Autónomos e inicio de actividad",
+    "consultado": "2026-11-06",
+    "beneficiarios": [
+      "autonomos"
+    ]
   }
 ]
