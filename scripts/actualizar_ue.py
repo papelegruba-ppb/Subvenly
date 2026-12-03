@@ -89,11 +89,11 @@ def main():
     global ERRORES_CONSULTA
     ERRORES_CONSULTA = 0
     hoy = dt.date.today()
+    paginas_consultadas, terminos_al_limite = 0, []
     if "--fixture" in sys.argv:
         raw = json.load(open(sys.argv[sys.argv.index("--fixture") + 1], encoding="utf-8")).get("results", [])
     else:
         raw, vistos = [], set()
-        paginas_consultadas, terminos_al_limite = 0, []
         for t in BUSQUEDAS:
             for p in range(1, PAGINAS + 1):
                 respuesta = consultar(t, p)
