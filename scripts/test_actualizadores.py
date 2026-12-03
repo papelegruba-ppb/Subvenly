@@ -436,7 +436,7 @@ class TestDecodificacionBDNS(unittest.TestCase):
         self.assertEqual(actualizar.decodificar_json_respuesta(raw), {"descripcion": "Subvención para autónomos"})
 
     def test_decodifica_utf8_con_bom(self):
-        raw = b'\\xef\\xbb\\xbf{"descripcion":"Ayuda"}'
+        raw = b'\xef\xbb\xbf{"descripcion":"Ayuda"}'
         self.assertEqual(actualizar.decodificar_json_respuesta(raw), {"descripcion": "Ayuda"})
 
     def test_detecta_convocatoria_cerrada(self):
