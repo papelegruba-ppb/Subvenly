@@ -24,8 +24,6 @@ def esta_cerrada(item, hoy=None, ahora=None):
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
     if not isinstance(item, dict):
         return False
-    if item.get("pend") is True:
-        return False
     if item.get("cerrada") is True:
         return True
     estado = normalizar(item.get("estadoConvocatoria") or item.get("estadoManual") or "")
@@ -37,6 +35,8 @@ def esta_cerrada(item, hoy=None, ahora=None):
             return True
     except ValueError:
         pass
+    if item.get("pend") is True:
+        return False
     fecha_hora = str(item.get("cierreFechaHora") or "")
     if fecha_hora:
         try:
