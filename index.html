@@ -95,6 +95,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .dh{padding:18px 20px 0;display:flex;justify-content:space-between;gap:12px}
 .dh h2{margin:0;font-size:1.15rem;line-height:1.3;font-family:"Fraunces",serif;font-weight:600}
 .x{border:0;background:transparent;color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}
+.section-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px}.section-tabs button{border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--mut);font:inherit;font-weight:600;padding:10px 16px;cursor:pointer}.section-tabs button[aria-selected="true"]{background:var(--ink);color:white;border-color:var(--ink)}
 .tabs{display:flex;gap:4px;padding:12px 20px 0;border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:.92rem;padding:8px 12px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
@@ -122,9 +123,11 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <p class="lead">Cuéntame quién eres y te ordeno las ayudas. Primero las que te encajan, después lo que te falta para las demás. Abre cada ficha para ver requisitos, documentación y hacer su test.</p>
   <div class="notice">Prototipo. Las fichas con enlace oficial se han resumido a partir de los trámites publicados por cada administración, pero las condiciones cambian: contrasta siempre con el trámite oficial antes de presentar nada.</div>
 
+  <div class="section-tabs" role="tablist" aria-label="Tipo de oportunidades"><button type="button" id="tab-ayudas" aria-selected="true">Ayudas y subvenciones</button><button type="button" id="tab-licitaciones" aria-selected="false">Licitaciones</button></div>
+  <div id="view-ayudas">
   <section class="panel" aria-labelledby="tt">
     <h2 id="tt">Cuéntame quién eres</h2>
-    <p class="sub">Puedes contestar «No sé» o dejar preguntas en blanco. Las respuestas sobre violencia se mantienen solo durante esta sesión y no se guardan en el almacenamiento local.</p>
+    <p class="sub">Puedes contestar «No sé» o dejar preguntas en blanco. Responde solo a lo que sea necesario para encontrar ayudas que puedan encajar con tu situación.</p>
     <div id="profile"></div>
     <div class="row"><button class="btn alt" id="reset">Empezar de nuevo</button></div>
   </section>
@@ -136,12 +139,15 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <section id="source-changes" hidden><h2 class="gh">Cambios detectados en fuentes oficiales</h2><div id="source-changes-list" class="grid"></div></section>
   <details id="sources-panel" class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">Fuentes oficiales y cobertura territorial</summary><p class="meta">Abre una fuente para consultar las convocatorias originales. Las fuentes generales no equivalen a convocatorias abiertas.</p><div id="sources-coverage" class="facts"></div><div id="sources-list" class="grid"></div></details>
   <div id="nov"><div id="nov-top"></div><div id="nov-list" aria-live="polite"></div></div>
-  <div id="lic"><div id="lic-top"></div><div id="lic-list" aria-live="polite"></div></div>
+  </div>
+  <div id="view-licitaciones" hidden>
+    <div id="lic"><div id="lic-top"></div><div id="lic-list" aria-live="polite"></div></div>
+  </div>
 </div>
 
 <p class="foot" style="max-width:1000px;margin:0 auto 40px;padding:0 16px">
   <span class="foot-logo">Subvenly</span><br>
-  Un proyecto de Papelegruba · <a href="mailto:hola@subvenly.com">hola@subvenly.com</a>
+  Un proyecto de Papelegruba · <a href="mailto:hola@subvenly.es">hola@subvenly.es</a>
 </p>
 
 <dialog id="dlg" aria-labelledby="dtitle">
@@ -268,7 +274,7 @@ var AIDS=[],NOV={items:[]},LIC={items:[]},VIG={};
 
 // ===== LÓGICA =====
 var A={},tipo="Todas",est="Todas",busquedaAyuda="",ambitoAyuda="",organoAyuda="",compatAyuda="",categoriaAyuda="";
-var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var LS={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 var SENSITIVE_KEYS=["situacionPersonal","tipoViolencia","acreditacionViolencia","dificultadEmpleo","ingresosAyuda27","ingresosArt27","ingresosCatalunya","prestacionesCatalunya","contratoActual","indemnizacionModalidad","indemnizacionPlazo","indemnizacionResidencia","indemnizacionDiscapacidadVIH","indemnizacionEdadHijo","indemnizacionConvivencia","pensionReconocida","pensionImpagada","pensionEjecucion","pensionResidencia","pensionIngresos","alquilerIRPFIngresos","alquilerMenorDiscapacidad","residenciaCatalunya","municipioBarcelona","empleoSituacion","demandaEmpleo","familia","alquiler","ingresosPersonales","unidadFamiliar","ccaa","provincia","municipio"];
 try{A=JSON.parse(LS.get("ans_subvenly")||"{}")||{}}catch(e){A={}}
 if(A.situacionPersonal==="violencia"){SENSITIVE_KEYS.forEach(function(k){delete A[k]});}
@@ -381,7 +387,7 @@ function chips(id,arr,get,set){var f=document.getElementById(id);f.innerHTML="";
   arr.forEach(function(t){var b=el("button","chip",t);b.type="button";b.setAttribute("aria-pressed",get()===t);
     b.onclick=function(){set(t);renderFilters();renderList()};f.appendChild(b)})}
 function alertLink(a,cls){var l=el("a","btn "+cls,"Avísame cuando abra");
-  l.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Avísame cuando abra: "+a.titulo)+"&body="+encodeURIComponent("Hola, me interesa: "+a.titulo+mailBody());return l}
+  l.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Avísame cuando abra: "+a.titulo)+"&body="+encodeURIComponent("Hola, me interesa: "+a.titulo+mailBody());return l}
 function mkCard(it,mode,answered){var a=it.a,e=it.e,s=estado(a),closed=s.k==="closed";
   var c=el("article","card"+(mode==="no"?" dim":"")+(closed?" closed":"")),t=el("div","top");
   var lt=el("div","","<h3></h3><div class='meta'></div>");lt.querySelector("h3").textContent=a.titulo;
@@ -463,7 +469,7 @@ function gestionForm(a,box,resumen){
     e.preventDefault();
     var d=new FormData(f);
     var cuerpo="Nombre: "+d.get("nombre")+"\nTeléfono: "+d.get("telefono")+(d.get("correo")?"\nCorreo: "+d.get("correo"):"")+"\n\nAyuda: "+a.titulo+"\n\n"+(resumen||"")+mailBody();
-    location.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Gestión: "+a.titulo)+"&body="+encodeURIComponent(cuerpo);
+    location.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Gestión: "+a.titulo)+"&body="+encodeURIComponent(cuerpo);
   });
   box.appendChild(f);
 }
@@ -492,6 +498,7 @@ function estadoNov(n){
 function novItems(){var q=nrm(novQ),hoy=new Date().toISOString().slice(0,10),pf=perfilNov();
   var arr=((NOV&&NOV.items)||[]).filter(function(n){
     if(n.plazo_fin&&n.plazo_fin<hoy)return false;
+    if(estadoNov(n)==="cerrada")return false;
     if(novN1!=="Todas"&&n1lab(n.n1)!==novN1)return false;
     if(novT!=="Todos"&&(n.n2||"")!==novT)return false;
     return !q||nrm([n.titulo,n.organo,n.n2,n.n3,n.beneficiarios].join(" ")).indexOf(q)>=0});
@@ -539,7 +546,7 @@ function renderNovedades(){var c=document.getElementById("nov-list");c.innerHTML
     if(n.beneficiarios)card.appendChild(txt("p","Para: "+n.beneficiarios));
     if(n.finalidad)card.appendChild(txt("p",n.finalidad.length>220?n.finalidad.slice(0,217)+"…":n.finalidad));
     var r=el("div","row"),a=el("a","btn alt","Ver convocatoria oficial");a.href=n.sede||n.link;a.target="_blank";a.rel="noopener";r.appendChild(a);
-    var q=el("a","btn alt","Que me ayuden a revisarla");q.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Revisar convocatoria: "+n.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta convocatoria: "+n.link+mailBody());r.appendChild(q);
+    var q=el("a","btn alt","Que me ayuden a revisarla");q.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Revisar convocatoria: "+n.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta convocatoria: "+n.link+mailBody());r.appendChild(q);
     card.appendChild(r);g.appendChild(card)});c.appendChild(g);
   if(all.length>NOV_MAX){var m=el("div","row"),b=el("button","btn alt","Ver más novedades");b.type="button";b.onclick=function(){NOV_MAX+=15;renderNovedades()};m.appendChild(b);c.appendChild(m)}}
 var CPV={"03":"Agricultura y pesca","09":"Energía","15":"Alimentación","18":"Ropa y calzado","22":"Impresos y papel","30":"Equipos informáticos y de oficina","31":"Material eléctrico","32":"Equipos de telecomunicaciones","33":"Material médico","34":"Vehículos y transporte","35":"Seguridad y defensa","37":"Deporte, música y juegos","38":"Instrumentos de laboratorio","39":"Mobiliario y electrodomésticos","42":"Maquinaria industrial","44":"Materiales de construcción","45":"Obras de construcción","48":"Software","50":"Reparación y mantenimiento","51":"Instalación","55":"Hostelería y restauración","60":"Transporte","63":"Servicios auxiliares del transporte","64":"Correos y telecomunicaciones","65":"Suministros públicos","66":"Servicios financieros y seguros","70":"Servicios inmobiliarios","71":"Arquitectura e ingeniería","72":"Servicios informáticos","73":"Investigación y desarrollo","75":"Administración pública","77":"Agricultura y jardinería","79":"Servicios a empresas (consultoría, publicidad, formación…)","80":"Educación y formación","85":"Sanidad y servicios sociales","90":"Limpieza, residuos y medio ambiente","92":"Cultura, ocio y deporte","98":"Otros servicios"};
@@ -581,7 +588,7 @@ function renderLic(){var c=document.getElementById("lic-list");c.innerHTML="";if
     var sc=l.cpv&&CPV[l.cpv.slice(0,2)];if(sc)f.push("Sector: "+sc);
     if(f.length)card.appendChild(txt("p",f.join(" · "))).className="meta";
     var r=el("div","row");if(okUrl(l.link)){var a=el("a","btn alt","Ver licitación");a.href=l.link;a.target="_blank";a.rel="noopener";r.appendChild(a)}
-    var q=el("a","btn alt","Que me ayuden a prepararla");q.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Licitación: "+l.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta licitación: "+(l.link||l.id)+mailBody());r.appendChild(q);
+    var q=el("a","btn alt","Que me ayuden a prepararla");q.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Licitación: "+l.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta licitación: "+(l.link||l.id)+mailBody());r.appendChild(q);
     card.appendChild(r);g.appendChild(card)});c.appendChild(g);
   if(all.length>LIC_MAX){var mm=el("div","row"),b=el("button","btn alt","Ver más licitaciones ("+(all.length-LIC_MAX)+")");b.type="button";b.onclick=function(){LIC_MAX+=15;renderLic()};mm.appendChild(b);c.appendChild(mm)}}
 function cargar(u,def){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u);return r.json()}).catch(function(){return def})}
@@ -1000,6 +1007,7 @@ function renderList(){
  var qAyuda=nrm(busquedaAyuda);
  var items=AIDS.filter(function(a){
   var k=estado(a).k;
+  if(k==="closed")return false;
   var pasaEstado=est==="Todas"||(est==="Cerradas"&&k==="closed")||(est==="Abiertas"&&(k==="open"||k==="perm"||k==="soon"))||(est==="Pendientes"&&k==="pending")||(est==="Por verificar"&&k==="verify");
   var texto=nrm([a.titulo,a.organo,a.ambito,a.tipo,a.categoria,a.resumen,a.importe,(a.requisitos||[]).join(" ")].join(" "));
   var pasaTexto=!qAyuda||texto.indexOf(qAyuda)>=0;
@@ -1064,7 +1072,7 @@ function encajeNov(n,pf){
 function renderFilters(){
  var tipos=["Todas"].concat(Array.from(new Set(AIDS.map(function(a){return a.tipo}).filter(Boolean))).sort());
  chips("filters",tipos,function(){return tipo},function(t){tipo=t});
- chips("estf",["Todas","Abiertas","Pendientes","Por verificar","Cerradas"],function(){return est},function(t){est=t});
+ chips("estf",["Todas","Abiertas","Pendientes","Por verificar"],function(){return est},function(t){est=t});
  var f=document.getElementById("advf");f.innerHTML="";
  var q=el("input","fld");q.type="search";q.placeholder="Buscar por nombre, organismo, objetivo o importe…";q.setAttribute("aria-label","Buscar ayudas");q.value=busquedaAyuda;
  q.oninput=function(){busquedaAyuda=q.value;renderList()};f.appendChild(q);
@@ -1077,7 +1085,7 @@ function renderFilters(){
  sel("Administración u organismo",organoAyuda,[["","Todos los organismos"]].concat(organos.map(function(x){return[x,x]})),function(v){organoAyuda=v});
  sel("Compatibilidad según el test",compatAyuda,[["","Todas las compatibilidades"],["si","Encaja"],["mid","Puede encajar / por verificar"],["no","No encaja"]],function(v){compatAyuda=v});
 }
-function mailBody(){var o=[],labels={si:"Sí",no:"No",nose:"No sé"};secuencia().forEach(function(k){if(k[0]==="#"||A[k]===undefined||A[k]===""||!mostrar(k))return;var v=Object.prototype.hasOwnProperty.call(labels,A[k])?labels[A[k]]:String(A[k]);o.push((QUESTIONS[k]||k)+" "+v)});return o.length?"\n\nMis respuestas del test:\n"+o.join("\n"):""}
+function mailBody(){return "";}
 function renderSourceChanges(){
  var section=document.getElementById("source-changes"),list=document.getElementById("source-changes-list");if(!section||!list)return;list.innerHTML="";
  var vistos={};try{vistos=JSON.parse(LS.get("subvenly_fuentes_revisadas")||"{}")||{}}catch(e){}
@@ -1086,7 +1094,7 @@ function renderSourceChanges(){
  ids.forEach(function(id){var v=VF[id],src=FUENTES.find(function(x){return x.id===id})||{},ch=(v.cambios||[]),last=ch.length?ch[ch.length-1]:null;
   var card=el("article","card"),h=txt("h3",src.nombre||id);card.appendChild(h);
   card.appendChild(txt("p","Posible cambio detectado · última comprobación: "+(v.comprobado||"fecha no indicada")+". Revisa las fechas, requisitos y bases antes de actualizar la ficha."));
-  if(last){card.appendChild(txt("p","Cambio detectado el "+(last.fecha||"fecha no indicada")));if(last.antes)card.appendChild(txt("p","Texto anterior: "+last.antes.slice(0,350)));if(last.despues)card.appendChild(txt("p","Texto actual: "+last.despues.slice(0,350)))}
+  if(last){card.appendChild(txt("p","Cambio detectado el "+(last.fecha||"fecha no indicada")))}
   var row=el("div","row"),link=el("a","btn alt","Abrir fuente oficial");link.href=v.url||src.url||"#";link.target="_blank";link.rel="noopener";row.appendChild(link);
   var b=el("button","btn","Marcar revisado en este dispositivo");b.type="button";b.onclick=function(){vistos[id]=last?(last.despues_hash||last.fecha||""):(v.hash||v.comprobado||"");LS.set("subvenly_fuentes_revisadas",JSON.stringify(vistos));renderSourceChanges()};row.appendChild(b);card.appendChild(row);list.appendChild(card);
  });
@@ -1104,6 +1112,8 @@ function renderSources(){
   var row=el("div","row"),link=el("a","btn alt","Abrir fuente");link.href=src.url;link.target="_blank";link.rel="noopener";row.appendChild(link);card.appendChild(row);list.appendChild(card);
  });
 }
+function cambiarSeccion(nombre){var ayudas=nombre==="ayudas";document.getElementById("view-ayudas").hidden=!ayudas;document.getElementById("view-licitaciones").hidden=ayudas;document.getElementById("tab-ayudas").setAttribute("aria-selected",String(ayudas));document.getElementById("tab-licitaciones").setAttribute("aria-selected",String(!ayudas))}
+document.getElementById("tab-ayudas").onclick=function(){cambiarSeccion("ayudas")};document.getElementById("tab-licitaciones").onclick=function(){cambiarSeccion("licitaciones")};
 function init(){
  [["perfil",renderProfile],["filtros",renderFilters],["fichas",renderList],["cabecera de novedades",buildNovTop],["novedades",renderNovedades],["cabecera de licitaciones",buildLicTop],["licitaciones",renderLic],["cambios en fuentes",renderSourceChanges],["fuentes",renderSources]].forEach(function(paso){
   try{paso[1]()}catch(e){console.error("Subvenly: no se ha podido renderizar la sección '"+paso[0]+"'.",e)}
