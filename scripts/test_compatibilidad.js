@@ -24,12 +24,14 @@ const context = {
       t.startsWith("estatal") ? "Estatal" : t.includes("autonom") || t === "regional" ? "Autonómica" :
       t.includes("local") ? "Local" : "Otros";
   },
-  ccaaDe: value => String(value || ""),
+  CCAA: [["Andalucía","andalucia"],["Aragón","aragon"],["Asturias","asturias|principado de asturias"],["Illes Balears","illes balears|islas baleares"],["Canarias","canarias"],["Cantabria","cantabria"],["Castilla y León","castilla y leon"],["Castilla-La Mancha","castilla-la mancha|castilla la mancha"],["Cataluña","cataluna|catalunya"],["Comunitat Valenciana","comunitat valenciana|comunidad valenciana"],["Extremadura","extremadura"],["Galicia","galicia"],["Comunidad de Madrid","comunidad de madrid"],["Región de Murcia","region de murcia"],["Navarra","navarra|comunidad foral de navarra"],["País Vasco","pais vasco|euskadi"],["La Rioja","la rioja"],["Ceuta","ceuta|ciudad autonoma de ceuta"],["Melilla","melilla|ciudad autonoma de melilla"]],
   tiposBen: value => value && typeof value === "object" ? value : null
 };
 vm.createContext(context);
-vm.runInContext([activeFunction("evalAid"), activeFunction("encajeNov")].join("\n"), context);
+vm.runInContext([activeFunction("evalAid"), activeFunction("ccaaDe"), activeFunction("encajeNov")].join("\n"), context);
 
+assertEqual(context.ccaaDe("COMUNIDAD FORAL DE NAVARRA"), "Navarra", "La comunidad foral de Navarra debe reconocerse por su nombre oficial");
+assertEqual(context.ccaaDe("Provincia de Madrid"), "", "No debe inferirse la comunidad autónoma por una coincidencia parcial");
 function testAid(label, answerValues, aid, expected) {
   Object.keys(values).forEach(k => delete values[k]);
   Object.assign(values, answerValues);
