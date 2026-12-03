@@ -15,6 +15,7 @@ import actualizar
 import actualizar_licitaciones
 import actualizar_ue
 import actualizar_cido
+import limpiar_cerradas
 import vigilar_fuentes
 import hashlib
 
@@ -428,6 +429,25 @@ class TestRetencionNovedades(unittest.TestCase):
             self.assertEqual(len(salida["items"]), 4221)
             self.assertTrue(ids_cido.issubset(ids_guardados))
             self.assertIn("UE-HORIZON-TEST-NEW", ids_guardados)
+
+
+class TestLimpiezaConvocatoriasCerradas(unittest.TestCase):
+    def test_retira_cerradas_y_conserva_abiertas_o_futuras(self):
+        hoy = dt.date(2026, 12, 3)
+        items = [
+            {"id": "cerrada", "estadoConvocatoria": "cerrada"},
+            {"id": "vencida", "plazo_fin": "2026-11-30"},
+            {"id": "abierta", "plazo_fin": "2026-12-10"},
+            {"id": "futura", "pend": True, "cierre": "2026-11-30"},
+            {"id": "permanente", "perm": True},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = Path(tmp) / "novedades.json"
+            ruta.write_text(json.dumps({"items": items, "estadoActualizacion": "correcta"}), encoding="utf-8")
+            self.assertEqual(limpiar_cerradas.limpiar_archivo(ruta, hoy), 2)
+            salida = json.loads(ruta.read_text(encoding="utf-8"))
+            self.assertEqual({x["id"] for x in salida["items"]}, {"abierta", "futura", "permanente"})
+            self.assertEqual(salida["estadoActualizacion"], "correcta")
 
 
 class TestDecodificacionBDNS(unittest.TestCase):
