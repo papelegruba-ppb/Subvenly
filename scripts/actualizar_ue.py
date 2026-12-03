@@ -129,7 +129,7 @@ def main():
             previo[n["id"]]["visto"] = visto
     limite = (hoy - dt.timedelta(days=RETENCION_DIAS)).isoformat()
     nueva_lim = (hoy - dt.timedelta(days=NUEVA_DIAS)).isoformat()
-    items = [i for i in previo.values() if (i["fecha"] >= limite or (i.get("plazo_fin") and i["plazo_fin"] >= hoy.isoformat())) and not (i.get("cierre") and i["cierre"] < hoy.isoformat())]
+    items = [i for i in previo.values() if (i["fecha"] >= limite or (i.get("plazo_fin") and i["plazo_fin"] >= hoy.isoformat())) and str(i.get("estadoConvocatoria") or "").casefold() not in ("cerrada", "cerrado", "fuera de plazo", "plazo vencido") and not ((i.get("plazo_fin") or i.get("cierre")) and (i.get("plazo_fin") or i.get("cierre")) < hoy.isoformat())]
     for i in items:
         i["nueva"] = i["visto"] >= nueva_lim
     items.sort(key=lambda i: (i["fecha"], i["id"]), reverse=True)
