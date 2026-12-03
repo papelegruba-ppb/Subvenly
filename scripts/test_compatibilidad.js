@@ -93,20 +93,31 @@ novelty("19. Ayuda europea con beneficiarios compatibles",
 novelty("20. Ayuda europea sin beneficiarios identificados",
   {n1:"Unión Europea",n2:"Unión Europea",beneficiarios:""}, profile(), "mid");
 
-const orientador = [activeFunction("normalizarConsultaChat"), activeFunction("tokenizarConsultaChat")].join("\\n");
-vm.runInContext(orientador, context);
+const chatSourceStart = html.indexOf("var CHAT_CONCEPTOS=");
+const chatSourceEnd = html.indexOf("\nfunction initChatFilter()", chatSourceStart);
+if (chatSourceStart < 0 || chatSourceEnd < 0) throw new Error("No se encuentra el motor local del orientador");
+vm.runInContext(html.slice(chatSourceStart, chatSourceEnd), context);
+context.chatTokens = [];
 assertEqual(context.normalizarConsultaChat("AUTÓNOMA, energía y alquiler"), "autonoma energia y alquiler", "El orientador debe normalizar tildes y mayúsculas");
-assertEqual(context.tokenizarConsultaChat("Soy autónomo y busco subvenciones para contratar una persona").join(","), "autonom,contrat,trabajador", "El orientador debe reconocer autónomos y contratación sin palabras de relleno");
-assertEqual(context.tokenizarConsultaChat("Quiero ayuda para mi vivienda").join(","), "vivienda", "El orientador debe eliminar palabras genéricas");
+assertEqual(context.tokenizarConsultaChat("Soy autónomo y busco subvenciones para contratar una persona").join(","), "autonom,contrat", "El orientador debe reconocer autónomos y contratación");
+assertEqual(context.tokenizarConsultaChat("Quiero ayuda para mi vivienda").join(","), "vivienda", "El orientador debe reconocer vivienda aunque se describa como ayuda para casa");
 assertEqual(context.tokenizarConsultaChat("paro y subsidio").join(","), "desempleo", "El orientador debe unificar paro y subsidio");
 assertEqual(context.tokenizarConsultaChat("a de y o").length, 0, "El orientador debe pedir más detalle ante una consulta sin términos útiles");
 assertEqual(context.tokenizarConsultaChat("uno dos tres cuatro cinco seis siete ocho nueve diez once doce").length, 8, "El orientador debe limitar el número de términos");
+context.chatTokens = ["desempleo"];
+if (!context.coincideConsultaChat("prestacion contributiva por desempleo")) throw new Error("Debe reconocer prestaciones contributivas por desempleo");
+if (!context.coincideConsultaChat("me he quedado sin trabajo")) throw new Error("Debe reconocer expresiones cotidianas de desempleo");
+context.chatTokens = ["vivienda"];
+if (!context.coincideConsultaChat("ayuda para el alquiler de vivienda habitual")) throw new Error("Debe reconocer alquiler y vivienda como el mismo ámbito");
+context.chatTokens = ["autonom","contrat"];
+if (!context.coincideConsultaChat("subvencion para autonomos que contratan trabajadores")) throw new Error("Debe combinar conceptos para filtrar el catálogo");
+if (context.coincideConsultaChat("ayuda para estudios universitarios")) throw new Error("No debe mostrar resultados sin coincidencia temática");
 if (!html.includes('Buscaré coincidencias únicamente en las ayudas y subvenciones disponibles en Subvenly') ||
-    !html.includes('chatTokens.filter(function(term){return texto.indexOf(term)>=0}')) {
+    !html.includes("coincideConsultaChat(texto)")) {
   throw new Error("El orientador debe filtrar el catálogo local de Subvenly");
 }
 const chatFn = activeFunction("initChatFilter");
 if (/fetch\\s*\\(|XMLHttpRequest|https?:\\/\\//i.test(chatFn)) {
   throw new Error("El orientador no debe realizar búsquedas externas");
 }
-console.log("OK: 28 pruebas de compatibilidad, territorio, privacidad y orientador local.");
+console.log("OK: pruebas de compatibilidad, territorio, privacidad y orientador conversacional local.");
