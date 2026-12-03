@@ -92,13 +92,32 @@ def iso(f):
             pass
     return ""
 
+def decodificar_json_respuesta(contenido, charset=None):
+    """Decodifica JSON tolerando BOM UTF-8 y respuestas con charset incorrecto."""
+    codificaciones = ["utf-8-sig"]
+    if charset:
+        codificaciones.append(charset)
+    codificaciones.extend(["cp1252", "latin-1"])
+    ultimo_error = None
+    for indice, codificacion in enumerate(dict.fromkeys(codificaciones)):
+        try:
+            resultado = json.loads(contenido.decode(codificacion))
+            if indice:
+                print("  aviso: respuesta BDNS decodificada con {}".format(codificacion))
+            return resultado
+        except (UnicodeDecodeError, LookupError, json.JSONDecodeError) as exc:
+            ultimo_error = exc
+    raise ValueError("La respuesta BDNS no contiene JSON decodificable: {}".format(ultimo_error))
+
 def get(url, intentos=3):
     req = urllib.request.Request(url, headers={"User-Agent": "Subvenly/1.0 (+actualizacion nocturna)", "Accept": "application/json"})
     for i in range(intentos):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+                cabeceras = getattr(r, "headers", None)
+                charset = cabeceras.get_content_charset() if cabeceras and hasattr(cabeceras, "get_content_charset") else None
+                return decodificar_json_respuesta(r.read(), charset)
+        except (urllib.error.URLError, TimeoutError, ValueError) as e:
             print(f"  intento {i+1}/{intentos} fallido: {e}")
             time.sleep(3 * (i + 1))
     raise RuntimeError("No se pudo consultar la BDNS tras varios intentos")
