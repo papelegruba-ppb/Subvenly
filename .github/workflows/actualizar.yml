@@ -1,4 +1,4 @@
-name: Actualizar y publicar
+name: Actualizar datos de Subvenly
 
 on:
   schedule:
@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: subvenly-publish
@@ -21,9 +19,6 @@ jobs:
     if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 55
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -111,17 +106,7 @@ jobs:
           git add data
           git diff --cached --quiet || (git commit -m "Actualización automática de novedades" && git push)
 
-      - name: Preparar la web
-        run: |
-          mkdir _site
-          cp -r index.html favicon.svg assets fonts data _site/
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      # GitHub conserva los datos; Vercel publica automáticamente los cambios del repositorio.
 
       - name: Resumen de actualización y cobertura
         if: always()
