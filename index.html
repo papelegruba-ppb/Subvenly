@@ -1053,7 +1053,7 @@ function renderList(){
   var k=estado(a).k;
   if(k==="closed")return false;
   var pasaEstado=est==="Todas"||(est==="Cerradas"&&k==="closed")||(est==="Abiertas"&&(k==="open"||k==="perm"||k==="soon"))||(est==="Pendientes"&&k==="pending")||(est==="Por verificar"&&k==="verify");
-  var texto=nrm([a.titulo,a.organo,a.ambito,a.tipo,a.categoria,a.resumen,a.importe,(a.requisitos||[]).join(" ")].join(" "));
+  var texto=nrm([a.titulo,a.organo,a.ambito,a.tipo,a.categoria,a.resumen,a.finalidad,a.objeto,a.importe,Array.isArray(a.beneficiarios)?a.beneficiarios.join(" "):a.beneficiarios,(a.requisitos||[]).join(" ")].join(" "));
   var pasaTexto=!qAyuda||texto.indexOf(qAyuda)>=0;
   var pasaChat=coincideConsultaChat(texto);
   var pasaCompat=!compatAyuda||evalAid(a).s===compatAyuda;
