@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Probar rutas y personalización del test
         run: node scripts/test_rutas.js
       - name: Probar importadores y deduplicación de fuentes
