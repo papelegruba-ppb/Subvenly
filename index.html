@@ -1135,12 +1135,15 @@ var CHAT_CONCEPTOS={
 var CHAT_STOP=("para por con sin una uno unas unos el la los las de del al y o que necesito quiero busco tengo soy estoy mi me en sobre ayuda ayudas subvencion subvenciones puedo podria necesito saber si busco busca buscar persona personas soy somos").split(" ");
 function normalizarConsultaChat(t){return String(t||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function tokenizarConsultaChat(texto){
- var limpio=normalizarConsultaChat(texto),vistos={},tokens=[];
+ var limpio=normalizarConsultaChat(texto),vistos={},cubiertas={},tokens=[];
  Object.keys(CHAT_CONCEPTOS).forEach(function(concepto){
-  if(CHAT_CONCEPTOS[concepto].palabras.some(function(p){return limpio.indexOf(normalizarConsultaChat(p))>=0})){vistos[concepto]=true}
+  CHAT_CONCEPTOS[concepto].palabras.forEach(function(p){
+   var frase=normalizarConsultaChat(p);
+   if(limpio.indexOf(frase)>=0){vistos[concepto]=true;frase.split(/\s+/).forEach(function(parte){cubiertas[parte]=true})}
+  });
  });
  limpio.split(/\s+/).forEach(function(p){
-  if(p.length>3&&CHAT_STOP.indexOf(p)<0&&!vistos[p]){vistos[p]=true;tokens.push(p)}
+  if(p.length>3&&CHAT_STOP.indexOf(p)<0&&!cubiertas[p]&&!vistos[p]){vistos[p]=true;tokens.push(p)}
  });
  return Object.keys(vistos).filter(function(k){return vistos[k]&&CHAT_CONCEPTOS[k]}).concat(tokens).slice(0,8);
 }
