@@ -302,7 +302,13 @@ def main():
     diagnostico.update(resumen)
     diagnostico["porFuente"] = por_fuente
     diagnostico["errores"] = errores
-    diagnostico["estado"] = "parcial" if errores else "correcta"
+    limites = [nombre for nombre, cantidad in por_fuente.items() if cantidad >= 1000]
+    diagnostico["limitesAlcanzados"] = limites
+    diagnostico["motivosCobertura"] = [
+        "El RSS alcanzó 1.000 entradas; no se puede confirmar que el proveedor haya agotado el feed."
+        for _ in limites
+    ]
+    diagnostico["estado"] = "parcial" if errores or limites else "correcta"
     diagnostico["muestra"] = [{"id": x["id"], "titulo": x["titulo"], "link": x["link"], "fuenteUrl": x["fuenteUrl"]} for x in nuevos[:5]]
     escribir_json("_diagnostico_cido.json", diagnostico)
     print("CIDO RSS: {} recibidas, {} nuevas, {} conservadas.".format(resumen["recibidas"], resumen["nuevas"], resumen["conservadasCIDO"]))
