@@ -502,7 +502,7 @@ var NOV_MAX=15,novQ="",novN1="Todas",novT="Todos";
 function nrm(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 function n1lab(v){var k=nrm(v);if(k.indexOf("union europea")>=0)return"Unión Europea";return k.indexOf("estad")===0||k.indexOf("estatal")>=0?"Estatal":k.indexOf("autonom")>=0?"Autonómica":k.indexOf("local")>=0?"Local":"Otros"}
 function tit(t){t=String(t||"").toLowerCase();return t.replace(/(^|[\s\-\/(])([a-zñáéíóúüç])/g,function(m,a,b){return a+b.toUpperCase()})}
-function ccaaDe(t){var k=nrm(t).trim().replace(/\\s+/g," ");for(var i=0;i<CCAA.length;i++){if(CCAA[i][1].split("|").some(function(p){return k===nrm(p).trim()}))return CCAA[i][0]}return ""}
+function ccaaDe(t){var k=nrm(t).trim().replace(/\s+/g," ");for(var i=0;i<CCAA.length;i++){if(CCAA[i][1].split("|").some(function(p){return k===nrm(p).trim()}))return CCAA[i][0]}return ""}
 var novTodas=false,NOV_OCULTAS=0;
 function fuenteNov(n){
   var id=String(n&&n.id||"").toLowerCase(),link=String(n&&n.link||"").toLowerCase();
@@ -1118,9 +1118,9 @@ function initChatFilter(){
  var reset=document.getElementById("chat-filter-reset");if(!form||!input||!feedback||!reset)return;
  var stop=(" para por con sin una uno unas unos el la los las de del al y o que necesito quiero necesito busco tengo soy estoy mi me en sobre ayuda subvencion subvenciones ayudas").split(" ");
  var aliases={"autonomo":"autonom","autonoma":"autonom","autonomos":"autonom","autonomas":"autonom","empresa":"empresa","empresas":"empresa","pyme":"pyme","pymes":"pyme","contratar":"contrat","contratacion":"contrat","empleado":"trabajador","empleada":"trabajador","trabajadores":"trabajador","trabajadoras":"trabajador","alquiler":"alquiler","vivienda":"vivienda","casa":"vivienda","nacimiento":"nacimiento","bebe":"nacimiento","hijo":"familia","hija":"familia","hijos":"familia","familia":"familia","estudiar":"estudio","estudios":"estudio","discapacidad":"discapacidad","dependencia":"dependencia","desempleo":"desempleo","paro":"desempleo","subsidio":"desempleo","jubilacion":"jubilacion","violencia":"violencia","mujer":"mujer","digital":"digital","energia":"energia","rehabilitacion":"rehabilitacion","formacion":"formacion","inversion":"inversion","crear":"crear","abrir":"crear","negocio":"empresa"};
- function normalizar(t){return t.toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim()}
+ function normalizar(t){return t.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim()}
  function buscar(texto){
-  var palabras=normalizar(texto).split(/\\s+/).filter(function(x){return x.length>2&&stop.indexOf(x)<0});
+  var palabras=normalizar(texto).split(/\s+/).filter(function(x){return x.length>2&&stop.indexOf(x)<0});
   var vistos={};chatTokens=[];
   palabras.forEach(function(p){var k=aliases[p]||p;if(!vistos[k]){vistos[k]=true;chatTokens.push(k)}});
   chatTokens=chatTokens.slice(0,8);
