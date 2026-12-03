@@ -27,5 +27,7 @@ jobs:
         run: node scripts/test_rutas.js
       - name: Probar importadores y deduplicación de fuentes
         run: python scripts/test_actualizadores.py
+      - name: Comprobar sintaxis Python
+        run: python -m compileall -q scripts
       - name: Validar catálogo, fuentes, territorio y JavaScript
         run: python scripts/validar_datos.py
