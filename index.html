@@ -1113,15 +1113,19 @@ function encajeNov(n,pf){
  else {var coincide=(pf.aut&&c.aut)||(pf.soc&&c.soc)||(pf.particular&&c.persona);if(!coincide){if(pf.perfil==="particular"&&!c.persona)unk=true;else if(pf.aut||pf.soc)bad=true;else unk=true;why.push("comprueba los beneficiarios exactos")}}
  return{s:bad?"no":unk?"mid":"si",why:why};
 }
+function normalizarConsultaChat(t){return String(t||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim()}
+function tokenizarConsultaChat(texto){
+ var stop=(" para por con sin una uno unas unos el la los las de del al y o que necesito quiero busco tengo soy estoy mi me en sobre ayuda subvencion subvenciones").split(" ");
+ var aliases={"autonomo":"autonom","autonoma":"autonom","autonomos":"autonom","autonomas":"autonom","empresa":"empresa","empresas":"empresa","pyme":"pyme","pymes":"pyme","contratar":"contrat","contratacion":"contrat","empleado":"trabajador","empleada":"trabajador","trabajadores":"trabajador","trabajadoras":"trabajador","alquiler":"alquiler","vivienda":"vivienda","casa":"vivienda","nacimiento":"nacimiento","bebe":"nacimiento","hijo":"familia","hija":"familia","hijos":"familia","familia":"familia","estudiar":"estudio","estudios":"estudio","discapacidad":"discapacidad","dependencia":"dependencia","desempleo":"desempleo","paro":"desempleo","subsidio":"desempleo","jubilacion":"jubilacion","violencia":"violencia","mujer":"mujer","digital":"digital","energia":"energia","rehabilitacion":"rehabilitacion","formacion":"formacion","inversion":"inversion","crear":"crear","abrir":"crear","negocio":"empresa"};
+ var vistos={},tokens=[];
+ normalizarConsultaChat(texto).split(/\\s+/).filter(function(x){return x.length>2&&stop.indexOf(x)<0}).forEach(function(p){var k=aliases[p]||p;if(!vistos[k]){vistos[k]=true;tokens.push(k)}});
+ return tokens.slice(0,8);
+}
 function initChatFilter(){
  var form=document.getElementById("chat-filter-form"),input=document.getElementById("chat-filter-input"),feedback=document.getElementById("chat-filter-feedback");
  var reset=document.getElementById("chat-filter-reset");if(!form||!input||!feedback||!reset)return;
- var stop=(" para por con sin una uno unas unos el la los las de del al y o que necesito quiero necesito busco tengo soy estoy mi me en sobre ayuda subvencion subvenciones ayudas").split(" ");
- var aliases={"autonomo":"autonom","autonoma":"autonom","autonomos":"autonom","autonomas":"autonom","empresa":"empresa","empresas":"empresa","pyme":"pyme","pymes":"pyme","contratar":"contrat","contratacion":"contrat","empleado":"trabajador","empleada":"trabajador","trabajadores":"trabajador","trabajadoras":"trabajador","alquiler":"alquiler","vivienda":"vivienda","casa":"vivienda","nacimiento":"nacimiento","bebe":"nacimiento","hijo":"familia","hija":"familia","hijos":"familia","familia":"familia","estudiar":"estudio","estudios":"estudio","discapacidad":"discapacidad","dependencia":"dependencia","desempleo":"desempleo","paro":"desempleo","subsidio":"desempleo","jubilacion":"jubilacion","violencia":"violencia","mujer":"mujer","digital":"digital","energia":"energia","rehabilitacion":"rehabilitacion","formacion":"formacion","inversion":"inversion","crear":"crear","abrir":"crear","negocio":"empresa"};
- function normalizar(t){return t.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim()}
  function buscar(texto){
-  var palabras=normalizar(texto).split(/\s+/).filter(function(x){return x.length>2&&stop.indexOf(x)<0});
-  var vistos={};chatTokens=[];
+  chatTokens=tokenizarConsultaChat(texto);  var vistos={};chatTokens=[];
   palabras.forEach(function(p){var k=aliases[p]||p;if(!vistos[k]){vistos[k]=true;chatTokens.push(k)}});
   chatTokens=chatTokens.slice(0,8);
   busquedaAyuda="";tipo="Todas";est="Todas";categoriaAyuda="";ambitoAyuda="";organoAyuda="";compatAyuda="";
