@@ -110,7 +110,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .lead,.card p:not(.meta),.card li,.pane p,.pane li,.notice,.miss li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:520px){.lead,.card p:not(.meta),.card li,.pane p,.pane li,.notice,.miss li{text-align:left}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.chat-panel{margin:18px 0}.chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.chat-panel{margin:18px 0}.chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.chat-followup{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chat-followup button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:.88rem;cursor:pointer}.chat-followup button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
 .chat-form .fld{min-width:0;margin:0}.chat-feedback{margin:10px 0 0;color:var(--mut);font-size:.9rem}
 @media(max-width:620px){.chat-form{grid-template-columns:1fr 1fr}.chat-form .fld{grid-column:1/-1}.chat-form button{width:100%}}
 </style>
@@ -139,6 +139,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <button class="btn alt" id="chat-filter-reset" type="button">Limpiar</button>
     </form>
     <p id="chat-filter-feedback" class="chat-feedback" role="status" aria-live="polite">No necesitas conocer el nombre de la ayuda. Cuéntanos qué quieres resolver.</p>
+    <div id="chat-followup" class="chat-followup" aria-live="polite"></div>
   </section>
   <section class="panel" aria-labelledby="tt">
     <h2 id="tt">Cuéntame quién eres</h2>
@@ -1054,7 +1055,7 @@ function renderList(){
   var pasaEstado=est==="Todas"||(est==="Cerradas"&&k==="closed")||(est==="Abiertas"&&(k==="open"||k==="perm"||k==="soon"))||(est==="Pendientes"&&k==="pending")||(est==="Por verificar"&&k==="verify");
   var texto=nrm([a.titulo,a.organo,a.ambito,a.tipo,a.categoria,a.resumen,a.importe,(a.requisitos||[]).join(" ")].join(" "));
   var pasaTexto=!qAyuda||texto.indexOf(qAyuda)>=0;
-  var pasaChat=!chatTokens.length||chatTokens.filter(function(term){return texto.indexOf(term)>=0}).length>=Math.max(1,Math.ceil(chatTokens.length*0.5));
+  var pasaChat=coincideConsultaChat(texto);
   var pasaCompat=!compatAyuda||evalAid(a).s===compatAyuda;
   return aplicaPerfil(a)&&(tipo==="Todas"||a.tipo===tipo)&&pasaEstado&&pasaTexto&&pasaChat&&
    (!categoriaAyuda||a.categoria===categoriaAyuda)&&(!ambitoAyuda||a.ambito===ambitoAyuda)&&
@@ -1113,30 +1114,85 @@ function encajeNov(n,pf){
  else {var coincide=(pf.aut&&c.aut)||(pf.soc&&c.soc)||(pf.particular&&c.persona);if(!coincide){if(pf.perfil==="particular"&&!c.persona)unk=true;else if(pf.aut||pf.soc)bad=true;else unk=true;why.push("comprueba los beneficiarios exactos")}}
  return{s:bad?"no":unk?"mid":"si",why:why};
 }
-function normalizarConsultaChat(t){return String(t||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").trim()}
+var CHAT_CONCEPTOS={
+ autonom:{palabras:["autonom","cuenta propia","trabajador por cuenta propia","alta de autonom"]},
+ empresa:{palabras:["empresa","sociedad","pyme","pymes","negocio","comercio","microempresa","pequena empresa","mediana empresa","gran empresa"]},
+ contrat:{palabras:["contrat","contratacion","contratar","trabajador","trabajadora","emplead","crear empleo","nueva contratacion"]},
+ desempleo:{palabras:["desemple","paro","subsidio","prestacion contributiva","sin trabajo","perdi mi empleo","perder el empleo","despido","fin de contrato","sepe","buscar empleo","cese de actividad"]},
+ vivienda:{palabras:["vivienda","alquiler","arrendamiento","arrendat","casa","hipoteca","suministros","habitual","habitacion"]},
+ familia:{palabras:["familia","nacimiento","nacer","bebe","adopcion","hijo","hija","hijos","crianza","maternidad","paternidad","monoparental","familia numerosa"]},
+ discapacidad:{palabras:["discapacidad","incapacidad","dependencia","cuidador","cuidados","movilidad reducida"]},
+ estudio:{palabras:["estudio","estudios","beca","formacion","formacion profesional","universidad","matricula","estudiante","joven"]},
+ energia:{palabras:["energia","energet","placas solares","solar","eficiencia energetica","rehabilitacion energetica"]},
+ digital:{palabras:["digital","digitalizacion","informat","software","tecnologia","comercio electronico"]},
+ inversion:{palabras:["inversion","maquinaria","equipamiento","equipos","modernizacion","reforma","innovacion"]},
+ crear:{palabras:["crear","iniciar","emprender","emprendimiento","nuevo negocio","abrir","constitucion","puesta en marcha"]},
+ jubilacion:{palabras:["jubilacion","pension","cotizacion","cotizaciones","vida laboral","bases de cotizacion","retiro"]},
+ violencia:{palabras:["violencia","maltrato","agresion sexual","victima","proteccion"]},
+ fiscal:{palabras:["fiscal","impuesto","irpf","deduccion","tribut","hacienda"]},
+ internacional:{palabras:["union europea","europea","internacional","exportacion","exportar"]}
+};
+var CHAT_STOP=("para por con sin una uno unas unos el la los las de del al y o que necesito quiero busco tengo soy estoy mi me en sobre ayuda ayudas subvencion subvenciones puedo podria necesito saber si").split(" ");
+function normalizarConsultaChat(t){return String(t||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function tokenizarConsultaChat(texto){
- var stop=(" para por con sin una uno unas unos el la los las de del al y o que necesito quiero busco tengo soy estoy mi me en sobre ayuda subvencion subvenciones").split(" ");
- var aliases={"autonomo":"autonom","autonoma":"autonom","autonomos":"autonom","autonomas":"autonom","empresa":"empresa","empresas":"empresa","pyme":"pyme","pymes":"pyme","contratar":"contrat","contratacion":"contrat","empleado":"trabajador","empleada":"trabajador","persona":"trabajador","personas":"trabajador","trabajadores":"trabajador","trabajadoras":"trabajador","alquiler":"alquiler","vivienda":"vivienda","casa":"vivienda","nacimiento":"nacimiento","bebe":"nacimiento","hijo":"familia","hija":"familia","hijos":"familia","familia":"familia","estudiar":"estudio","estudios":"estudio","discapacidad":"discapacidad","dependencia":"dependencia","desempleo":"desempleo","paro":"desempleo","subsidio":"desempleo","jubilacion":"jubilacion","violencia":"violencia","mujer":"mujer","digital":"digital","energia":"energia","rehabilitacion":"rehabilitacion","formacion":"formacion","inversion":"inversion","crear":"crear","abrir":"crear","negocio":"empresa"};
- var vistos={},tokens=[];
- normalizarConsultaChat(texto).split(/\\s+/).filter(function(x){return x.length>2&&stop.indexOf(x)<0}).forEach(function(p){var k=aliases[p]||p;if(!vistos[k]){vistos[k]=true;tokens.push(k)}});
- return tokens.slice(0,8);
+ var limpio=normalizarConsultaChat(texto),vistos={},tokens=[];
+ Object.keys(CHAT_CONCEPTOS).forEach(function(concepto){
+  if(CHAT_CONCEPTOS[concepto].palabras.some(function(p){return limpio.indexOf(normalizarConsultaChat(p))>=0})){vistos[concepto]=true}
+ });
+ limpio.split(/\s+/).forEach(function(p){
+  if(p.length>3&&CHAT_STOP.indexOf(p)<0&&!vistos[p]){vistos[p]=true;tokens.push(p)}
+ });
+ return Object.keys(vistos).filter(function(k){return vistos[k]&&CHAT_CONCEPTOS[k]}).concat(tokens).slice(0,8);
+}
+function coincideConsultaChat(texto){
+ if(!chatTokens.length)return true;
+ var coincidencias=chatTokens.filter(function(concepto){
+  var grupo=CHAT_CONCEPTOS[concepto];
+  if(!grupo)return texto.indexOf(concepto)>=0;
+  return grupo.palabras.some(function(p){return texto.indexOf(normalizarConsultaChat(p))>=0});
+ }).length;
+ return coincidencias>=Math.max(1,Math.ceil(chatTokens.length*0.5));
+}
+function pintarSeguimientoChat(mensaje,opciones){
+ var c=document.getElementById("chat-followup");if(!c)return;c.innerHTML="";
+ if(mensaje)c.appendChild(txt("p",mensaje)).className="chat-feedback";
+ (opciones||[]).forEach(function(o){
+  var b=el("button","",o.label);b.type="button";b.onclick=o.onClick;c.appendChild(b);
+ });
 }
 function initChatFilter(){
  var form=document.getElementById("chat-filter-form"),input=document.getElementById("chat-filter-input"),feedback=document.getElementById("chat-filter-feedback");
  var reset=document.getElementById("chat-filter-reset");if(!form||!input||!feedback||!reset)return;
+ var consultaActual="";
  function buscar(texto){
-  chatTokens=tokenizarConsultaChat(texto);  var vistos={};chatTokens=[];
-  palabras.forEach(function(p){var k=aliases[p]||p;if(!vistos[k]){vistos[k]=true;chatTokens.push(k)}});
-  chatTokens=chatTokens.slice(0,8);
+  consultaActual=String(texto||"").trim();chatTokens=tokenizarConsultaChat(consultaActual);
   busquedaAyuda="";tipo="Todas";est="Todas";categoriaAyuda="";ambitoAyuda="";organoAyuda="";compatAyuda="";
   renderFilters();renderList();
   var total=document.querySelectorAll("#list .card").length;
-  if(!chatTokens.length){feedback.textContent="Cuéntame un poco más: por ejemplo, si buscas una ayuda para tu vivienda, tu familia, tu actividad o una contratación.";return}
-  feedback.textContent=total?"He revisado el catálogo de Subvenly y hay "+total+" resultado(s) que contienen coincidencias con tu descripción. Revisa los requisitos y el ámbito de cada ficha.":"No encuentro coincidencias claras con esas palabras en el catálogo actual. Prueba a describir el objetivo de otra forma o utiliza las preguntas de abajo.";
-  document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});
+  if(!chatTokens.length){
+   feedback.textContent="Cuéntame un poco más: por ejemplo, si buscas apoyo para tu vivienda, tu familia, tu actividad o una contratación.";
+  }else if(total){
+   feedback.textContent="He filtrado el catálogo de Subvenly con los temas que mencionas. Hay "+total+" ficha(s) coincidentes; comprueba el territorio, los requisitos y el plazo de cada una.";
+  }else{
+   feedback.textContent="No encuentro coincidencias claras en las fichas disponibles. Puedes probar con otras palabras o completar tu perfil para afinar el resultado.";
+  }
+  if(!A.perfil){
+   pintarSeguimientoChat("Para afinar los resultados, ¿desde qué perfil quieres buscar?",[
+    {label:"Particular o familia",onClick:function(){A.perfil="particular";save();renderProfile();refrescar();buscar(consultaActual);document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"})}},
+    {label:"Autónomo/a",onClick:function(){A.perfil="autonomo";save();renderProfile();refrescar();buscar(consultaActual);document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"})}},
+    {label:"Empresa o sociedad",onClick:function(){A.perfil="empresa";save();renderProfile();refrescar();buscar(consultaActual);document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"})}},
+    {label:"Para mí y mi negocio",onClick:function(){A.perfil="ambos";save();renderProfile();refrescar();buscar(consultaActual);document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"})}}
+   ]);
+  }else{
+   pintarSeguimientoChat("Tu perfil está seleccionado. Si falta territorio u otro dato, puedes completarlo en las preguntas de Subvenly.");
+  }
+  if(chatTokens.length)document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});
  }
  form.addEventListener("submit",function(e){e.preventDefault();buscar(input.value)});
- reset.addEventListener("click",function(){input.value="";chatTokens=[];renderList();feedback.textContent="Búsqueda limpiada. Puedes volver a contarme qué necesitas.";});
+ reset.addEventListener("click",function(){
+  input.value="";consultaActual="";chatTokens=[];busquedaAyuda="";pintarSeguimientoChat("");
+  renderFilters();renderList();feedback.textContent="Búsqueda limpiada. Puedes volver a contarme qué necesitas.";
+ });
 }
 function renderFilters(){
  var tipos=["Todas"].concat(Array.from(new Set(AIDS.map(function(a){return a.tipo}).filter(Boolean))).sort());
