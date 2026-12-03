@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const vm = require("node:vm");
 const html = fs.readFileSync("index.html", "utf8");
-if (/\\b(?:localStorage|sessionStorage)\\.(?:getItem|setItem)\\s*\\(/.test(html)) {
+if (/\b(?:localStorage|sessionStorage)\.(?:getItem|setItem)\s*\(/.test(html)) {
   throw new Error("Las respuestas del test no deben leerse ni persistirse en el almacenamiento del navegador.");
 }
 if (!html.includes('localStorage.removeItem("ans_subvenly")') || !html.includes('sessionStorage.removeItem("ans_subvenly")')) {
