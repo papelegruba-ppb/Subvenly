@@ -27,7 +27,7 @@ def esta_cerrada(item, hoy=None, ahora=None):
     if item.get("cerrada") is True:
         return True
     estado = normalizar(item.get("estadoConvocatoria") or item.get("estadoManual") or "")
-    if any(x in estado for x in ("cerrada", "cerrado", "fuera de plazo", "plazo vencido", "no se debe presentar como abierta")):
+    if any(x in estado for x in ("cerrada", "cerrado", "fuera de plazo", "plazo vencido", "fin de plazo", "agotamiento de credito", "no se debe presentar como abierta")):
         return True
     fin = str(item.get("plazo_fin") or item.get("cierre") or "")[:10]
     try:
@@ -35,8 +35,6 @@ def esta_cerrada(item, hoy=None, ahora=None):
             return True
     except ValueError:
         pass
-    if item.get("pend") is True:
-        return False
     fecha_hora = str(item.get("cierreFechaHora") or "")
     if fecha_hora:
         try:
@@ -47,6 +45,8 @@ def esta_cerrada(item, hoy=None, ahora=None):
                 return True
         except ValueError:
             pass
+    if item.get("pend") is True:
+        return False
     return False
 
 
