@@ -1123,7 +1123,7 @@ function renderSourceChanges(){
   card.appendChild(txt("p","Posible cambio detectado · última comprobación: "+(v.comprobado||"fecha no indicada")+". Revisa las fechas, requisitos y bases antes de actualizar la ficha."));
   if(last){card.appendChild(txt("p","Cambio detectado el "+(last.fecha||"fecha no indicada")))}
   var row=el("div","row"),link=el("a","btn alt","Abrir fuente oficial");link.href=v.url||src.url||"#";link.target="_blank";link.rel="noopener";row.appendChild(link);
-  var b=el("button","btn","Marcar revisado en este dispositivo");b.type="button";b.onclick=function(){vistos[id]=last?(last.despues_hash||last.fecha||""):(v.hash||v.comprobado||"");renderSourceChanges()};row.appendChild(b);card.appendChild(row);list.appendChild(card);
+  var b=el("button","btn","Marcar revisado");b.type="button";b.onclick=function(){vistos[id]=last?(last.despues_hash||last.fecha||""):(v.hash||v.comprobado||"");renderSourceChanges()};row.appendChild(b);card.appendChild(row);list.appendChild(card);
  });
 }
 
