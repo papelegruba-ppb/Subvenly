@@ -437,6 +437,7 @@ class TestLimpiezaConvocatoriasCerradas(unittest.TestCase):
         items = [
             {"id": "cerrada", "estadoConvocatoria": "cerrada"},
             {"id": "vencida", "plazo_fin": "2026-11-30"},
+            {"id": "pendiente-vencida", "pend": True, "cierre": "2026-11-30"},
             {"id": "abierta", "plazo_fin": "2026-12-10"},
             {"id": "futura", "pend": True, "cierre": "2027-01-30"},
             {"id": "permanente", "perm": True},
@@ -444,7 +445,7 @@ class TestLimpiezaConvocatoriasCerradas(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ruta = Path(tmp) / "novedades.json"
             ruta.write_text(json.dumps({"items": items, "estadoActualizacion": "correcta"}), encoding="utf-8")
-            self.assertEqual(limpiar_cerradas.limpiar_archivo(ruta, hoy), 2)
+            self.assertEqual(limpiar_cerradas.limpiar_archivo(ruta, hoy), 3)
             salida = json.loads(ruta.read_text(encoding="utf-8"))
             self.assertEqual({x["id"] for x in salida["items"]}, {"abierta", "futura", "permanente"})
             self.assertEqual(salida["estadoActualizacion"], "correcta")
