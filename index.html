@@ -267,7 +267,7 @@ var FALTA={
   tarifa:"haber disfrutado de tarifa plana o cuota reducida como autónomo",hacienda:"estar al corriente con Hacienda y la Seguridad Social",
   catalunya:"que la actividad o el centro de trabajo esté en Cataluña",madrid:"que la actividad o el centro de trabajo esté en la Comunidad de Madrid",
   plantilla:{si:"tener personas trabajadoras en tu empresa",no:"no tener personas trabajadoras a tu cargo (autónomo sin plantilla)"},contratar:"tener previsto contratar a una persona",
-  sl:"tener constituida una sociedad (SL)",sl24:"que la sociedad tenga menos de 24 meses de vida",amb:"tener un centro de trabajo en el Área Metropolitana de Barcelona",centre:"que el local esté en el Centro Histórico de Lleida",jovenyo:"tener entre 18 y 29 años e inscribirte en Garantía Juvenil (como mínimo el día antes del alta)",lleida:"tener el local a pie de calle en la ciudad de Lleida",ponent:"estar en la provincia de Lleida, fuera del Segrià",bcn:"que la persona contratada esté empadronada en la ciudad de Barcelona",indefinido:"que el contrato sea indefinido",joven:"que la persona contratada sea menor de 30 años e inscrita en Garantía Juvenil"
+  beneficiarios:"confirmar en las bases si admite tu tipo de beneficiario y tamaño de empresa",sl:"tener constituida una sociedad (SL)",sl24:"que la sociedad tenga menos de 24 meses de vida",amb:"tener un centro de trabajo en el Área Metropolitana de Barcelona",centre:"que el local esté en el Centro Histórico de Lleida",jovenyo:"tener entre 18 y 29 años e inscribirte en Garantía Juvenil (como mínimo el día antes del alta)",lleida:"tener el local a pie de calle en la ciudad de Lleida",ponent:"estar en la provincia de Lleida, fuera del Segrià",bcn:"que la persona contratada esté empadronada en la ciudad de Barcelona",indefinido:"que el contrato sea indefinido",joven:"que la persona contratada sea menor de 30 años e inscrita en Garantía Juvenil"
 };
 function falta(k,a){var f=FALTA[k];return typeof f==="object"?f[a.reqs[k]]:f}
 var AIDS=[],NOV={items:[]},LIC={items:[]},VIG={};
@@ -405,9 +405,10 @@ function mkCard(it,mode,answered){var a=it.a,e=it.e,s=estado(a),closed=s.k==="cl
   c.appendChild(row);return c}
 function aplicaPerfil(a){
   if(!A.perfil)return true;
-  if(A.perfil==="particular")return a.perfil==="personal";
-  if(A.perfil==="empresa")return a.perfil!=="personal";
-  if(A.perfil==="autonomo")return a.perfil!=="personal";
+  var b=Array.isArray(a.beneficiarios)?a.beneficiarios:[];
+  if(A.perfil==="particular")return b.indexOf("particulares")>=0||b.indexOf("por_verificar")>=0||a.perfil==="personal";
+  if(A.perfil==="autonomo")return b.indexOf("autonomos")>=0||b.indexOf("por_verificar")>=0||a.perfil==="negocio";
+  if(A.perfil==="empresa")return b.some(function(x){return ["microempresas","pymes","grandes_empresas","empresas"].indexOf(x)>=0})||b.indexOf("por_verificar")>=0||a.perfil==="negocio";
   if(A.perfil==="ambos")return true;
   return true;
 }
@@ -676,7 +677,7 @@ function valorAid(k,a){
  }
  return eff(k);
 }
-function evalAid(a){var bad=[],unk=[];var reqs=a.reqs||{};Object.keys(reqs).forEach(function(k){var v=valorAid(k,a),esperado=reqs[k];if(v===undefined||v===null||v===""||v==="nose"){unk.push(k);return}if(esperado&&typeof esperado==="object"&&!Array.isArray(esperado)){if(Array.isArray(esperado.oneOf)&&esperado.oneOf.indexOf(v)<0){bad.push(k);return}if(esperado.min!==undefined||esperado.max!==undefined){var n=Number(v);if(!Number.isFinite(n)){unk.push(k);return}if((esperado.min!==undefined&&n<esperado.min)||(esperado.max!==undefined&&n>esperado.max))bad.push(k);return}unk.push(k);return}if(v!==esperado)bad.push(k)});if(!Object.keys(reqs).length)unk.push("bases");if(a.pend||a.estadoManual||a.verificacionPendiente)unk.push("bases");unk=Array.from(new Set(unk));return{s:bad.length?"no":unk.length?"mid":"si",bad:bad,unk:unk}}
+function evalAid(a){var bad=[],unk=[];var beneficiarios=Array.isArray(a.beneficiarios)?a.beneficiarios:[];if(!beneficiarios.length||beneficiarios.indexOf("por_verificar")>=0)unk.push("beneficiarios");var reqs=a.reqs||{};Object.keys(reqs).forEach(function(k){var v=valorAid(k,a),esperado=reqs[k];if(v===undefined||v===null||v===""||v==="nose"){unk.push(k);return}if(esperado&&typeof esperado==="object"&&!Array.isArray(esperado)){if(Array.isArray(esperado.oneOf)&&esperado.oneOf.indexOf(v)<0){bad.push(k);return}if(esperado.min!==undefined||esperado.max!==undefined){var n=Number(v);if(!Number.isFinite(n)){unk.push(k);return}if((esperado.min!==undefined&&n<esperado.min)||(esperado.max!==undefined&&n>esperado.max))bad.push(k);return}unk.push(k);return}if(v!==esperado)bad.push(k)});if(!Object.keys(reqs).length)unk.push("bases");if(a.pend||a.estadoManual||a.verificacionPendiente)unk.push("bases");unk=Array.from(new Set(unk));return{s:bad.length?"no":unk.length?"mid":"si",bad:bad,unk:unk}}
 function camino(){
  if(!A.perfil)return "";
  if(A.perfil==="particular")return "particular";
