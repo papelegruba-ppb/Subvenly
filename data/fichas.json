@@ -384,7 +384,8 @@
           "primer_hijo",
           "otro_hijo"
         ]
-      }
+      },
+      "nacimientoRequisitos": "si"
     },
     "requisitos": [
       "Estar afiliado/a y en alta o en situación asimilada al alta al inicio del periodo de descanso, y cumplir los demás requisitos legales.",
