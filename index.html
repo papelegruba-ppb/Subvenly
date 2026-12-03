@@ -1118,7 +1118,7 @@ var CHAT_CONCEPTOS={
  autonom:{palabras:["autonom","cuenta propia","trabajador por cuenta propia","alta de autonom"]},
  empresa:{palabras:["empresa","sociedad","pyme","pymes","negocio","comercio","microempresa","pequena empresa","mediana empresa","gran empresa"]},
  contrat:{palabras:["contrat","contratacion","contratar","trabajador","trabajadora","emplead","crear empleo","nueva contratacion"]},
- desempleo:{palabras:["desemple","paro","subsidio","prestacion contributiva","sin trabajo","perdi mi empleo","perder el empleo","despido","fin de contrato","sepe","buscar empleo","cese de actividad"]},
+ desempleo:{palabras:["desemple","paro","subsidio","prestacion contributiva","sin trabajo","perdi mi empleo","perder el empleo","despido","despedido","despedida","me despidieron","fin de contrato","sepe","buscar empleo","cese de actividad"]},
  vivienda:{palabras:["vivienda","alquiler","arrendamiento","arrendat","casa","hipoteca","suministros","habitual","habitacion"]},
  familia:{palabras:["familia","nacimiento","nacer","bebe","adopcion","hijo","hija","hijos","crianza","maternidad","paternidad","monoparental","familia numerosa"]},
  discapacidad:{palabras:["discapacidad","incapacidad","dependencia","cuidador","cuidados","movilidad reducida"]},
@@ -1132,7 +1132,7 @@ var CHAT_CONCEPTOS={
  fiscal:{palabras:["fiscal","impuesto","irpf","deduccion","tribut","hacienda"]},
  internacional:{palabras:["union europea","europea","internacional","exportacion","exportar"]}
 };
-var CHAT_STOP=("para por con sin una uno unas unos el la los las de del al y o que necesito quiero busco tengo soy estoy mi me en sobre ayuda ayudas subvencion subvenciones puedo podria necesito saber si").split(" ");
+var CHAT_STOP=("para por con sin una uno unas unos el la los las de del al y o que necesito quiero busco tengo soy estoy mi me en sobre ayuda ayudas subvencion subvenciones puedo podria necesito saber si busco busca buscar persona personas soy somos").split(" ");
 function normalizarConsultaChat(t){return String(t||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function tokenizarConsultaChat(texto){
  var limpio=normalizarConsultaChat(texto),vistos={},tokens=[];
