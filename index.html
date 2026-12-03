@@ -639,7 +639,7 @@ Object.assign(QUESTIONS,{
   municipioMadrid5:"¿Has estado empadronado/a en el municipio de Madrid durante los cinco años ininterrumpidos inmediatamente anteriores al nacimiento o adopción?",
   nacimientoAlta:"Al inicio del descanso, ¿estarás trabajando o en una situación asimilada al alta a efectos de esta prestación (por ejemplo, cobrando el paro contributivo)?",
   nacimientoSubsidio:"¿Cobras únicamente un subsidio asistencial del SEPE, y no la prestación contributiva por desempleo?",
-  nacimientoCotizacionMinima:"¿Cumples la cotización mínima según tu edad? (21-25 años: 90 días en los últimos 7 años o 180 en total; 26 o más: 180 días en los últimos 7 años o 360 en total). Si tienes menos de 21 años no se exige mínimo.",
+  nacimientoCotizacionMinima:"¿Cumples la cotización mínima según tu edad? (21-25 años: 90 días en los últimos 7 años o 180 en total; 26 o más: 180 días en los últimos 7 años o 360 en total). Si tienes menos de 21 años no se exige mínimo.",  nacimientoRequisitos:"Comprobación de situación de alta/asimilada y cotización mínima según la edad",
  direccionIgual:"¿La dirección fiscal y la del negocio/actividad es la misma?",
  ccaaResidencia:"Comunidad autónoma de residencia:",
  provinciaResidencia:"Provincia de residencia:",
@@ -711,9 +711,9 @@ function anadirRutaPersonal(l){
   l=l.concat(["#Nacimiento, adopción y crianza","familia","familiaEvento"]);
   if(A.familia==="si"&&A.familiaEvento){
    if(["primer_hijo","otro_hijo"].indexOf(A.familiaEvento)>=0)l.push("nacimientoFecha");
-   l=l.concat(["#Situación laboral para nacimiento y cuidado de menor","nacimientoAlta","nacimientoSubsidio","nacimientoCotizacionMinima"]);
+   l=l.concat(["#Situación laboral para nacimiento y cuidado de menor","nacimientoAlta","nacimientoSubsidio"]);
    if(["otro_hijo","crianza"].indexOf(A.familiaEvento)>=0)l.push("menores");
-   l=l.concat(["#Composición familiar y títulos","familiaComposicion","hijosTotal","hijosEdad","hijosDependencia","hijosDiscapacidad","progenitorDiscapacidad","partoMultiple","familiaNumerosa","familiaCategoria","familiaMonoparental","edad","unidad","ingresos","ingresosPorMiembro","menores14SinDni","tsiMenor","nacionalidad","residenciaLegal","unidadFamiliar"]);
+   l=l.concat(["#Composición familiar y títulos","familiaComposicion","hijosTotal","hijosEdad","hijosDependencia","hijosDiscapacidad","progenitorDiscapacidad","partoMultiple","familiaNumerosa","familiaCategoria","familiaMonoparental","edad","unidad","ingresos","ingresosPorMiembro","menores14SinDni","tsiMenor","nacionalidad","residenciaLegal","unidadFamiliar"]);if(A.nacimientoAlta==="si"&&A.nacimientoSubsidio==="no"&&Number(A.edad)>=21)l.push("nacimientoCotizacionMinima");
    if(A.ccaa==="Cataluña")l=l.concat(["#Ayuda autonómica por nacimiento (Cataluña)","catalunyaResidencia5","catalunyaRenta"]);
    if(A.ccaa==="Comunidad de Madrid")l=l.concat(["#Ayuda autonómica por gestación, nacimiento o adopción (Madrid)","madridNatalidadEdad","madridHijoMenor24","madridNatalidadResidencia","madridNatalidadRenta","#Ayuda municipal por nacimiento o adopción (Madrid)","municipioMadrid","municipioMadrid5"]);
    if(A.ccaa==="Galicia")l=l.concat(["#Tarjeta Benvida (Galicia)","embarazoSemana","galiciaRenta","galiciaMunicipio"]);
