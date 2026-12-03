@@ -430,5 +430,21 @@ class TestRetencionNovedades(unittest.TestCase):
             self.assertIn("UE-HORIZON-TEST-NEW", ids_guardados)
 
 
+class TestDecodificacionBDNS(unittest.TestCase):
+    def test_decodifica_cp1252(self):
+        raw = '{"descripcion":"Subvención para autónomos"}'.encode("cp1252")
+        self.assertEqual(actualizar.decodificar_json_respuesta(raw), {"descripcion": "Subvención para autónomos"})
+
+    def test_decodifica_utf8_con_bom(self):
+        raw = b'\\xef\\xbb\\xbf{"descripcion":"Ayuda"}'
+        self.assertEqual(actualizar.decodificar_json_respuesta(raw), {"descripcion": "Ayuda"})
+
+    def test_detecta_convocatoria_cerrada(self):
+        hoy = dt.date(2026, 12, 3)
+        self.assertTrue(actualizar.convocatoria_cerrada({"estadoConvocatoria": "cerrada"}, hoy))
+        self.assertTrue(actualizar.convocatoria_cerrada({"plazo_fin": "2026-11-30"}, hoy))
+        self.assertFalse(actualizar.convocatoria_cerrada({"plazo_fin": "2026-12-10"}, hoy))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
