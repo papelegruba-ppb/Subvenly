@@ -107,13 +107,14 @@ assertEqual(context.tokenizarConsultaChat("uno dos tres cuatro cinco seis siete 
 context.chatTokens = ["desempleo"];
 if (!context.coincideConsultaChat("prestacion contributiva por desempleo")) throw new Error("Debe reconocer prestaciones contributivas por desempleo");
 if (!context.coincideConsultaChat("me he quedado sin trabajo")) throw new Error("Debe reconocer expresiones cotidianas de desempleo");
+if (!context.coincideConsultaChat("me han despedido")) throw new Error("Debe reconocer expresiones cotidianas de despido");
 context.chatTokens = ["vivienda"];
 if (!context.coincideConsultaChat("ayuda para el alquiler de vivienda habitual")) throw new Error("Debe reconocer alquiler y vivienda como el mismo ámbito");
 context.chatTokens = ["autonom","contrat"];
 if (!context.coincideConsultaChat("subvencion para autonomos que contratan trabajadores")) throw new Error("Debe combinar conceptos para filtrar el catálogo");
 if (context.coincideConsultaChat("ayuda para estudios universitarios")) throw new Error("No debe mostrar resultados sin coincidencia temática");
 if (!html.includes('Buscaré coincidencias únicamente en las ayudas y subvenciones disponibles en Subvenly') ||
-    !html.includes("coincideConsultaChat(texto)")) {
+    !html.includes("coincideConsultaChat(texto)") || !html.includes("a.beneficiarios")) {
   throw new Error("El orientador debe filtrar el catálogo local de Subvenly");
 }
 const chatFn = activeFunction("initChatFilter");
