@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validaciones de integridad para Subvenly. No requiere dependencias externas."""
 import json, pathlib, re, subprocess, tempfile, sys
+import limpiar_cerradas
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -181,11 +182,10 @@ def main():
            "El filtro Por verificar debe existir en las funciones efectivas de la interfaz")
     for token in ("busquedaAyuda", "categoriaAyuda", "ambitoAyuda", "organoAyuda", "compatAyuda", "aplicaPerfil(a)", "mkCard(it,gr[0],true)"):
         exigir(token in render_list, "El render de resultados ha perdido un filtro o las fichas agrupadas: " + token)
-    equitat = next((f for f in fichas if f.get("id") == 50), {})
-    exigir(equitat.get("cierre") == "2026-10-30" and
-           equitat.get("cierreFechaHora") == "2026-10-30T14:00:00+01:00" and
-           not equitat.get("estadoManual"),
-           "La Beca Equitat debe usar fecha y hora de cierre estructuradas, no un estado manual permanente")
+    exigir(not any(limpiar_cerradas.esta_cerrada(f) for f in fichas),
+           "El catálogo activo no debe acumular fichas de convocatorias cerradas")
+    exigir(not any(limpiar_cerradas.esta_cerrada(n) for n in novedades.get("items", [])),
+           "El catálogo de novedades no debe acumular convocatorias cerradas")
 
     # Cada requisito debe tener una pregunta directa o derivarse de preguntas visibles.
     question_blocks = re.findall(r"var QUESTIONS\s*=\s*\{([\s\S]*?)\n\};", html)
