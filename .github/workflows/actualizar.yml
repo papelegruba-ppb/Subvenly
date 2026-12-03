@@ -55,6 +55,9 @@ jobs:
         timeout-minutes: 12
         run: python scripts/vigilar_fuentes.py
 
+      - name: Retirar convocatorias cerradas
+        run: python scripts/limpiar_cerradas.py
+
       - name: Validar catálogo, territorio y JavaScript
         run: python scripts/validar_datos.py
 
