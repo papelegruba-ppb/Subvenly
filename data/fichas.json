@@ -2851,7 +2851,14 @@
           "otro_hijo"
         ]
       },
-      "municipioMadrid": "si"
+      "municipioMadrid": "si",
+      "residenciaLegal": {
+        "oneOf": [
+          "si",
+          "no_aplica"
+        ]
+      },
+      "municipioMadrid5": "si"
     },
     "requisitos": [
       "Nacimiento o adopción producido entre el 1 de septiembre de 2026 y el 31 de diciembre de 2027.",
@@ -2914,7 +2921,12 @@
         ]
       },
       "madridNatalidadRequisitos": "si",
-      "residenciaLegal": "si"
+      "residenciaLegal": {
+        "oneOf": [
+          "si",
+          "no_aplica"
+        ]
+      }
     },
     "requisitos": [
       "Tener 30 años o menos en el momento de la solicitud.",
