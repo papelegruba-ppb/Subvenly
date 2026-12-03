@@ -1,12 +1,14 @@
 name: Validar cambios de Subvenly
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
   push:
     branches:
       - "fix/**"
       - "test/**"
+      - "revisar/**"
 
 permissions:
   contents: read
