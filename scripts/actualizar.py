@@ -194,6 +194,14 @@ def es_bdns(item):
     """Solo las convocatorias de la BDNS tienen detalle en el endpoint numConv."""
     return item.get("fuente") != "CIDO" and str(item.get("id", "")).isdigit()
 
+def convocatoria_cerrada(item, hoy):
+    """Excluye convocatorias cerradas del conjunto vivo de novedades."""
+    estado = norm(pick(item, "estadoConvocatoria", "estadoConvocatoriaTexto", "situacion"))
+    if any(x in estado for x in ("cerrada", "cerrado", "fuera de plazo", "plazo vencido", "closed", "finished")):
+        return True
+    fin = iso(pick(item, "plazo_fin", "cierre", "fechaFin"))
+    return bool(fin and fin < hoy.isoformat())
+
 
 def leer(nombre, defecto):
     try:
@@ -327,7 +335,7 @@ def main():
             det_ok = False
     limite = (hoy - dt.timedelta(days=RETENCION_DIAS)).isoformat()
     nueva_lim = (hoy - dt.timedelta(days=NUEVA_DIAS)).isoformat()
-    items = [i for i in previo.values() if i["fecha"] >= limite or (i.get("plazo_fin") and i["plazo_fin"] >= hoy.isoformat())]
+    items = [i for i in previo.values() if (i["fecha"] >= limite or (i.get("plazo_fin") and i["plazo_fin"] >= hoy.isoformat())) and not convocatoria_cerrada(i, hoy)]
     for i in items:
         i["nueva"] = i["visto"] >= nueva_lim
     items.sort(key=lambda i: (i["fecha"], i["id"]), reverse=True)
