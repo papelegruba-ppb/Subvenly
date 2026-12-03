@@ -109,4 +109,4 @@ const chatFn = activeFunction("initChatFilter");
 if (/fetch\\s*\\(|XMLHttpRequest|https?:\\/\\//i.test(chatFn)) {
   throw new Error("El orientador no debe realizar búsquedas externas");
 }
-console.log("OK: 29 pruebas de compatibilidad, territorio, privacidad y orientador local.");
+console.log("OK: 28 pruebas de compatibilidad, territorio, privacidad y orientador local.");
