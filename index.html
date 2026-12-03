@@ -473,7 +473,7 @@ function gestionForm(a,box,resumen){
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var d=new FormData(f);
-    var cuerpo="Nombre: "+d.get("nombre")+"\nTeléfono: "+d.get("telefono")+(d.get("correo")?"\nCorreo: "+d.get("correo"):"")+"\n\nAyuda: "+a.titulo+"\n\n"+(resumen||"")+mailBody();
+    var cuerpo="Nombre: "+d.get("nombre")+"\nTeléfono: "+d.get("telefono")+(d.get("correo")?"\nCorreo: "+d.get("correo"):"")+"\n\nAyuda: "+a.titulo+"\n\n"+(resumen||"");
     location.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Gestión: "+a.titulo)+"&body="+encodeURIComponent(cuerpo);
   });
   box.appendChild(f);
@@ -551,7 +551,7 @@ function renderNovedades(){var c=document.getElementById("nov-list");c.innerHTML
     if(n.beneficiarios)card.appendChild(txt("p","Para: "+n.beneficiarios));
     if(n.finalidad)card.appendChild(txt("p",n.finalidad.length>220?n.finalidad.slice(0,217)+"…":n.finalidad));
     var r=el("div","row"),urlNov=n.sede||n.link;if(okUrl(urlNov)){var a=el("a","btn alt","Ver convocatoria oficial");a.href=urlNov;a.target="_blank";a.rel="noopener noreferrer";r.appendChild(a)}
-    var q=el("a","btn alt","Que me ayuden a revisarla");q.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Revisar convocatoria: "+n.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta convocatoria: "+n.link+mailBody());r.appendChild(q);
+    var q=el("a","btn alt","Que me ayuden a revisarla");q.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Revisar convocatoria: "+n.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta convocatoria: "+n.link);r.appendChild(q);
     card.appendChild(r);g.appendChild(card)});c.appendChild(g);
   if(all.length>NOV_MAX){var m=el("div","row"),b=el("button","btn alt","Ver más novedades");b.type="button";b.onclick=function(){NOV_MAX+=15;renderNovedades()};m.appendChild(b);c.appendChild(m)}}
 var CPV={"03":"Agricultura y pesca","09":"Energía","15":"Alimentación","18":"Ropa y calzado","22":"Impresos y papel","30":"Equipos informáticos y de oficina","31":"Material eléctrico","32":"Equipos de telecomunicaciones","33":"Material médico","34":"Vehículos y transporte","35":"Seguridad y defensa","37":"Deporte, música y juegos","38":"Instrumentos de laboratorio","39":"Mobiliario y electrodomésticos","42":"Maquinaria industrial","44":"Materiales de construcción","45":"Obras de construcción","48":"Software","50":"Reparación y mantenimiento","51":"Instalación","55":"Hostelería y restauración","60":"Transporte","63":"Servicios auxiliares del transporte","64":"Correos y telecomunicaciones","65":"Suministros públicos","66":"Servicios financieros y seguros","70":"Servicios inmobiliarios","71":"Arquitectura e ingeniería","72":"Servicios informáticos","73":"Investigación y desarrollo","75":"Administración pública","77":"Agricultura y jardinería","79":"Servicios a empresas (consultoría, publicidad, formación…)","80":"Educación y formación","85":"Sanidad y servicios sociales","90":"Limpieza, residuos y medio ambiente","92":"Cultura, ocio y deporte","98":"Otros servicios"};
@@ -593,7 +593,7 @@ function renderLic(){var c=document.getElementById("lic-list");c.innerHTML="";if
     var sc=l.cpv&&CPV[l.cpv.slice(0,2)];if(sc)f.push("Sector: "+sc);
     if(f.length)card.appendChild(txt("p",f.join(" · "))).className="meta";
     var r=el("div","row");if(okUrl(l.link)){var a=el("a","btn alt","Ver licitación");a.href=l.link;a.target="_blank";a.rel="noopener";r.appendChild(a)}
-    var q=el("a","btn alt","Que me ayuden a prepararla");q.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Licitación: "+l.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta licitación: "+(l.link||l.id)+mailBody());r.appendChild(q);
+    var q=el("a","btn alt","Que me ayuden a prepararla");q.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Licitación: "+l.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta licitación: "+(l.link||l.id));r.appendChild(q);
     card.appendChild(r);g.appendChild(card)});c.appendChild(g);
   if(all.length>LIC_MAX){var mm=el("div","row"),b=el("button","btn alt","Ver más licitaciones ("+(all.length-LIC_MAX)+")");b.type="button";b.onclick=function(){LIC_MAX+=15;renderLic()};mm.appendChild(b);c.appendChild(mm)}}
 function cargar(u,def){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u);return r.json()}).catch(function(){return def})}
@@ -1090,7 +1090,7 @@ function renderFilters(){
  sel("Administración u organismo",organoAyuda,[["","Todos los organismos"]].concat(organos.map(function(x){return[x,x]})),function(v){organoAyuda=v});
  sel("Compatibilidad según el test",compatAyuda,[["","Todas las compatibilidades"],["si","Encaja"],["mid","Puede encajar / por verificar"],["no","No encaja"]],function(v){compatAyuda=v});
 }
-function mailBody(){return "";}
+
 function renderSourceChanges(){
  var section=document.getElementById("source-changes"),list=document.getElementById("source-changes-list");if(!section||!list)return;list.innerHTML="";
  var vistos={};try{vistos=JSON.parse(LS.get("subvenly_fuentes_revisadas")||"{}")||{}}catch(e){}
