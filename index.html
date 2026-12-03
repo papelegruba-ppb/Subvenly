@@ -386,8 +386,6 @@ function selectPregunta(k,opts){
 function chips(id,arr,get,set){var f=document.getElementById(id);f.innerHTML="";
   arr.forEach(function(t){var b=el("button","chip",t);b.type="button";b.setAttribute("aria-pressed",get()===t);
     b.onclick=function(){set(t);renderFilters();renderList()};f.appendChild(b)})}
-function alertLink(a,cls){var l=el("a","btn "+cls,"Avísame cuando abra");
-  l.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Avísame cuando abra: "+a.titulo)+"&body="+encodeURIComponent("Hola, me interesa: "+a.titulo+mailBody());return l}
 function mkCard(it,mode,answered){var a=it.a,e=it.e,s=estado(a),closed=s.k==="closed";
   var c=el("article","card"+(mode==="no"?" dim":"")+(closed?" closed":"")),t=el("div","top");
   var lt=el("div","","<h3></h3><div class='meta'></div>");lt.querySelector("h3").textContent=a.titulo;
@@ -395,7 +393,7 @@ function mkCard(it,mode,answered){var a=it.a,e=it.e,s=estado(a),closed=s.k==="cl
   var bg=el("div","badges");bg.appendChild(el("span","st st-"+s.k,s.t));
   if(answered)bg.appendChild(el("span","badge "+LBL[e.s][1],LBL[e.s][0]));
   t.appendChild(bg);c.appendChild(t);
-  c.appendChild(el("p","meta",(a.categoria?a.categoria+" · ":"")+"Plazo: "+a.plazo+" · <span class='amount'>"+a.importe+"</span>"));
+  var meta=el("p","meta");meta.appendChild(document.createTextNode((a.categoria?a.categoria+" · ":"")+"Plazo: "+(a.plazo||"No indicado")+" · "));var amount=txt("span",a.importe||"Importe no indicado");amount.className="amount";meta.appendChild(amount);c.appendChild(meta);
   c.appendChild(txt("p",a.resumen));
   if(a.aviso){var av=el("div","miss m");av.appendChild(txt("strong","Convocatoria pendiente de publicar"));av.appendChild(txt("span",a.aviso));c.appendChild(av)}
   var vg=VIG[String(a.id)];if(vg&&vg.estado==="cambio"){var vb=el("div","miss m");vb.appendChild(txt("strong","Posible cambio en la web oficial"));vb.appendChild(txt("span","Desde el "+fmt(vg.desde)+" la página oficial parece haber cambiado. Confirma importes y condiciones antes de decidir."));c.appendChild(vb)}
@@ -404,7 +402,7 @@ function mkCard(it,mode,answered){var a=it.a,e=it.e,s=estado(a),closed=s.k==="cl
   else{var ul=el("ul");a.requisitos.forEach(function(r){ul.appendChild(txt("li",r))});c.appendChild(ul)}
   var row=el("div","row"),b=el("button","btn"+(mode==="no"?" alt":""),mode==="no"?"Ver qué necesito":"Ver detalle y test");b.type="button";
   b.onclick=function(){openDlg(a,mode==="no"?"test":"resumen")};row.appendChild(b);
-  if(closed)row.appendChild(alertLink(a,"alt"));c.appendChild(row);return c}
+  c.appendChild(row);return c}
 function aplicaPerfil(a){
   if(!A.perfil)return true;
   if(A.perfil==="particular")return a.perfil==="personal";
@@ -430,13 +428,13 @@ function drawDlg(){var a=cur,tabs=document.getElementById("tabs"),pane=document.
     pane.appendChild(txt("h4","Para qué es"));pane.appendChild(txt("p",a.resumen));
     pane.appendChild(txt("h4","Requisitos"));pane.appendChild(list(a.requisitos));
     var r=el("div","row");
-    var LK=a.links||(a.link&&a.link!=="#"?[["Trámite oficial",a.link]]:[]);LK.forEach(function(x){var l=el("a","btn alt",x[0]);l.href=x[1];l.target="_blank";l.rel="noopener";r.appendChild(l)});
-    if(s.k==="closed")r.appendChild(alertLink(a,""));pane.appendChild(r)
+    var LK=a.links||(a.link&&a.link!=="#"?[["Trámite oficial",a.link]]:[]);LK.forEach(function(x){if(okUrl(x[1])){var l=txt("a",x[0]);l.className="btn alt";l.href=x[1];l.target="_blank";l.rel="noopener noreferrer";r.appendChild(l)}});
+    pane.appendChild(r)
   }else if(tab==="cambios"){
     pane.appendChild(txt("h4","Cambios detectados en la página oficial"));
     var vgCambios=VIG[String(a.id)];
     if(!vgCambios||!vgCambios.cambios||!vgCambios.cambios.length)pane.appendChild(txt("p","No hay cambios guardados para esta ficha. Esto no garantiza que las bases no hayan cambiado; comprueba el enlace oficial."));
-    else vgCambios.cambios.slice().reverse().forEach(function(ch){var box=el("div","miss m");box.appendChild(txt("strong",(ch.fecha||"Fecha no indicada")+" · "+(ch.tipo==="cambio_cifras_fechas_importes"?"Posibles fechas o importes":"Posible cambio de contenido o bases")));box.appendChild(txt("p","Antes: "+(ch.antes||"Sin captura anterior").slice(0,700)));box.appendChild(txt("p","Ahora: "+(ch.despues||"Sin captura nueva").slice(0,700)));pane.appendChild(box)});
+    else vgCambios.cambios.slice().reverse().forEach(function(ch){var box=el("div","miss m");box.appendChild(txt("strong",(ch.fecha||"Fecha no indicada")+" · "+(ch.tipo==="cambio_cifras_fechas_importes"?"Posibles fechas o importes":"Posible cambio de contenido o bases")));box.appendChild(txt("p","La vigilancia detectó una diferencia en la página oficial. Abre el enlace de la fuente y contrasta las bases, fechas e importes antes de actualizar la ficha."));pane.appendChild(box)});
     pane.appendChild(txt("p","La detección automática solo señala diferencias. Verifica las bases, fechas y requisitos en la fuente oficial antes de cambiar el estado de la ayuda."));
   }else if(tab==="docs"){pane.appendChild(txt("h4","Qué tendrás que presentar"));pane.appendChild(list(a.docs));
   }else if(tab==="eval"){pane.appendChild(txt("h4","Cómo se evalúa"));pane.appendChild(txt("p",a.eval));
@@ -545,7 +543,7 @@ function renderNovedades(){var c=document.getElementById("nov-list");c.innerHTML
     if(d.length)card.appendChild(txt("p",d.join(" · "))).className="meta";
     if(n.beneficiarios)card.appendChild(txt("p","Para: "+n.beneficiarios));
     if(n.finalidad)card.appendChild(txt("p",n.finalidad.length>220?n.finalidad.slice(0,217)+"…":n.finalidad));
-    var r=el("div","row"),a=el("a","btn alt","Ver convocatoria oficial");a.href=n.sede||n.link;a.target="_blank";a.rel="noopener";r.appendChild(a);
+    var r=el("div","row"),urlNov=n.sede||n.link;if(okUrl(urlNov)){var a=el("a","btn alt","Ver convocatoria oficial");a.href=urlNov;a.target="_blank";a.rel="noopener noreferrer";r.appendChild(a)}
     var q=el("a","btn alt","Que me ayuden a revisarla");q.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Revisar convocatoria: "+n.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta convocatoria: "+n.link+mailBody());r.appendChild(q);
     card.appendChild(r);g.appendChild(card)});c.appendChild(g);
   if(all.length>NOV_MAX){var m=el("div","row"),b=el("button","btn alt","Ver más novedades");b.type="button";b.onclick=function(){NOV_MAX+=15;renderNovedades()};m.appendChild(b);c.appendChild(m)}}
@@ -875,7 +873,7 @@ function selMunicipioResidencia(){
 }
 function renderProfile(){
  var p=document.getElementById("profile");p.innerHTML="";
- if(A.situacionPersonal==="violencia"){var safeBox=el("div","notice");safeBox.textContent="Privacidad: las respuestas de esta ruta no se guardan en este dispositivo ni se envían a terceros. La salida rápida abre Google, pero no borra el historial del navegador.";var exit=el("a","btn alt","Salir rápidamente");exit.href="https://www.google.com/";exit.rel="noopener";exit.style.marginBottom="12px";p.appendChild(exit);p.appendChild(safeBox);}
+ if(A.situacionPersonal==="violencia"){var exit=el("a","btn alt","Salir rápidamente");exit.href="https://www.google.com/";exit.rel="noopener noreferrer";exit.style.marginBottom="12px";p.appendChild(exit);}
  secuencia().forEach(function(k){
   if(k[0]==="#"){p.appendChild(el("h3","gh",k.slice(1)));return}
   if(!mostrar(k))return;
