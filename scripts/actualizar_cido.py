@@ -255,7 +255,10 @@ def combinar(datos, nuevos, hoy=None):
     cido = []
     for item in mapa.values():
         fecha = str(item.get("fecha") or "")
-        if fecha >= limite or (item.get("plazo_fin") and item["plazo_fin"] >= hoy.isoformat()):
+        estado = limpiar(item.get("estadoConvocatoria") or "").casefold()
+        fin = str(item.get("plazo_fin") or item.get("cierre") or "")
+        cerrada = any(x in estado for x in ("cerrada", "cerrado", "fuera de plazo", "plazo vencido"))
+        if not cerrada and not (fin and fin < hoy.isoformat()) and (fecha >= limite or (fin and fin >= hoy.isoformat())):
             item["nueva"] = str(item.get("visto") or "") >= nueva_lim
             cido.append(item)
     no_cido = [x for x in previos if not str(x.get("id", "")).startswith("cido-")]
