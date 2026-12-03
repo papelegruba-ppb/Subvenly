@@ -265,6 +265,7 @@ var FALTA={
   familia:"buscar ayudas relacionadas con nacimiento, adopción o hijos a cargo",
   familiaEvento:"que la situación familiar corresponda al supuesto de la ayuda",
   municipioMadrid:"residir en el municipio de Madrid",
+  municipioMadrid5:"acreditar cinco años ininterrumpidos de empadronamiento en el municipio de Madrid inmediatamente anteriores al nacimiento o adopción",
   ccaa:"residir o desarrollar la actividad en la comunidad autónoma indicada",
   edad:"cumplir el límite de edad de la convocatoria",
   residenciaLegal:"tener nacionalidad española o residencia legal en España",
@@ -635,12 +636,13 @@ Object.assign(QUESTIONS,{
  transporte:"¿Tu actividad pertenece al transporte o a un sector con ayudas específicas por carburante?",
  municipioBarcelona:"¿Resides en Barcelona ciudad?",
  municipioMadrid:"¿Resides en Madrid ciudad?",
+  municipioMadrid5:"¿Has estado empadronado/a en el municipio de Madrid durante los cinco años ininterrumpidos inmediatamente anteriores al nacimiento o adopción?",
  direccionIgual:"¿La dirección fiscal y la del negocio/actividad es la misma?",
  ccaaResidencia:"Comunidad autónoma de residencia:",
  provinciaResidencia:"Provincia de residencia:",
  municipioResidencia:"Municipio de residencia:"
 });
-Object.assign(DEP,{nacimientoFecha:"familia",menores:"familia",contratoAlquiler:"alquiler",empadronamiento:"alquiler",familiaMonoparental:"familia",familiaNumerosa:"familia"});
+Object.assign(DEP,{nacimientoFecha:"familia",menores:"familia",contratoAlquiler:"alquiler",empadronamiento:"alquiler",familiaMonoparental:"familia",familiaNumerosa:"familia",municipioMadrid5:"municipioMadrid"});
 delete DEP.familiaMonoparental;delete DEP.familiaNumerosa;
 Object.assign(FALTA,{
  ccaa:"residir o desarrollar la actividad en la comunidad autónoma indicada",municipioBarcelona:"residir en Barcelona ciudad si la convocatoria lo exige",municipioMadrid:"residir en Madrid ciudad si la convocatoria lo exige",
@@ -653,6 +655,8 @@ function valorAid(k,a){
   // Si la persona ha elegido otra ruta, no se dejan ayudas de familia o alquiler como "por confirmar".
   if(k==="familia"&&A.situacionPersonal!=="familia"&&A.situacionPersonal!=="violencia")return "no";
   if(k==="perfilFiscalEligible")return ["particular","autonomo","ambos"].indexOf(A.perfil)>=0?"si":"no";
+  if(k==="residenciaLegal"&&A.nacionalidad==="espanola")return "no_aplica";
+  if(k==="municipioMadrid5")return A.municipioMadrid5;
   if(k==="catalunyaResidencia5")return A.catalunyaResidencia5;
   if(k==="catalunyaRenta")return A.catalunyaRenta;
   if(k==="madridNatalidadRequisitos")return A.madridNatalidadEdad==="no"||A.madridNatalidadResidencia==="no"||A.madridNatalidadRenta==="no"||A.madridHijoMenor24==="no"?"no":[A.madridNatalidadEdad,A.madridNatalidadResidencia,A.madridNatalidadRenta,A.madridHijoMenor24].every(v=>v==="si")?"si":undefined;
@@ -673,9 +677,9 @@ function valorAid(k,a){
    return undefined;
   }
   if(k==="alquiler"&&A.situacionPersonal!=="vivienda"&&A.situacionPersonal!=="violencia")return "no";
-  if(["autonomo","ambos"].indexOf(A.perfil)>=0){
-   var ccaaRes=A.direccionIgual==="si"?A.ccaa:A.ccaaResidencia;
-   var municipioRes=A.direccionIgual==="si"?A.municipio:A.municipioResidencia;
+  if(["particular","autonomo","ambos"].indexOf(A.perfil)>=0){
+   var ccaaRes=A.perfil==="particular"?A.ccaa:(A.direccionIgual==="si"?A.ccaa:A.ccaaResidencia);
+   var municipioRes=A.perfil==="particular"?A.municipio:(A.direccionIgual==="si"?A.municipio:A.municipioResidencia);
    if(k==="ccaa")return ccaaRes;
    if(k==="municipioBarcelona")return municipioRes?nrm(municipioRes)==="barcelona"?"si":"no":undefined;
    if(k==="municipioMadrid")return municipioRes?(ccaaRes==="Comunidad de Madrid"&&nrm(municipioRes)==="madrid"?"si":"no"):undefined;
@@ -701,7 +705,7 @@ function anadirRutaPersonal(l){
    if(["otro_hijo","crianza"].indexOf(A.familiaEvento)>=0)l.push("menores");
    l=l.concat(["#Composición familiar y títulos","familiaComposicion","hijosTotal","hijosEdad","hijosDependencia","hijosDiscapacidad","progenitorDiscapacidad","partoMultiple","familiaNumerosa","familiaCategoria","familiaMonoparental","edad","unidad","ingresos","ingresosPorMiembro","menores14SinDni","tsiMenor","nacionalidad","residenciaLegal","unidadFamiliar"]);
    if(A.ccaa==="Cataluña")l=l.concat(["#Ayuda autonómica por nacimiento (Cataluña)","catalunyaResidencia5","catalunyaRenta"]);
-   if(A.ccaa==="Comunidad de Madrid")l=l.concat(["#Ayuda autonómica por gestación, nacimiento o adopción (Madrid)","madridNatalidadEdad","madridHijoMenor24","madridNatalidadResidencia","madridNatalidadRenta"]);
+   if(A.ccaa==="Comunidad de Madrid")l=l.concat(["#Ayuda autonómica por gestación, nacimiento o adopción (Madrid)","madridNatalidadEdad","madridHijoMenor24","madridNatalidadResidencia","madridNatalidadRenta","#Ayuda municipal por nacimiento o adopción (Madrid)","municipioMadrid","municipioMadrid5"]);
    if(A.ccaa==="Galicia")l=l.concat(["#Tarjeta Benvida (Galicia)","embarazoSemana","galiciaRenta","galiciaMunicipio"]);
    if(A.ccaa==="Asturias")l=l.concat(["#Ayuda autonómica por nacimiento o adopción (Asturias)","asturiasResidencia","asturiasRenta","asturiasMunicipio"]);
    if(A.ccaa==="País Vasco")l=l.concat(["#Ayudas mensuales a familias (País Vasco)","euskadiEdadMenor"]);
