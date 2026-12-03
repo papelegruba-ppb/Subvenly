@@ -117,7 +117,7 @@ jobs:
           {
             echo "## Actualización de Subvenly"
             echo ""
-            echo "- Publicación web: **${{ steps.deploy.outcome }}**"
+            echo "- Publicación web: **Vercel (despliegue automático al recibir el commit de datos)**"
             echo "- BDNS: **${{ steps.buscar.outcome }}**"
             echo "- Unión Europea: **${{ steps.buscar_ue.outcome }}**"
             echo "- CIDO (convocatorias locales de Cataluña): **${{ steps.buscar_cido.outcome }}**"
@@ -126,7 +126,7 @@ jobs:
             echo "- Vigilancia de fichas: **${{ steps.vigilar.outcome }}**"
             echo ""
             if [[ "${{ steps.buscar.outcome }}" != "success" || "${{ steps.buscar_ue.outcome }}" != "success" || "${{ steps.buscar_cido.outcome }}" != "success" || "${{ steps.buscar_lic.outcome }}" != "success" ]]; then
-              echo "> **Aviso:** una o más fuentes automáticas no se han actualizado correctamente. La web puede seguir publicada con datos anteriores o parciales. Consulta los diagnósticos data/_diagnostico*.json."
+              echo "> **Aviso:** una o más fuentes automáticas no se han actualizado correctamente. Vercel puede publicar datos anteriores o parciales. Consulta los diagnósticos data/_diagnostico*.json."
               echo "::warning::Una o más fuentes de Subvenly no se han actualizado correctamente."
             elif [[ "${LIC_DIAG_STATE}" != "completa" ]]; then
               echo "> **Aviso de cobertura:** las licitaciones se han actualizado con los registros recibidos, pero su cobertura no es completa o no está confirmada."
