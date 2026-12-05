@@ -74,7 +74,7 @@ def limpiar_archivo(ruta, hoy=None, ahora=None):
 
 def main():
     total = 0
-    for nombre in ("fichas.json", "novedades.json"):
+    for nombre in ("fichas.json", "novedades.json", "licitaciones.json"):
         retiradas = limpiar_archivo(DATA / nombre)
         total += retiradas
         print("{}: {} convocatorias cerradas retiradas".format(nombre, retiradas))
