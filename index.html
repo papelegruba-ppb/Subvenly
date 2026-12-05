@@ -177,7 +177,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo de ayuda"></div>
   <div class="filters" id="estf" role="group" aria-label="Filtrar por estado"></div>
   <div class="filters" id="advf" aria-label="Filtros avanzados de ayudas"></div>
-  <div id="list" aria-live="polite"></div>
+  <div id="list" aria-live="polite" tabindex="-1"></div>
   <section id="source-changes" hidden><h2 class="gh">Cambios detectados en fuentes oficiales</h2><div id="source-changes-list" class="grid"></div></section>
   <details id="sources-panel" class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">Fuentes oficiales y cobertura territorial</summary><p class="meta">Abre una fuente para consultar las convocatorias originales. Las fuentes generales no equivalen a convocatorias abiertas.</p><div id="sources-coverage" class="facts"></div><div id="sources-list" class="grid"></div></details>
   <div id="nov"><div id="nov-top"></div><div id="nov-list" aria-live="polite"></div></div>
@@ -336,7 +336,7 @@ var FALTA={
   tarifa:"haber disfrutado de tarifa plana o cuota reducida como autónomo",hacienda:"estar al corriente con Hacienda y la Seguridad Social",
   catalunya:"que la actividad o el centro de trabajo esté en Cataluña",madrid:"que la actividad o el centro de trabajo esté en la Comunidad de Madrid",
   plantilla:{si:"tener personas trabajadoras en tu empresa",no:"no tener personas trabajadoras a tu cargo (autónomo sin plantilla)"},contratar:"tener previsto contratar a una persona",
-  beneficiarios:"confirmar en las bases si admite tu tipo de beneficiario y tamaño de empresa",sl:"tener constituida una sociedad (SL)",sl24:"que la sociedad tenga menos de 24 meses de vida",amb:"tener un centro de trabajo en el Área Metropolitana de Barcelona",centre:"que el local esté en el Centro Histórico de Lleida",jovenyo:"tener entre 18 y 29 años e inscribirte en Garantía Juvenil (como mínimo el día antes del alta)",lleida:"tener el local a pie de calle en la ciudad de Lleida",ponent:"estar en la provincia de Lleida, fuera del Segrià",bcn:"que la persona contratada esté empadronada en la ciudad de Barcelona",indefinido:"que el contrato sea indefinido",joven:"que la persona contratada sea menor de 30 años e inscrita en Garantía Juvenil"
+  beneficiarios:"confirmar en las bases si admite tu tipo de beneficiario y tamaño de empresa",tamanoEmpresa:"tener el tamaño de empresa exigido en las bases",sl:"tener constituida una sociedad (SL)",sl24:"que la sociedad tenga menos de 24 meses de vida",amb:"tener un centro de trabajo en el Área Metropolitana de Barcelona",centre:"que el local esté en el Centro Histórico de Lleida",jovenyo:"tener entre 18 y 29 años e inscribirte en Garantía Juvenil (como mínimo el día antes del alta)",lleida:"tener el local a pie de calle en la ciudad de Lleida",ponent:"estar en la provincia de Lleida, fuera del Segrià",bcn:"que la persona contratada esté empadronada en la ciudad de Barcelona",indefinido:"que el contrato sea indefinido",joven:"que la persona contratada sea menor de 30 años e inscrita en Garantía Juvenil"
 };
 function falta(k,a){var f=FALTA[k];return typeof f==="object"?f[a.reqs[k]]:f}
 var AIDS=[],NOV={items:[]},LIC={items:[]},VIG={};
@@ -385,6 +385,7 @@ function controlPregunta(k){
 }
 function opcionesPregunta(k){
   var opts={
+    tamanoEmpresa:[["micro","Microempresa"],["pequena","Pequeña empresa"],["mediana","Mediana empresa"],["grande","Gran empresa"]],
     situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad, dependencia o cuidados"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
     tipoViolencia:[["violencia_genero","Violencia de género por pareja o expareja"],["violencia_sexual","Violencia sexual"],["violencia_otra","Otra forma de violencia machista"],["nose","Prefiero no especificarlo / No lo sé"]],
     indemnizacionModalidad:[["dona","Soy una mujer víctima de violencia machista"],["fill_feminicidi","Soy hijo/a de una mujer fallecida por feminicidio"],["mare_vicaria","Soy una madre que ha perdido un hijo/a por violencia vicaria"],["nose","No lo sé / Prefiero no responder"]],
@@ -675,6 +676,7 @@ var VF={},FUENTES=[],FUENTESDOC={};
 Object.assign(QUESTIONS,{
  perfil:"¿Para quién buscas ayudas?",
  forma:"¿Qué forma jurídica tiene o tendrá el negocio?",
+  tamanoEmpresa:"¿Qué tamaño tiene tu empresa según su plantilla?",
  familia:"¿Buscas ayudas relacionadas con nacimiento, adopción o hijos a cargo?",
  nacimientoFecha:"¿En qué fecha nació el menor o se dictó la resolución de adopción/acogimiento? Si estás embarazada, déjalo sin responder.",
  menores:"¿Cuántos menores tienes a cargo?",
@@ -829,6 +831,10 @@ function anadirRutaPersonal(l){
  if(A.situacionPersonal==="otra")l=l.concat(["#Tu situación","nacionalidad","residenciaLegal","ingresosPersonales","unidadFamiliar","tramitar"]);
  return l;
 }
+function requisitoEnCatalogo(k){
+ return AIDS.some(function(a){return a&&a.reqs&&Object.prototype.hasOwnProperty.call(a.reqs,k)});
+}
+function preguntasActivas(keys){return keys.filter(requisitoEnCatalogo)}
 function secuencia(){
  var c=camino(),l=["#Sobre ti","perfil"];
  if(!A.perfil)return l;
@@ -839,12 +845,13 @@ function secuencia(){
  }
  if(A.perfil==="empresa"){l.push("forma");if(!c)return l}
  else {l.push("alta");if(A.alta==="no"||A.alta==="nose"){l.push("sl");if(A.sl==="no"||A.sl==="nose")l.push("proyecto")}if(!c&&["autonomo","ambos"].indexOf(A.perfil)<0)return l}
- if(c==="aut")l=l.concat(["#Tu situación como autónomo","nuevo","jovenyo","paro","desempleado","tarifa","hacienda"]);
- if(c==="sl")l=l.concat(["#Tu sociedad","sl24","hacienda"]);
- if(c==="empresaotra")l=l.concat(["#Tu empresa o entidad","hacienda"]);
- if(c==="nuevo"&&A.perfil==="empresa")l=l.concat(["#Preparar la constitución de tu empresa"]);else if(c==="nuevo")l=l.concat(["#Preparar el inicio de actividad","nuevo","jovenyo","paro","desempleado","hacienda"]);
- l=l.concat(["#Dónde resides o desarrollas la actividad","ccaa","provincia","municipio","amb","lleida","centre","ponent"]);
- if(c==="aut"||c==="sl"||c==="empresaotra")l=l.concat(["#Tu equipo y las contrataciones","plantilla","contratar","indefinido","joven","bcn","#Otras ayudas de actividad","transporte","emergenciasActividad"]);
+ if(c==="aut")l=l.concat(["#Tu situación como autónomo"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"]));
+ if(c==="sl")l=l.concat(["#Tu sociedad"],preguntasActivas(["sl24","hacienda","tamanoEmpresa"]));
+ if(c==="empresaotra")l=l.concat(["#Tu empresa o entidad"],preguntasActivas(["hacienda","tamanoEmpresa"]));
+ if(c==="nuevo"&&A.perfil==="empresa")l=l.concat(["#Preparar la constitución de tu empresa"]);else if(c==="nuevo")l=l.concat(["#Preparar el inicio de actividad"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"]));
+ l=l.concat(["#Dónde resides o desarrollas la actividad","ccaa","provincia","municipio"],preguntasActivas(["amb","lleida","centre","ponent"]));
+ var equipo=preguntasActivas(["plantilla","contratar","indefinido","joven","bcn"]);
+ if(equipo.length)l=l.concat(["#Tu equipo y las contrataciones"],equipo);
  if(A.perfil==="autonomo"||A.perfil==="ambos"){
   l=l.concat(["#Dirección fiscal y residencia","direccionIgual"]);
   if(A.direccionIgual==="no")l=l.concat(["#Dónde resides","ccaaResidencia","provinciaResidencia","municipioResidencia"]);
@@ -1213,8 +1220,8 @@ function initChatFilter(){
  var form=document.getElementById("chat-filter-form"),input=document.getElementById("chat-filter-input"),feedback=document.getElementById("chat-filter-feedback");
  var reset=document.getElementById("chat-filter-reset");if(!form||!input||!feedback||!reset)return;
  var consultaActual="",userQuery=document.getElementById("chat-user-query");
- function abrirTest(){var panel=document.getElementById("test-panel");if(panel){panel.open=true;panel.scrollIntoView({behavior:"smooth",block:"start"})}}
- function cerrarChat(){var panel=document.getElementById("subvenly-chat-panel"),launcher=document.getElementById("chat-launcher");if(panel)panel.hidden=true;if(launcher)launcher.setAttribute("aria-expanded","false")}
+ function abrirTest(){var panel=document.getElementById("test-panel");if(panel){panel.open=true;var summary=panel.querySelector("summary"),reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});if(summary)summary.focus({preventScroll:true})}}
+ function cerrarChat(){var panel=document.getElementById("subvenly-chat-panel"),launcher=document.getElementById("chat-launcher");if(panel)panel.hidden=true;if(launcher){launcher.setAttribute("aria-expanded","false");launcher.focus()}}
  function buscar(texto){
   consultaActual=String(texto||"").trim();if(userQuery){userQuery.textContent=consultaActual;userQuery.hidden=!consultaActual}chatTokens=tokenizarConsultaChat(consultaActual);
   busquedaAyuda="";tipo="Todas";est="Todas";categoriaAyuda="";ambitoAyuda="";organoAyuda="";compatAyuda="";
@@ -1228,12 +1235,12 @@ function initChatFilter(){
    feedback.textContent="No encuentro coincidencias claras en las fichas disponibles. Prueba con otras palabras o abre el test voluntario para afinar la búsqueda.";
   }
   var acciones=[];
-  if(chatTokens.length)acciones.push({label:"Ver resultados",onClick:function(){document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});cerrarChat()}});
-  acciones.push({label:"Hacer el test",onClick:function(){abrirTest();cerrarChat()}});
+  if(chatTokens.length)acciones.push({label:"Ver resultados",onClick:function(){cerrarChat();var list=document.getElementById("list"),reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;list.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});list.focus({preventScroll:true})}});
+  acciones.push({label:"Hacer el test",onClick:function(){cerrarChat();abrirTest()}});
   if(!A.perfil){
    pintarSeguimientoChat("Puedes seguir explorando sin indicar tu perfil. Si quieres afinar la compatibilidad, puedes seleccionar una opción en el test.",acciones.concat([
-    {label:"Particular o familia",onClick:function(){A.perfil="particular";save();renderProfile();refrescar();abrirTest()}},
-    {label:"Actividad económica o empresa",onClick:function(){A.perfil="empresa";save();renderProfile();refrescar();abrirTest()}}
+    {label:"Particular o familia",onClick:function(){A.perfil="particular";save();renderProfile();refrescar();cerrarChat();abrirTest()}},
+    {label:"Actividad económica o empresa",onClick:function(){A={};save();renderProfile();refrescar();cerrarChat();abrirTest()}}
    ]));
   }else{
    pintarSeguimientoChat("He aplicado tu consulta al catálogo. Si falta territorio u otro dato, puedes completarlo voluntariamente en el test.",acciones);
