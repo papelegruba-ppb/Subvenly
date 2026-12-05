@@ -157,8 +157,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <p class="lead">Explora libremente las ayudas, subvenciones y licitaciones. Puedes utilizar los buscadores y filtros, consultar cada ficha, hacer el test de compatibilidad o hablar con Subvenly cuando te venga bien. No necesitas registrarte ni completar un test para navegar.</p>
   <div class="notice">Prototipo. Las fichas con enlace oficial se han resumido a partir de los trámites publicados por cada administración, pero las condiciones cambian: contrasta siempre con el trámite oficial antes de presentar nada.</div>
 
-  <div class="section-tabs" role="tablist" aria-label="Tipo de oportunidades"><button type="button" id="tab-ayudas" aria-selected="true">Ayudas y subvenciones</button><button type="button" id="tab-licitaciones" aria-selected="false">Licitaciones</button></div>
-  <div id="view-ayudas">
+  <div class="section-tabs" role="tablist" aria-label="Tipo de oportunidades" aria-orientation="horizontal"><button type="button" role="tab" id="tab-ayudas" aria-controls="view-ayudas" aria-selected="true" tabindex="0">Ayudas y subvenciones</button><button type="button" role="tab" id="tab-licitaciones" aria-controls="view-licitaciones" aria-selected="false" tabindex="-1">Licitaciones</button></div>
+  <div id="view-ayudas" role="tabpanel" aria-labelledby="tab-ayudas" tabindex="0">
   <section class="panel" aria-labelledby="explora-title">
     <h2 id="explora-title">Explora a tu manera</h2>
     <p class="sub">Consulta las convocatorias y utiliza los filtros sin hacer el test. Si quieres una orientación más personalizada, puedes abrir el test o preguntar a Subvenly desde el botón flotante.</p>
@@ -182,7 +182,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   <details id="sources-panel" class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">Fuentes oficiales y cobertura territorial</summary><p class="meta">Abre una fuente para consultar las convocatorias originales. Las fuentes generales no equivalen a convocatorias abiertas.</p><div id="sources-coverage" class="facts"></div><div id="sources-list" class="grid"></div></details>
   <div id="nov"><div id="nov-top"></div><div id="nov-list" aria-live="polite"></div></div>
   </div>
-  <div id="view-licitaciones" hidden>
+  <div id="view-licitaciones" role="tabpanel" aria-labelledby="tab-licitaciones" tabindex="0" hidden>
     <div id="lic"><div id="lic-top"></div><div id="lic-list" aria-live="polite"></div></div>
   </div>
 </div>
@@ -1294,8 +1294,10 @@ function renderSources(){
   var row=el("div","row"),link=el("a","btn alt","Abrir fuente");link.href=src.url;link.target="_blank";link.rel="noopener";row.appendChild(link);card.appendChild(row);list.appendChild(card);
  });
 }
-function cambiarSeccion(nombre){var ayudas=nombre==="ayudas";document.getElementById("view-ayudas").hidden=!ayudas;document.getElementById("view-licitaciones").hidden=ayudas;document.getElementById("tab-ayudas").setAttribute("aria-selected",String(ayudas));document.getElementById("tab-licitaciones").setAttribute("aria-selected",String(!ayudas))}
-document.getElementById("tab-ayudas").onclick=function(){cambiarSeccion("ayudas")};document.getElementById("tab-licitaciones").onclick=function(){cambiarSeccion("licitaciones")};
+function cambiarSeccion(nombre){var ayudas=nombre==="ayudas",tabAyudas=document.getElementById("tab-ayudas"),tabLicitaciones=document.getElementById("tab-licitaciones");document.getElementById("view-ayudas").hidden=!ayudas;document.getElementById("view-licitaciones").hidden=ayudas;tabAyudas.setAttribute("aria-selected",String(ayudas));tabLicitaciones.setAttribute("aria-selected",String(!ayudas));tabAyudas.tabIndex=ayudas?0:-1;tabLicitaciones.tabIndex=ayudas?-1:0}
+var tabAyudas=document.getElementById("tab-ayudas"),tabLicitaciones=document.getElementById("tab-licitaciones");
+tabAyudas.onclick=function(){cambiarSeccion("ayudas")};tabLicitaciones.onclick=function(){cambiarSeccion("licitaciones")};
+[tabAyudas,tabLicitaciones].forEach(function(tab){tab.addEventListener("keydown",function(e){var destino=null;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){destino=tab===tabAyudas?tabLicitaciones:tabAyudas}else if(e.key==="Home"){destino=tabAyudas}else if(e.key==="End"){destino=tabLicitaciones}if(destino){e.preventDefault();destino.focus();destino.click()}})});
 function init(){
  [["orientador",initChatFilter],["perfil",renderProfile],["filtros",renderFilters],["fichas",renderList],["cabecera de novedades",buildNovTop],["novedades",renderNovedades],["cabecera de licitaciones",buildLicTop],["licitaciones",renderLic],["cambios en fuentes",renderSourceChanges],["fuentes",renderSources]].forEach(function(paso){
   try{paso[1]()}catch(e){console.error("Subvenly: no se ha podido renderizar la sección '"+paso[0]+"'.",e)}
