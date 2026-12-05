@@ -450,6 +450,22 @@ class TestLimpiezaConvocatoriasCerradas(unittest.TestCase):
             self.assertEqual({x["id"] for x in salida["items"]}, {"abierta", "futura", "permanente"})
             self.assertEqual(salida["estadoActualizacion"], "correcta")
 
+    def test_retira_licitaciones_vencidas_y_conserva_abiertas(self):
+        hoy = dt.date(2026, 12, 5)
+        items = [
+            {"id": "licitacion-vencida", "cierre": "2026-12-03"},
+            {"id": "licitacion-abierta", "cierre": "2026-12-12"},
+            {"id": "licitacion-sin-cierre", "titulo": "Plazo por confirmar"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            ruta = Path(tmp) / "licitaciones.json"
+            ruta.write_text(json.dumps({"items": items, "estadoActualizacion": "parcial", "fuentesParciales": ["perfil"]}), encoding="utf-8")
+            self.assertEqual(limpiar_cerradas.limpiar_archivo(ruta, hoy), 1)
+            salida = json.loads(ruta.read_text(encoding="utf-8"))
+            self.assertEqual({x["id"] for x in salida["items"]}, {"licitacion-abierta", "licitacion-sin-cierre"})
+            self.assertEqual(salida["estadoActualizacion"], "parcial")
+            self.assertEqual(salida["fuentesParciales"], ["perfil"])
+
 
 class TestDecodificacionBDNS(unittest.TestCase):
     def test_decodifica_cp1252(self):
