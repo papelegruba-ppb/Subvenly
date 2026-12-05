@@ -146,4 +146,12 @@ requireHtml(/id="list" aria-live="polite" tabindex="-1"/.test(html), "La zona de
 requireHtml(/function abrirTest\(\)[\s\S]*prefers-reduced-motion: reduce[\s\S]*reduce\?"auto":"smooth"/.test(html), "El desplazamiento programático debe respetar movimiento reducido.");
 requireHtml(/Actividad económica o empresa",onClick:function\(\)\{A=\{\};save\(\);renderProfile\(\);refrescar\(\);cerrarChat\(\);abrirTest\(\)\}/.test(html), "La opción de actividad económica debe dejar que la persona elija entre autónomo y sociedad, sin preseleccionar sociedad.");
 requireHtml(/tamanoEmpresa:\[\["micro","Microempresa"\],\["pequena","Pequeña empresa"\],\["mediana","Mediana empresa"\],\["grande","Gran empresa"\]\]/.test(html), "Debe existir una clasificación de tamaño empresarial para las fichas que la necesiten.");
-console.log("OK: accesibilidad estructural, teclado, gestión del foco, movimiento reducido, perfil y orientador local.");
+requireHtml(/w\.setAttribute\("role","group"\);w\.setAttribute\("aria-label",QUESTIONS\[key\]\|\|key\)/.test(html), "Los grupos de botones Sí/No deben tener un nombre accesible.");
+requireHtml(/pane\.setAttribute\("role","tabpanel"\)[\s\S]*aria-labelledby/.test(html), "El panel de la ficha debe estar relacionado con su pestaña activa.");
+requireHtml(/b\.setAttribute\("aria-controls","pane"\)[\s\S]*b\.tabIndex=tab===o\[0\]\?0:-1/.test(html), "Las pestañas de ficha deben controlar el panel y gestionar el foco.");
+requireHtml(/tabs\.querySelectorAll\('\[role="tab"\]'\)[\s\S]*ArrowRight[\s\S]*ArrowLeft/.test(html), "Las pestañas de ficha deben admitir navegación por teclado.");
+requireHtml(/lastDialogTrigger=document\.activeElement[\s\S]*lastDialogTrigger\.focus\(\)/.test(html), "El diálogo debe devolver el foco al control que lo abrió.");
+requireHtml(/function okUrl\(u\)\{try\{var x=new URL\(String\(u\|\|"\)\)/.test(html), "Los enlaces externos deben validarse mediante URL y protocolo.");
+requireHtml(!html.includes('alertLink(a,"alt")'), "No debe quedar una llamada a una función inexistente al abrir fichas cerradas.");
+requireHtml(/Se abrirá tu aplicación de correo[\s\S]*tendrás que revisarlo y enviarlo tú/.test(html), "El formulario debe explicar que el correo lo envía la persona, no la web.");
+console.log("OK: accesibilidad estructural, teclado, gestión del foco, movimiento reducido, perfil, fichas y enlaces.");
