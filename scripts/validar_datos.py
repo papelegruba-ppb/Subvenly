@@ -189,6 +189,8 @@ def main():
            "El catálogo activo no debe acumular fichas de convocatorias cerradas")
     exigir(not any(limpiar_cerradas.esta_cerrada(n) for n in novedades.get("items", [])),
            "El catálogo de novedades no debe acumular convocatorias cerradas")
+    exigir(not any(limpiar_cerradas.esta_cerrada(l) for l in licitaciones.get("items", [])),
+           "El catálogo de licitaciones no debe acumular expedientes con plazo de oferta vencido")
 
     # Cada requisito debe tener una pregunta directa o derivarse de preguntas visibles.
     question_blocks = re.findall(r"var QUESTIONS\s*=\s*\{([\s\S]*?)\n\};", html)
