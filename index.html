@@ -11,7 +11,7 @@
 @font-face{font-family:"Fraunces";src:url("fonts/Fraunces-var.woff") format("woff");font-weight:500 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url("fonts/Inter-var.woff") format("woff");font-weight:400 600;font-style:normal;font-display:swap}
 :root{
-  --bg:#FBFAF6;--card:#FFFFFF;--ink:#3F4045;--mut:#8A8C92;--line:#E4E2D9;
+  --bg:#FBFAF6;--card:#FFFFFF;--ink:#3F4045;--mut:#65676D;--line:#E4E2D9;
   --accent:#B79CE0;--accent-2:#F2E45C;--accent-ink:#2B2540;
   --ok:#1E7A46;--okbg:#E3F4EA;--mid:#8A5A00;--midbg:#FFF1CF;--no:#A3302A;--nobg:#FBE5E3;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
@@ -50,7 +50,7 @@ h1{font-family:"Fraunces",serif;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1
 .seg button{border:0;background:transparent;color:var(--ink);padding:7px 14px;font:inherit;font-size:.88rem;cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer;transition:background .15s}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -110,6 +110,9 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .lead,.card p:not(.meta),.card li,.pane p,.pane li,.notice,.miss li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:520px){.lead,.card p:not(.meta),.card li,.pane p,.pane li,.notice,.miss li{text-align:left}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:12px;top:12px;z-index:2000;padding:10px 14px;border-radius:8px;background:var(--card);color:var(--ink);border:2px solid var(--ink);transform:translateY(-160%)}
+.skip-link:focus{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .chat-panel{margin:18px 0}.chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.chat-followup{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chat-followup button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:.88rem;cursor:pointer}.chat-followup button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
 .chat-form .fld{min-width:0;margin:0}.chat-feedback{margin:10px 0 0;color:var(--mut);font-size:.9rem}
 @media(max-width:620px){.chat-form{grid-template-columns:1fr 1fr}.chat-form .fld{grid-column:1/-1}.chat-form button{width:100%}}
@@ -141,6 +144,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+<main id="main-content">
 <div class="wrap">
 
   <header class="brand">
@@ -181,11 +186,12 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <div id="lic"><div id="lic-top"></div><div id="lic-list" aria-live="polite"></div></div>
   </div>
 </div>
+</main>
 
 <section class="subvenly-chat" id="subvenly-chat" aria-label="Orientador de Subvenly">
   <button type="button" class="subvenly-chat-launcher" id="chat-launcher" aria-expanded="false" aria-controls="subvenly-chat-panel"><span aria-hidden="true">✦</span><span>Pregunta a Subvenly</span></button>
-  <div class="subvenly-chat-panel" id="subvenly-chat-panel" hidden>
-    <header class="subvenly-chat-head"><div><strong>Subvenly</strong><small>Orientador de ayudas</small></div><button type="button" id="chat-close" class="subvenly-chat-close" aria-label="Cerrar chat">×</button></header>
+  <div class="subvenly-chat-panel" id="subvenly-chat-panel" role="dialog" aria-labelledby="subvenly-chat-title" hidden>
+    <header class="subvenly-chat-head"><div><strong id="subvenly-chat-title">Subvenly</strong><small>Orientador de ayudas</small></div><button type="button" id="chat-close" class="subvenly-chat-close" aria-label="Cerrar chat">×</button></header>
     <div class="subvenly-chat-body">
       <div class="chat-welcome">¡Hola! Puedes contarme con tus propias palabras qué necesitas. También puedes navegar por la web sin utilizar este chat. Buscaré coincidencias únicamente en las ayudas y subvenciones disponibles en Subvenly.</div>
       <div id="chat-user-query" class="chat-user-query" hidden></div>
