@@ -155,4 +155,27 @@ requireHtml(/function okUrl\(u\)\{try\{var x=new URL\(String\(u\|\|""\)\)/.test(
 requireHtml(!html.includes('alertLink(a,"alt")'), "No debe quedar una llamada a una función inexistente al abrir fichas cerradas.");
 requireHtml(/Se abrirá tu aplicación de correo[\s\S]*tendrás que revisarlo y enviarlo tú/.test(html), "El formulario debe explicar que el correo lo envía la persona, no la web.");
 requireHtml(/\.lead,[^}]*text-align:left/.test(html) && !/text-align:\\s*justify/.test(html), "Los párrafos largos deben alinearse a la izquierda para facilitar la lectura.");
+function colorVar(name) {
+  const match = html.match(new RegExp("--" + name + ":(#[0-9A-Fa-f]{6})"));
+  if (!match) throw new Error("Falta la variable de color " + name);
+  return match[1];
+}
+function luminance(hex) {
+  const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+}
+function contrast(a, b) {
+  const values = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (values[0] + 0.05) / (values[1] + 0.05);
+}
+const bg = colorVar("bg"), ink = colorVar("ink"), muted = colorVar("mut");
+const accent = colorVar("accent"), accentInk = colorVar("accent-ink"), focus = colorVar("focus");
+requireHtml(contrast(ink, bg) >= 4.5 && contrast(muted, bg) >= 4.5, "El texto normal debe alcanzar contraste AA 4.5:1.");
+requireHtml(contrast(accentInk, accent) >= 4.5, "El texto de los botones lilas debe alcanzar contraste AA 4.5:1.");
+requireHtml(contrast(colorVar("ok"), colorVar("okbg")) >= 4.5 &&
+  contrast(colorVar("mid"), colorVar("midbg")) >= 4.5 &&
+  contrast(colorVar("no"), colorVar("nobg")) >= 4.5, "Los estados deben alcanzar contraste AA 4.5:1.");
+requireHtml(contrast(focus, bg) >= 3 && contrast(focus, accent) >= 3, "El indicador de foco debe alcanzar contraste no textual 3:1.");
+requireHtml(/subvenly-chat-head small\{[^}]*opacity:1/.test(html), "El subtítulo del chat no debe reducir el contraste mediante opacidad.");
 console.log("OK: accesibilidad estructural, teclado, gestión del foco, movimiento reducido, perfil, fichas y enlaces.");
