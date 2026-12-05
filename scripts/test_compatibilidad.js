@@ -121,4 +121,18 @@ const chatFn = activeFunction("initChatFilter");
 if (/fetch\s*\(|XMLHttpRequest|https?:\/\//i.test(chatFn)) {
   throw new Error("El orientador no debe realizar búsquedas externas");
 }
-console.log("OK: pruebas de compatibilidad, territorio, privacidad y orientador conversacional local.");
+// Accesibilidad estructural y controles esenciales (WCAG 2.2 AA).
+function requireHtml(condition, message) {
+  if (!condition) throw new Error("Accesibilidad: " + message);
+}
+requireHtml(/<html lang="es">/.test(html), "Debe declararse el idioma principal.");
+requireHtml(/<a class="skip-link" href="#main-content">/.test(html), "Debe existir un enlace para saltar al contenido.");
+requireHtml(/<main id="main-content">/.test(html), "Debe existir un landmark main.");
+requireHtml(/role="dialog" aria-labelledby="subvenly-chat-title"/.test(html), "El panel de chat debe tener nombre accesible y semántica de diálogo.");
+requireHtml(/id="chat-launcher"[^>]*aria-expanded="false"[^>]*aria-controls="subvenly-chat-panel"/.test(html), "El lanzador debe exponer su estado y controlar el panel.");
+requireHtml(/<label class="sr-only" for="chat-filter-input">/.test(html), "El campo del chat debe tener una etiqueta asociada.");
+requireHtml(/id="chat-filter-feedback"[^>]*role="status"[^>]*aria-live="polite"/.test(html), "Los resultados del chat deben anunciarse sin interrumpir.");
+requireHtml(/:focus-visible[^}]*outline:3px/.test(html), "Los controles deben conservar un indicador de foco visible.");
+requireHtml(/prefers-reduced-motion:reduce/.test(html), "Debe respetarse la preferencia de movimiento reducido.");
+requireHtml(/--mut:#65676D/.test(html), "El texto secundario del tema claro debe usar el color con contraste revisado.");
+console.log("OK: accesibilidad estructural, foco, contraste, movimiento reducido y orientador local.");
