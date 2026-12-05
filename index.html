@@ -113,6 +113,29 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .chat-panel{margin:18px 0}.chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.chat-followup{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chat-followup button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:.88rem;cursor:pointer}.chat-followup button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
 .chat-form .fld{min-width:0;margin:0}.chat-feedback{margin:10px 0 0;color:var(--mut);font-size:.9rem}
 @media(max-width:620px){.chat-form{grid-template-columns:1fr 1fr}.chat-form .fld{grid-column:1/-1}.chat-form button{width:100%}}
+
+/* Navegación libre y orientador flotante */
+.subvenly-chat{position:fixed;right:20px;bottom:20px;z-index:1000;font-family:"Inter",sans-serif}
+.subvenly-chat-launcher{display:flex;align-items:center;gap:9px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);padding:13px 18px;font:600 .92rem "Inter",sans-serif;box-shadow:0 6px 24px rgba(35,25,55,.2);cursor:pointer}
+.subvenly-chat-launcher span:first-child{font-size:1.2rem}
+.subvenly-chat-panel{position:absolute;right:0;bottom:64px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 110px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(20,15,30,.24);display:flex;flex-direction:column;overflow:hidden}
+.subvenly-chat-panel[hidden]{display:none}
+.subvenly-chat-head{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;background:var(--accent);color:var(--accent-ink)}
+.subvenly-chat-head strong,.subvenly-chat-head small{display:block}.subvenly-chat-head small{font-size:.76rem;opacity:.8;margin-top:2px}
+.subvenly-chat-close{border:0;background:transparent;color:inherit;font-size:1.7rem;cursor:pointer;line-height:1}
+.subvenly-chat-body{padding:15px;overflow:auto;flex:1;min-height:0}
+.chat-welcome{background:var(--bg);border:1px solid var(--line);border-radius:13px 13px 13px 4px;padding:11px 13px;font-size:.9rem}
+.subvenly-chat-panel .chat-feedback{font-size:.88rem;line-height:1.5;margin:12px 0}
+.subvenly-chat-panel .chat-followup{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.subvenly-chat-panel .chat-followup button{font-size:.82rem;padding:8px 11px}
+.subvenly-chat-panel .chat-form{padding:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.subvenly-chat-panel .chat-form .fld{min-width:0;width:100%;grid-column:1/-1}
+.subvenly-chat-panel .chat-form button{font-size:.85rem;padding:8px 12px}
+.subvenly-chat-note{font-size:.7rem;color:var(--mut);padding:0 13px 10px;margin:0}
+#test-panel{scroll-margin-top:16px}
+#test-panel[open]{padding-bottom:18px}
+@media(max-width:520px){.subvenly-chat{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}.subvenly-chat-panel{right:-2px;width:calc(100vw - 24px);height:min(72dvh,620px)}.subvenly-chat-launcher{padding:12px 15px}}
+
 </style>
 </head>
 <body>
@@ -124,29 +147,25 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   </header>
 
   <h1>Encuentra las ayudas que te tocan, antes de que cierren.</h1>
-  <p class="lead">Cuéntame quién eres y te ordeno las ayudas. Primero las que te encajan, después lo que te falta para las demás. Abre cada ficha para ver requisitos, documentación y hacer su test.</p>
+  <p class="lead">Explora libremente las ayudas, subvenciones y licitaciones. Puedes utilizar los buscadores y filtros, consultar cada ficha, hacer el test de compatibilidad o hablar con Subvenly cuando te venga bien. No necesitas registrarte ni completar un test para navegar.</p>
   <div class="notice">Prototipo. Las fichas con enlace oficial se han resumido a partir de los trámites publicados por cada administración, pero las condiciones cambian: contrasta siempre con el trámite oficial antes de presentar nada.</div>
 
   <div class="section-tabs" role="tablist" aria-label="Tipo de oportunidades"><button type="button" id="tab-ayudas" aria-selected="true">Ayudas y subvenciones</button><button type="button" id="tab-licitaciones" aria-selected="false">Licitaciones</button></div>
   <div id="view-ayudas">
-  <section class="panel chat-panel" aria-labelledby="chat-title">
-    <h2 id="chat-title">Cuéntame qué necesitas</h2>
-    <p class="sub">Escribe tu situación con tus propias palabras. Buscaré coincidencias únicamente en las ayudas y subvenciones disponibles en Subvenly.</p>
-    <form id="chat-filter-form" class="chat-form">
-      <label class="sr-only" for="chat-filter-input">Describe qué ayuda necesitas</label>
-      <input id="chat-filter-input" class="fld" type="search" maxlength="240" placeholder="Ej. Soy autónomo y necesito contratar a una persona…" autocomplete="off">
-      <button class="btn" type="submit">Buscar en Subvenly</button>
-      <button class="btn alt" id="chat-filter-reset" type="button">Limpiar</button>
-    </form>
-    <p id="chat-filter-feedback" class="chat-feedback" role="status" aria-live="polite">No necesitas conocer el nombre de la ayuda. Cuéntanos qué quieres resolver.</p>
-    <div id="chat-followup" class="chat-followup" aria-live="polite"></div>
+  <section class="panel" aria-labelledby="explora-title">
+    <h2 id="explora-title">Explora a tu manera</h2>
+    <p class="sub">Consulta las convocatorias y utiliza los filtros sin hacer el test. Si quieres una orientación más personalizada, puedes abrir el test o preguntar a Subvenly desde el botón flotante.</p>
+    <div class="row">
+      <button class="btn" type="button" id="open-test">Hacer el test de compatibilidad</button>
+      <button class="btn alt" type="button" id="open-chat-from-intro">Preguntar a Subvenly</button>
+    </div>
   </section>
-  <section class="panel" aria-labelledby="tt">
-    <h2 id="tt">Cuéntame quién eres</h2>
-    <p class="sub">Puedes contestar «No sé» o dejar preguntas en blanco. Responde solo a lo que sea necesario para encontrar ayudas que puedan encajar con tu situación.</p>
+  <details class="panel" id="test-panel">
+    <summary style="cursor:pointer;font-weight:600;font-family:Fraunces,serif;font-size:1.15rem">Hacer el test de compatibilidad</summary>
+    <p class="sub" style="margin-top:10px">Es voluntario. Responde solo a las preguntas necesarias para comprobar qué ayudas pueden encajar contigo. Puedes cerrar esta sección y seguir explorando cuando quieras.</p>
     <div id="profile"></div>
     <div class="row"><button class="btn alt" id="reset">Empezar de nuevo</button></div>
-  </section>
+  </details>
 
   <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo de ayuda"></div>
   <div class="filters" id="estf" role="group" aria-label="Filtrar por estado"></div>
@@ -160,6 +179,24 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <div id="lic"><div id="lic-top"></div><div id="lic-list" aria-live="polite"></div></div>
   </div>
 </div>
+
+<section class="subvenly-chat" id="subvenly-chat" aria-label="Orientador de Subvenly">
+  <button type="button" class="subvenly-chat-launcher" id="chat-launcher" aria-expanded="false" aria-controls="subvenly-chat-panel"><span aria-hidden="true">✦</span><span>Pregunta a Subvenly</span></button>
+  <div class="subvenly-chat-panel" id="subvenly-chat-panel" hidden>
+    <header class="subvenly-chat-head"><div><strong>Subvenly</strong><small>Orientador de ayudas</small></div><button type="button" id="chat-close" class="subvenly-chat-close" aria-label="Cerrar chat">×</button></header>
+    <div class="subvenly-chat-body">
+      <div class="chat-welcome">¡Hola! Puedes contarme con tus propias palabras qué necesitas. También puedes navegar por la web sin utilizar este chat. Buscaré únicamente en el catálogo de Subvenly.</div>
+      <p id="chat-filter-feedback" class="chat-feedback" role="status" aria-live="polite">Por ejemplo: «Soy autónoma y quiero contratar», «busco ayudas para el alquiler» o «quiero abrir un negocio».</p>
+      <div id="chat-followup" class="chat-followup" aria-live="polite"></div>
+    </div>
+    <form id="chat-filter-form" class="chat-form">
+      <label class="sr-only" for="chat-filter-input">Escribe tu consulta para Subvenly</label>
+      <input id="chat-filter-input" class="fld" type="search" maxlength="500" placeholder="Escribe tu consulta…" autocomplete="off">
+      <button class="btn" type="submit">Enviar</button><button class="btn alt" id="chat-filter-reset" type="button">Limpiar</button>
+    </form>
+    <p class="subvenly-chat-note">Orientación basada en el catálogo de Subvenly. Consulta siempre las bases y fuentes oficiales.</p>
+  </div>
+</section>
 
 <p class="foot" style="max-width:1000px;margin:0 auto 40px;padding:0 16px">
   <span class="foot-logo">Subvenly</span><br>
@@ -1167,6 +1204,8 @@ function initChatFilter(){
  var form=document.getElementById("chat-filter-form"),input=document.getElementById("chat-filter-input"),feedback=document.getElementById("chat-filter-feedback");
  var reset=document.getElementById("chat-filter-reset");if(!form||!input||!feedback||!reset)return;
  var consultaActual="";
+ function abrirTest(){var panel=document.getElementById("test-panel");if(panel){panel.open=true;panel.scrollIntoView({behavior:"smooth",block:"start"})}}
+ function cerrarChat(){var panel=document.getElementById("subvenly-chat-panel"),launcher=document.getElementById("chat-launcher");if(panel)panel.hidden=true;if(launcher)launcher.setAttribute("aria-expanded","false")}
  function buscar(texto){
   consultaActual=String(texto||"").trim();chatTokens=tokenizarConsultaChat(consultaActual);
   busquedaAyuda="";tipo="Todas";est="Todas";categoriaAyuda="";ambitoAyuda="";organoAyuda="";compatAyuda="";
@@ -1175,27 +1214,33 @@ function initChatFilter(){
   if(!chatTokens.length){
    feedback.textContent="Cuéntame un poco más: por ejemplo, si buscas apoyo para tu vivienda, tu familia, tu actividad o una contratación.";
   }else if(total){
-   feedback.textContent="He filtrado el catálogo de Subvenly con los temas que mencionas. Hay "+total+" ficha(s) coincidentes; comprueba el territorio, los requisitos y el plazo de cada una.";
+   feedback.textContent="He filtrado el catálogo de Subvenly con los temas que mencionas. Hay "+total+" ficha(s) coincidentes. Puedes abrir las fichas para consultar requisitos, plazos y fuentes oficiales.";
   }else{
-   feedback.textContent="No encuentro coincidencias claras en las fichas disponibles. Puedes probar con otras palabras o completar tu perfil para afinar el resultado.";
+   feedback.textContent="No encuentro coincidencias claras en las fichas disponibles. Prueba con otras palabras o abre el test voluntario para afinar la búsqueda.";
   }
+  var acciones=[];
+  if(chatTokens.length)acciones.push({label:"Ver resultados",onClick:function(){document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});cerrarChat()}});
+  acciones.push({label:"Hacer el test",onClick:function(){abrirTest();cerrarChat()}});
   if(!A.perfil){
-   pintarSeguimientoChat("Para afinar los resultados, ¿desde qué perfil quieres buscar?",[
-    {label:"Particular o familia",onClick:function(){A.perfil="particular";save();renderProfile();refrescar();buscar(consultaActual);document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"})}},
-    {label:"Autónomo/a",onClick:function(){A.perfil="autonomo";save();renderProfile();refrescar();buscar(consultaActual);document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"})}},
-    {label:"Empresa o sociedad",onClick:function(){A.perfil="empresa";save();renderProfile();refrescar();buscar(consultaActual);document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"})}},
-    {label:"Para mí y mi negocio",onClick:function(){A.perfil="ambos";save();renderProfile();refrescar();buscar(consultaActual);document.getElementById("profile").scrollIntoView({behavior:"smooth",block:"start"})}}
-   ]);
+   pintarSeguimientoChat("Puedes seguir explorando sin indicar tu perfil. Si quieres afinar la compatibilidad, puedes seleccionar una opción en el test.",acciones.concat([
+    {label:"Particular o familia",onClick:function(){A.perfil="particular";save();renderProfile();refrescar();abrirTest()}},
+    {label:"Actividad económica o empresa",onClick:function(){A.perfil="empresa";save();renderProfile();refrescar();abrirTest()}}
+   ]));
   }else{
-   pintarSeguimientoChat("Tu perfil está seleccionado. Si falta territorio u otro dato, puedes completarlo en las preguntas de Subvenly.");
+   pintarSeguimientoChat("He aplicado tu consulta al catálogo. Si falta territorio u otro dato, puedes completarlo voluntariamente en el test.",acciones);
   }
-  if(chatTokens.length)document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});
  }
- form.addEventListener("submit",function(e){e.preventDefault();buscar(input.value)});
- reset.addEventListener("click",function(){
-  input.value="";consultaActual="";chatTokens=[];busquedaAyuda="";pintarSeguimientoChat("");
-  renderFilters();renderList();feedback.textContent="Búsqueda limpiada. Puedes volver a contarme qué necesitas.";
- });
+ form.addEventListener("submit",function(e){e.preventDefault();buscar(input.value);input.value=""});
+ reset.addEventListener("click",function(){input.value="";consultaActual="";chatTokens=[];busquedaAyuda="";pintarSeguimientoChat("");renderFilters();renderList();feedback.textContent="Consulta limpiada. Puedes volver a contarme qué necesitas."});
+ var panel=document.getElementById("subvenly-chat-panel"),launcher=document.getElementById("chat-launcher"),close=document.getElementById("chat-close");
+ function abrirChat(){panel.hidden=false;launcher.setAttribute("aria-expanded","true");input.focus()}
+ function cerrar(){cerrarChat();launcher.focus()}
+ window.subvenlyAbrirChat=abrirChat;
+ launcher.addEventListener("click",function(){if(panel.hidden)abrirChat();else cerrar()});
+ close.addEventListener("click",cerrar);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden)cerrar()});
+ var openIntro=document.getElementById("open-chat-from-intro");if(openIntro)openIntro.addEventListener("click",abrirChat);
+ var openTest=document.getElementById("open-test");if(openTest)openTest.addEventListener("click",abrirTest);
 }
 function renderFilters(){
  var tipos=["Todas"].concat(Array.from(new Set(AIDS.map(function(a){return a.tipo}).filter(Boolean))).sort());
