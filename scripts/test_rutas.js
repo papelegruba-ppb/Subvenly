@@ -28,7 +28,7 @@ const context = {
 };
 vm.createContext(context);
 vm.runInContext(["camino","anadirRutaPersonal","requisitoEnCatalogo","preguntasActivas","secuencia","mostrar","aplicaPerfil","estado","valorAid","evalAid","perfilNov","tiposBen","encajeNov","fuenteNov","estadoNov"].map(activeFunction).join("\n"), context);
-context.AIDS = [{reqs:{nuevo:"si",paro:"si",desempleado:"si",tarifa:"si",hacienda:"si",contratar:"si",indefinido:"si",sl:"si"}}];
+context.AIDS = [{beneficiarios:["autonomos"],reqs:{nuevo:"si",paro:"si",desempleado:"si",tarifa:"si",hacienda:"si"}},{beneficiarios:["pymes"],reqs:{sl:"si"}},{beneficiarios:["autonomos","pymes","grandes_empresas"],reqs:{contratar:"si",indefinido:"si"}}];
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -199,7 +199,7 @@ assert(context.valorAid("municipioMadrid",{perfil:"personal"})==="si" &&
   context.valorAid("residenciaLegal",{perfil:"personal"})==="no_aplica",
   "Las ayudas municipales de Madrid deben usar la residencia y aceptar nacionalidad española sin pedir residencia legal.");
 // La rama de empresa solo pregunta los datos que alguna ficha activa necesita.
-context.AIDS = [{reqs:{sl:"si",tamanoEmpresa:{oneOf:["micro","pequena"]},contratar:"si",indefinido:"si"}}];
+context.AIDS = [{beneficiarios:["pymes"],reqs:{sl:"si",tamanoEmpresa:{oneOf:["micro","pequena"]},contratar:"si",indefinido:"si"}}];
 setAnswers({perfil:"empresa",forma:"sl",sl:"si",ccaa:"Cataluña"});
 q = sequence();
 assert(q.includes("tamanoEmpresa") && q.includes("contratar") && q.includes("indefinido"),
