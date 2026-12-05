@@ -28,6 +28,7 @@ const context = {
 };
 vm.createContext(context);
 vm.runInContext(["camino","anadirRutaPersonal","requisitoEnCatalogo","preguntasActivas","secuencia","mostrar","aplicaPerfil","estado","valorAid","evalAid","perfilNov","tiposBen","encajeNov","fuenteNov","estadoNov"].map(activeFunction).join("\n"), context);
+context.AIDS = [{reqs:{nuevo:"si",paro:"si",desempleado:"si",tarifa:"si",hacienda:"si",contratar:"si",indefinido:"si",sl:"si"}}];
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -156,10 +157,10 @@ setAnswers({perfil:"autonomo",alta:"si"});
 assert(context.aplicaPerfil({perfil:"negocio"}) && !context.aplicaPerfil({perfil:"personal"}),
   "El perfil autónomo debe priorizar ayudas de actividad; las ayudas personales se incluyen al elegir el perfil mixto.");
 q = sequence();
-assert(q.includes("plantilla") && q.includes("direccionIgual"),
-  "La ruta de autónomo debe conservar las preguntas de actividad y preguntar si la dirección fiscal coincide.");
-assert(!q.includes("situacionPersonal") && !q.includes("social") && !q.includes("fiscal") && !q.includes("emergencias") && q.includes("emergenciasActividad"),
-  "La ruta de autónomo no debe repetir el cuestionario personal.");
+assert(q.includes("contratar") && q.includes("indefinido") && q.includes("direccionIgual") && !q.includes("plantilla"),
+  "La ruta de autónomo debe preguntar por contratación y dirección fiscal, pero no por plantilla si ninguna ficha la exige.");
+assert(!q.includes("situacionPersonal") && !q.includes("social") && !q.includes("fiscal") && !q.includes("emergenciasActividad"),
+  "La ruta de autónomo no debe repetir el cuestionario personal ni preguntas de ayudas que no existen en el catálogo activo.");
 setAnswers({perfil:"autonomo",alta:"si",direccionIgual:"si",ccaa:"Cataluña",municipio:"Lleida"});
 q = sequence();
 assert(!q.includes("ccaaResidencia") && !q.includes("provinciaResidencia") && !q.includes("municipioResidencia"),
