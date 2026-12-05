@@ -13,6 +13,7 @@ function activeFunction(name) {
 
 const context = {
   A: {},
+  AIDS: [],
   DEP: {indefinido:"contratar", joven:"contratar", bcn:"contratar", sl24:"sl"},
   CATONLY: ["amb", "lleida", "centre", "ponent"],
   IMPLICITO: {sl:{nuevo:"no",tarifa:"no",jovenyo:"no",paro:"no",desempleado:"no"},aut:{sl:"no",sl24:"no"}},
@@ -26,7 +27,7 @@ const context = {
   ccaaDe: value => value
 };
 vm.createContext(context);
-vm.runInContext(["camino","anadirRutaPersonal","secuencia","mostrar","aplicaPerfil","estado","valorAid","evalAid","perfilNov","tiposBen","encajeNov","fuenteNov","estadoNov"].map(activeFunction).join("\n"), context);
+vm.runInContext(["camino","anadirRutaPersonal","requisitoEnCatalogo","preguntasActivas","secuencia","mostrar","aplicaPerfil","estado","valorAid","evalAid","perfilNov","tiposBen","encajeNov","fuenteNov","estadoNov"].map(activeFunction).join("\n"), context);
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -196,4 +197,17 @@ setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familia
 assert(context.valorAid("municipioMadrid",{perfil:"personal"})==="si" &&
   context.valorAid("residenciaLegal",{perfil:"personal"})==="no_aplica",
   "Las ayudas municipales de Madrid deben usar la residencia y aceptar nacionalidad española sin pedir residencia legal.");
-console.log("OK: rutas de particulares, desempleo, familia, perfil mixto, autónomo y estado pendiente.");
+// La rama de empresa solo pregunta los datos que alguna ficha activa necesita.
+context.AIDS = [{reqs:{sl:"si",tamanoEmpresa:{oneOf:["micro","pequena"]},contratar:"si",indefinido:"si"}}];
+setAnswers({perfil:"empresa",forma:"sl",sl:"si",ccaa:"Cataluña"});
+q = sequence();
+assert(q.includes("tamanoEmpresa") && q.includes("contratar") && q.includes("indefinido"),
+  "Debe preguntar tamaño y contratación cuando existen fichas activas que lo exigen.");
+assert(!q.includes("sl24") && !q.includes("plantilla") && !q.includes("joven") && !q.includes("bcn"),
+  "No debe preguntar antigüedad, plantilla, edad o municipio si ninguna ficha activa lo requiere.");
+context.AIDS = [{reqs:{sl:"si"}}];
+setAnswers({perfil:"empresa",forma:"sl",sl:"si",ccaa:"Cataluña"});
+q = sequence();
+assert(!q.includes("tamanoEmpresa") && !q.includes("contratar") && !q.includes("indefinido"),
+  "No debe preguntar tamaño ni contratación cuando el catálogo no lo exige.");
+console.log("OK: rutas personales, autónomo, empresa y preguntas condicionales según fichas activas.");
