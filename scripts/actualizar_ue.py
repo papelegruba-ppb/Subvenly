@@ -89,6 +89,7 @@ def main():
     global ERRORES_CONSULTA
     ERRORES_CONSULTA = 0
     hoy = dt.date.today()
+    paginas_consultadas, terminos_al_limite = 0, []
     if "--fixture" in sys.argv:
         raw = json.load(open(sys.argv[sys.argv.index("--fixture") + 1], encoding="utf-8")).get("results", [])
     else:
@@ -99,6 +100,7 @@ def main():
                 if not respuesta:
                     break
                 res = respuesta.get("results") or []
+                paginas_consultadas += 1
                 print(f"  '{t}' página {p}: {len(res)} resultados")
                 for r in res:
                     k = str(primero((r.get("metadata") or {}).get("identifier")) or r.get("reference"))
@@ -106,15 +108,20 @@ def main():
                         vistos.add(k); raw.append(r)
                 if len(res) < 50:
                     break
+                if p == PAGINAS:
+                    terminos_al_limite.append(t)
                 time.sleep(0.5)
     print(f"Recibidas {len(raw)} convocatorias de la UE")
     if not raw:
-        escribir("_diagnostico_ue.json", {"fecha": hoy.isoformat(), "recibidas": 0, "consultas_fallidas": ERRORES_CONSULTA, "estado": "fallida", "ejemplo": None})
+        escribir("_diagnostico_ue.json", {"fecha": hoy.isoformat(), "recibidas": 0, "consultas_fallidas": ERRORES_CONSULTA, "paginas_consultadas": locals().get("paginas_consultadas", 0), "terminos_al_limite": locals().get("terminos_al_limite", []), "estado": "fallida", "ejemplo": None})
         print("El portal no devolvió nada: no se modifica ningún dato.")
         return 1
-    escribir("_diagnostico_ue.json", {"fecha": hoy.isoformat(), "recibidas": len(raw), "consultas_fallidas": ERRORES_CONSULTA, "estado": "parcial" if ERRORES_CONSULTA else "correcta", "ejemplo": raw[0]})
+    estado_diagnostico = "parcial" if ERRORES_CONSULTA or terminos_al_limite else "correcta"
+    escribir("_diagnostico_ue.json", {"fecha": hoy.isoformat(), "recibidas": len(raw), "consultas_fallidas": ERRORES_CONSULTA,
+        "paginas_consultadas": paginas_consultadas, "terminos_al_limite": terminos_al_limite,
+        "estado": estado_diagnostico, "ejemplo": raw[0]})
     previo_doc = leer("novedades.json", {"items": []})
-    estado_actualizacion = previo_doc.get("estadoActualizacion", "desconocida")
+    estado_actualizacion = "parcial" if estado_diagnostico == "parcial" else previo_doc.get("estadoActualizacion", "desconocida")
     previo = {i["id"]: i for i in previo_doc.get("items", [])}
     for r in raw:
         n = convertir(r, hoy)
@@ -129,11 +136,11 @@ def main():
             previo[n["id"]]["visto"] = visto
     limite = (hoy - dt.timedelta(days=RETENCION_DIAS)).isoformat()
     nueva_lim = (hoy - dt.timedelta(days=NUEVA_DIAS)).isoformat()
-    items = [i for i in previo.values() if (i["fecha"] >= limite or (i.get("plazo_fin") and i["plazo_fin"] >= hoy.isoformat())) and not (i.get("cierre") and i["cierre"] < hoy.isoformat())]
+    items = [i for i in previo.values() if (i["fecha"] >= limite or (i.get("plazo_fin") and i["plazo_fin"] >= hoy.isoformat())) and str(i.get("estadoConvocatoria") or "").casefold() not in ("cerrada", "cerrado", "fuera de plazo", "plazo vencido") and not ((i.get("plazo_fin") or i.get("cierre")) and (i.get("plazo_fin") or i.get("cierre")) < hoy.isoformat())]
     for i in items:
         i["nueva"] = i["visto"] >= nueva_lim
     items.sort(key=lambda i: (i["fecha"], i["id"]), reverse=True)
-    if ERRORES_CONSULTA:
+    if ERRORES_CONSULTA or terminos_al_limite:
         estado_actualizacion = "parcial"
         errores_previos = previo_doc.get("erroresActualizacion", [])
         errores_previos = errores_previos if isinstance(errores_previos, list) else []

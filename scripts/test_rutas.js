@@ -13,6 +13,7 @@ function activeFunction(name) {
 
 const context = {
   A: {},
+  AIDS: [],
   DEP: {indefinido:"contratar", joven:"contratar", bcn:"contratar", sl24:"sl"},
   CATONLY: ["amb", "lleida", "centre", "ponent"],
   IMPLICITO: {sl:{nuevo:"no",tarifa:"no",jovenyo:"no",paro:"no",desempleado:"no"},aut:{sl:"no",sl24:"no"}},
@@ -26,7 +27,8 @@ const context = {
   ccaaDe: value => value
 };
 vm.createContext(context);
-vm.runInContext(["camino","anadirRutaPersonal","secuencia","mostrar","aplicaPerfil","estado","valorAid","evalAid","perfilNov","tiposBen","encajeNov","fuenteNov","estadoNov"].map(activeFunction).join("\n"), context);
+vm.runInContext(["camino","anadirRutaPersonal","requisitoEnCatalogo","preguntasActivas","secuencia","mostrar","aplicaPerfil","estado","valorAid","evalAid","perfilNov","tiposBen","encajeNov","fuenteNov","estadoNov"].map(activeFunction).join("\n"), context);
+context.AIDS = [{beneficiarios:["autonomos"],reqs:{nuevo:"si",paro:"si",desempleado:"si",tarifa:"si",hacienda:"si"}},{beneficiarios:["pymes"],reqs:{sl:"si"}},{beneficiarios:["autonomos","pymes","grandes_empresas"],reqs:{contratar:"si",indefinido:"si"}}];
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -71,8 +73,8 @@ setAnswers({perfil:"ambos",direccionIgual:"no",ccaa:"Comunidad de Madrid",provin
 q = sequence();
 assert(q.includes("ccaa") && q.includes("ccaaResidencia") && q.includes("municipioResidencia"),
   "El perfil mixto debe recoger por separado la ubicación de actividad y la residencia.");
-const personalAid = context.evalAid({perfil:"personal",reqs:{ccaa:"Cataluña"}});
-const businessAid = context.evalAid({perfil:"negocio",reqs:{ccaa:"Comunidad de Madrid"}});
+const personalAid = context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{ccaa:"Cataluña"}});
+const businessAid = context.evalAid({perfil:"negocio",beneficiarios:["pymes"],reqs:{ccaa:"Comunidad de Madrid"}});
 assert(personalAid.s === "si" && businessAid.s === "si",
   "Las ayudas personales deben evaluarse con la residencia y las empresariales con el centro de actividad.");
 
@@ -155,10 +157,10 @@ setAnswers({perfil:"autonomo",alta:"si"});
 assert(context.aplicaPerfil({perfil:"negocio"}) && !context.aplicaPerfil({perfil:"personal"}),
   "El perfil autónomo debe priorizar ayudas de actividad; las ayudas personales se incluyen al elegir el perfil mixto.");
 q = sequence();
-assert(q.includes("plantilla") && q.includes("direccionIgual"),
-  "La ruta de autónomo debe conservar las preguntas de actividad y preguntar si la dirección fiscal coincide.");
-assert(!q.includes("situacionPersonal") && !q.includes("social") && !q.includes("fiscal") && !q.includes("emergencias") && q.includes("emergenciasActividad"),
-  "La ruta de autónomo no debe repetir el cuestionario personal.");
+assert(q.includes("contratar") && q.includes("indefinido") && q.includes("direccionIgual") && !q.includes("plantilla"),
+  "La ruta de autónomo debe preguntar por contratación y dirección fiscal, pero no por plantilla si ninguna ficha la exige.");
+assert(!q.includes("situacionPersonal") && !q.includes("social") && !q.includes("fiscal") && !q.includes("emergenciasActividad"),
+  "La ruta de autónomo no debe repetir el cuestionario personal ni preguntas de ayudas que no existen en el catálogo activo.");
 setAnswers({perfil:"autonomo",alta:"si",direccionIgual:"si",ccaa:"Cataluña",municipio:"Lleida"});
 q = sequence();
 assert(!q.includes("ccaaResidencia") && !q.includes("provinciaResidencia") && !q.includes("municipioResidencia"),
@@ -179,4 +181,34 @@ assert(status.k === "pending", "Una convocatoria pendiente no debe cerrarse por 
 const ongoing = context.estado({perm:true,estadoManual:"Requisitos sujetos a comprobación oficial"});
 assert(ongoing.k === "perm", "Una prestación de solicitud continua no debe etiquetarse como pendiente de convocatoria.");
 
-console.log("OK: rutas de particulares, desempleo, familia, perfil mixto, autónomo y estado pendiente.");
+
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",edad:"30",nacimientoAlta:"si",nacimientoSubsidio:"no",nacimientoCotizacionMinima:"si"});
+assert(context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{nacimientoRequisitos:"si"}}).s==="si",
+  "El nacimiento debe encajar cuando existe alta/asimilada y cotización mínima.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",edad:"30",nacimientoAlta:"si",nacimientoSubsidio:"si"});
+assert(context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{nacimientoRequisitos:"si"}}).s==="no",
+  "El subsidio asistencial por desempleo no debe marcar la prestación INSS como encaje.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",edad:"30",nacimientoAlta:"si",nacimientoSubsidio:"no",nacimientoCotizacionMinima:"no"});
+assert(context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{nacimientoRequisitos:"si"}}).s==="mid",
+  "Si falta cotización, debe quedar por confirmar el subsidio especial no contributivo.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",edad:"20",nacimientoAlta:"si",nacimientoSubsidio:"no"});
+assert(context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{nacimientoRequisitos:"si"}}).s==="si",
+  "A menores de 21 años no se les debe exigir cotización mínima.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",ccaa:"Comunidad de Madrid",municipio:"Madrid",municipioMadrid5:"si",nacionalidad:"espanola"});
+assert(context.valorAid("municipioMadrid",{perfil:"personal"})==="si" &&
+  context.valorAid("residenciaLegal",{perfil:"personal"})==="no_aplica",
+  "Las ayudas municipales de Madrid deben usar la residencia y aceptar nacionalidad española sin pedir residencia legal.");
+// La rama de empresa solo pregunta los datos que alguna ficha activa necesita.
+context.AIDS = [{beneficiarios:["pymes"],reqs:{sl:"si",tamanoEmpresa:{oneOf:["micro","pequena"]},contratar:"si",indefinido:"si"}}];
+setAnswers({perfil:"empresa",forma:"sl",sl:"si",ccaa:"Cataluña"});
+q = sequence();
+assert(q.includes("tamanoEmpresa") && q.includes("contratar") && q.includes("indefinido"),
+  "Debe preguntar tamaño y contratación cuando existen fichas activas que lo exigen.");
+assert(!q.includes("sl24") && !q.includes("plantilla") && !q.includes("joven") && !q.includes("bcn"),
+  "No debe preguntar antigüedad, plantilla, edad o municipio si ninguna ficha activa lo requiere.");
+context.AIDS = [{reqs:{sl:"si"}}];
+setAnswers({perfil:"empresa",forma:"sl",sl:"si",ccaa:"Cataluña"});
+q = sequence();
+assert(!q.includes("tamanoEmpresa") && !q.includes("contratar") && !q.includes("indefinido"),
+  "No debe preguntar tamaño ni contratación cuando el catálogo no lo exige.");
+console.log("OK: rutas personales, autónomo, empresa y preguntas condicionales según fichas activas.");
