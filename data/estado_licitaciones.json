@@ -1,8 +1,16 @@
 {
- "ultima": "2026-12-04",
+ "ultima": "2026-12-05",
  "fuentes": [
-  "perfiles",
-  "agregadas"
+  "perfiles"
  ],
- "feeds": {}
+ "feeds": {
+  "perfiles": {
+   "corte": "2026-12-03",
+   "completo": true
+  },
+  "agregadas": {
+   "corte": "2026-12-03",
+   "next": "https://contrataciondelestado.es/sindicacion/sindicacion_1044/PlataformasAgregadasSinMenores_20261204_030036.atom"
+  }
+ }
 }

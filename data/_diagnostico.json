@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-04",
- "recibidas": 2181,
- "relevantes": 1732,
+ "fecha": "2026-12-05",
+ "recibidas": 1042,
+ "relevantes": 803,
  "detalles_pedidos": 100,
  "detalle_funciona": true,
  "estado": "correcta",
- "retroceso_desde": "2026-09-07",
- "retroceso_hasta": "2026-09-13",
+ "retroceso_desde": "2026-09-06",
+ "retroceso_hasta": "2026-09-06",
  "error_retroceso": "",
  "claves_primer_elemento": [
   "codigoInvente",
@@ -21,15 +21,15 @@
   "numeroConvocatoria"
  ],
  "ejemplo": {
-  "id": 1148418,
+  "id": 1148659,
   "mrr": false,
-  "numeroConvocatoria": "946857",
-  "descripcion": "Ayudas extraordinarias 2026 directas a municipios para la ejecución de Planes Periurbanos de Prevención de Incendios, s/ Decreto-ley 7/2026",
+  "numeroConvocatoria": "947098",
+  "descripcion": "SUBVENCIÓN NOMINATIVA CAMPUS INTER. 2026 PABLO DE OLAVIDE",
   "descripcionLeng": null,
-  "fechaRecepcion": "2026-12-03",
+  "fechaRecepcion": "2026-12-05",
   "nivel1": "AUTONOMICA",
-  "nivel2": "EXTREMADURA",
-  "nivel3": "DIRECCIÓN GENERAL DE PREVENCIÓN Y EXTINCIÓN DE INCENDIOS FORESTALE",
+  "nivel2": "ANDALUCÍA",
+  "nivel3": "AGENCIA EMPRESARIAL PARA LA TRANSFORMACIÓN Y EL DESARROLLO ECONÓMICO",
   "codigoInvente": null
  }
 }
