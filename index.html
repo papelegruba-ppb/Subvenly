@@ -115,6 +115,8 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 @media(max-width:620px){.chat-form{grid-template-columns:1fr 1fr}.chat-form .fld{grid-column:1/-1}.chat-form button{width:100%}}
 
 /* Navegación libre y orientador flotante */
+.chat-user-query{max-width:92%;margin:12px 0 12px auto;padding:10px 13px;border-radius:13px 13px 4px 13px;background:var(--accent);color:var(--accent-ink);font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}.chat-user-query[hidden]{display:none}
+
 .subvenly-chat{position:fixed;right:20px;bottom:20px;z-index:1000;font-family:"Inter",sans-serif}
 .subvenly-chat-launcher{display:flex;align-items:center;gap:9px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);padding:13px 18px;font:600 .92rem "Inter",sans-serif;box-shadow:0 6px 24px rgba(35,25,55,.2);cursor:pointer}
 .subvenly-chat-launcher span:first-child{font-size:1.2rem}
@@ -186,6 +188,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <header class="subvenly-chat-head"><div><strong>Subvenly</strong><small>Orientador de ayudas</small></div><button type="button" id="chat-close" class="subvenly-chat-close" aria-label="Cerrar chat">×</button></header>
     <div class="subvenly-chat-body">
       <div class="chat-welcome">¡Hola! Puedes contarme con tus propias palabras qué necesitas. También puedes navegar por la web sin utilizar este chat. Buscaré únicamente en el catálogo de Subvenly.</div>
+      <div id="chat-user-query" class="chat-user-query" hidden></div>
       <p id="chat-filter-feedback" class="chat-feedback" role="status" aria-live="polite">Por ejemplo: «Soy autónoma y quiero contratar», «busco ayudas para el alquiler» o «quiero abrir un negocio».</p>
       <div id="chat-followup" class="chat-followup" aria-live="polite"></div>
     </div>
@@ -1203,11 +1206,11 @@ function pintarSeguimientoChat(mensaje,opciones){
 function initChatFilter(){
  var form=document.getElementById("chat-filter-form"),input=document.getElementById("chat-filter-input"),feedback=document.getElementById("chat-filter-feedback");
  var reset=document.getElementById("chat-filter-reset");if(!form||!input||!feedback||!reset)return;
- var consultaActual="";
+ var consultaActual="",userQuery=document.getElementById("chat-user-query");
  function abrirTest(){var panel=document.getElementById("test-panel");if(panel){panel.open=true;panel.scrollIntoView({behavior:"smooth",block:"start"})}}
  function cerrarChat(){var panel=document.getElementById("subvenly-chat-panel"),launcher=document.getElementById("chat-launcher");if(panel)panel.hidden=true;if(launcher)launcher.setAttribute("aria-expanded","false")}
  function buscar(texto){
-  consultaActual=String(texto||"").trim();chatTokens=tokenizarConsultaChat(consultaActual);
+  consultaActual=String(texto||"").trim();if(userQuery){userQuery.textContent=consultaActual;userQuery.hidden=!consultaActual}chatTokens=tokenizarConsultaChat(consultaActual);
   busquedaAyuda="";tipo="Todas";est="Todas";categoriaAyuda="";ambitoAyuda="";organoAyuda="";compatAyuda="";
   renderFilters();renderList();
   var total=document.querySelectorAll("#list .card").length;
@@ -1231,7 +1234,7 @@ function initChatFilter(){
   }
  }
  form.addEventListener("submit",function(e){e.preventDefault();buscar(input.value);input.value=""});
- reset.addEventListener("click",function(){input.value="";consultaActual="";chatTokens=[];busquedaAyuda="";pintarSeguimientoChat("");renderFilters();renderList();feedback.textContent="Consulta limpiada. Puedes volver a contarme qué necesitas."});
+ reset.addEventListener("click",function(){input.value="";consultaActual="";chatTokens=[];busquedaAyuda="";if(userQuery){userQuery.textContent="";userQuery.hidden=true}pintarSeguimientoChat("");renderFilters();renderList();feedback.textContent="Consulta limpiada. Puedes volver a contarme qué necesitas."});
  var panel=document.getElementById("subvenly-chat-panel"),launcher=document.getElementById("chat-launcher"),close=document.getElementById("chat-close");
  function abrirChat(){panel.hidden=false;launcher.setAttribute("aria-expanded","true");input.focus()}
  function cerrar(){cerrarChat();launcher.focus()}
