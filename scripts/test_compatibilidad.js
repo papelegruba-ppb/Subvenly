@@ -151,7 +151,7 @@ requireHtml(/pane\.setAttribute\("role","tabpanel"\)[\s\S]*aria-labelledby/.test
 requireHtml(/b\.setAttribute\("aria-controls","pane"\)[\s\S]*b\.tabIndex=tab===o\[0\]\?0:-1/.test(html), "Las pestañas de ficha deben controlar el panel y gestionar el foco.");
 requireHtml(/tabs\.querySelectorAll\('\[role="tab"\]'\)[\s\S]*ArrowRight[\s\S]*ArrowLeft/.test(html), "Las pestañas de ficha deben admitir navegación por teclado.");
 requireHtml(/lastDialogTrigger=document\.activeElement[\s\S]*lastDialogTrigger\.focus\(\)/.test(html), "El diálogo debe devolver el foco al control que lo abrió.");
-requireHtml(/function okUrl\(u\)\{try\{var x=new URL\(String\(u\|\|"\)\)/.test(html), "Los enlaces externos deben validarse mediante URL y protocolo.");
+requireHtml(/function okUrl\(u\)\{try\{var x=new URL\(String\(u\|\|""\)\)/.test(html), "Los enlaces externos deben validarse mediante URL y protocolo.");
 requireHtml(!html.includes('alertLink(a,"alt")'), "No debe quedar una llamada a una función inexistente al abrir fichas cerradas.");
 requireHtml(/Se abrirá tu aplicación de correo[\s\S]*tendrás que revisarlo y enviarlo tú/.test(html), "El formulario debe explicar que el correo lo envía la persona, no la web.");
 console.log("OK: accesibilidad estructural, teclado, gestión del foco, movimiento reducido, perfil, fichas y enlaces.");
