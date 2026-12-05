@@ -135,4 +135,9 @@ requireHtml(/id="chat-filter-feedback"[^>]*role="status"[^>]*aria-live="polite"/
 requireHtml(/:focus-visible[^}]*outline:3px/.test(html), "Los controles deben conservar un indicador de foco visible.");
 requireHtml(/prefers-reduced-motion:reduce/.test(html), "Debe respetarse la preferencia de movimiento reducido.");
 requireHtml(/--mut:#65676D/.test(html), "El texto secundario del tema claro debe usar el color con contraste revisado.");
-console.log("OK: accesibilidad estructural, foco, contraste, movimiento reducido y orientador local.");
+requireHtml(/role="tablist"[^>]*aria-orientation="horizontal"/.test(html), "La navegación principal debe exponer un tablist horizontal.");
+requireHtml((html.match(/role="tab"/g)||[]).length===2, "Cada pestaña debe tener el rol tab.");
+requireHtml((html.match(/role="tabpanel"/g)||[]).length===2, "Cada pestaña debe controlar un panel identificado.");
+requireHtml(/e.key==="ArrowRight"[^}]*ArrowLeft/.test(html), "Las pestañas deben poder recorrerse con las flechas del teclado.");
+requireHtml(/tabAyudas\.tabIndex=ayudas\?0:-1/.test(html), "Solo la pestaña activa debe permanecer en el orden de tabulación.");
+console.log("OK: accesibilidad estructural, tabs por teclado, foco, contraste, movimiento reducido y orientador local.");
