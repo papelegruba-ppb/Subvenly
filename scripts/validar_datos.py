@@ -35,6 +35,14 @@ def main():
             exigir(str(item[1]).startswith(("https://", "http://", "#")), "URL mal formada en ficha " + str(f.get("id")))
         if f.get("pend"):
             exigir(f.get("plazo") or f.get("estadoManual"), "Ficha pendiente sin estado explicativo: " + str(f.get("id")))
+        beneficiarios = f.get("beneficiarios")
+        permitidos = {"particulares", "autonomos", "microempresas", "pymes", "grandes_empresas",
+                      "empresas", "entidades_sin_animo_de_lucro", "sociedades_civiles",
+                      "comunidades_bienes", "agrupaciones", "sector_publico", "por_verificar"}
+        exigir(isinstance(beneficiarios, list) and beneficiarios,
+               "Ficha sin beneficiarios clasificados: " + str(f.get("id")))
+        exigir(all(x in permitidos for x in beneficiarios),
+               "Beneficiario no reconocido en ficha " + str(f.get("id")))
     personales = [f for f in fichas if f.get("perfil") == "personal"]
     exigir(len(personales) >= 5, "Faltan fichas personales/familiares")
     exigir(all(f.get("estadoManual") or f.get("cerrada") or f.get("cierre") for f in personales), "Ficha personal sin estado o plazo explícito")
