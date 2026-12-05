@@ -140,4 +140,10 @@ requireHtml((html.match(/role="tab"/g)||[]).length===2, "Cada pestaña debe tene
 requireHtml((html.match(/role="tabpanel"/g)||[]).length===2, "Cada pestaña debe controlar un panel identificado.");
 requireHtml(/e.key==="ArrowRight"[^}]*ArrowLeft/.test(html), "Las pestañas deben poder recorrerse con las flechas del teclado.");
 requireHtml(/tabAyudas\.tabIndex=ayudas\?0:-1/.test(html), "Solo la pestaña activa debe permanecer en el orden de tabulación.");
-console.log("OK: accesibilidad estructural, tabs por teclado, foco, contraste, movimiento reducido y orientador local.");
+requireHtml(/function cerrarChat\(\)[\s\S]*launcher\.focus\(\)/.test(html), "Al cerrar el chat, el foco debe volver al lanzador.");
+requireHtml(/function abrirTest\(\)[\s\S]*summary\.focus\(\{preventScroll:true\}\)/.test(html), "Al abrir el test, el foco debe pasar a su encabezado.");
+requireHtml(/id="list" aria-live="polite" tabindex="-1"/.test(html), "La zona de resultados debe poder recibir el foco.");
+requireHtml(/function abrirTest\(\)[\s\S]*prefers-reduced-motion: reduce[\s\S]*reduce\?"auto":"smooth"/.test(html), "El desplazamiento programático debe respetar movimiento reducido.");
+requireHtml(/Actividad económica o empresa",onClick:function\(\)\{A=\{\};save\(\);renderProfile\(\);refrescar\(\);cerrarChat\(\);abrirTest\(\)\}/.test(html), "La opción de actividad económica debe dejar que la persona elija entre autónomo y sociedad, sin preseleccionar sociedad.");
+requireHtml(/tamanoEmpresa:\[\["micro","Microempresa"\],\["pequena","Pequeña empresa"\],\["mediana","Mediana empresa"\],\["grande","Gran empresa"\]\]/.test(html), "Debe existir una clasificación de tamaño empresarial para las fichas que la necesiten.");
+console.log("OK: accesibilidad estructural, teclado, gestión del foco, movimiento reducido, perfil y orientador local.");
