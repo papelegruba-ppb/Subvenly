@@ -154,4 +154,5 @@ requireHtml(/lastDialogTrigger=document\.activeElement[\s\S]*lastDialogTrigger\.
 requireHtml(/function okUrl\(u\)\{try\{var x=new URL\(String\(u\|\|""\)\)/.test(html), "Los enlaces externos deben validarse mediante URL y protocolo.");
 requireHtml(!html.includes('alertLink(a,"alt")'), "No debe quedar una llamada a una función inexistente al abrir fichas cerradas.");
 requireHtml(/Se abrirá tu aplicación de correo[\s\S]*tendrás que revisarlo y enviarlo tú/.test(html), "El formulario debe explicar que el correo lo envía la persona, no la web.");
+requireHtml(/\.lead,[^}]*text-align:left/.test(html) && !/text-align:\\s*justify/.test(html), "Los párrafos largos deben alinearse a la izquierda para facilitar la lectura.");
 console.log("OK: accesibilidad estructural, teclado, gestión del foco, movimiento reducido, perfil, fichas y enlaces.");
