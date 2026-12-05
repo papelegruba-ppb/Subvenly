@@ -831,10 +831,21 @@ function anadirRutaPersonal(l){
  if(A.situacionPersonal==="otra")l=l.concat(["#Tu situación","nacionalidad","residenciaLegal","ingresosPersonales","unidadFamiliar","tramitar"]);
  return l;
 }
-function requisitoEnCatalogo(k){
- return AIDS.some(function(a){return a&&a.reqs&&Object.prototype.hasOwnProperty.call(a.reqs,k)});
+function requisitoEnCatalogo(k,grupo){
+ var empresariales=["microempresas","pymes","grandes_empresas","empresas"];
+ var entidades=empresariales.concat(["entidades_sin_animo_de_lucro","sociedades_civiles","comunidades_bienes","agrupaciones","sector_publico"]);
+ return AIDS.some(function(a){
+  if(!a||!a.reqs||!Object.prototype.hasOwnProperty.call(a.reqs,k))return false;
+  var b=Array.isArray(a.beneficiarios)?a.beneficiarios:[];
+  if(!b.length||b.indexOf("por_verificar")>=0)return true;
+  if(grupo==="aut")return b.indexOf("autonomos")>=0;
+  if(grupo==="sl")return b.some(function(x){return empresariales.indexOf(x)>=0});
+  if(grupo==="empresaotra")return b.some(function(x){return entidades.indexOf(x)>=0});
+  if(grupo==="nuevo"||grupo==="actividad")return b.some(function(x){return ["autonomos"].concat(entidades).indexOf(x)>=0});
+  return true;
+ });
 }
-function preguntasActivas(keys){return keys.filter(requisitoEnCatalogo)}
+function preguntasActivas(keys,grupo){return keys.filter(function(k){return requisitoEnCatalogo(k,grupo)})}
 function secuencia(){
  var c=camino(),l=["#Sobre ti","perfil"];
  if(!A.perfil)return l;
@@ -845,12 +856,12 @@ function secuencia(){
  }
  if(A.perfil==="empresa"){l.push("forma");if(!c)return l}
  else {l.push("alta");if(A.alta==="no"||A.alta==="nose"){l.push("sl");if(A.sl==="no"||A.sl==="nose")l.push("proyecto")}if(!c&&["autonomo","ambos"].indexOf(A.perfil)<0)return l}
- if(c==="aut")l=l.concat(["#Tu situación como autónomo"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"]));
- if(c==="sl")l=l.concat(["#Tu sociedad"],preguntasActivas(["sl24","hacienda","tamanoEmpresa"]));
- if(c==="empresaotra")l=l.concat(["#Tu empresa o entidad"],preguntasActivas(["hacienda","tamanoEmpresa"]));
- if(c==="nuevo"&&A.perfil==="empresa")l=l.concat(["#Preparar la constitución de tu empresa"]);else if(c==="nuevo")l=l.concat(["#Preparar el inicio de actividad"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"]));
- l=l.concat(["#Dónde resides o desarrollas la actividad","ccaa","provincia","municipio"],preguntasActivas(["amb","lleida","centre","ponent"]));
- var equipo=preguntasActivas(["plantilla","contratar","indefinido","joven","bcn"]);
+ if(c==="aut")l=l.concat(["#Tu situación como autónomo"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"],"aut"));
+ if(c==="sl")l=l.concat(["#Tu sociedad"],preguntasActivas(["sl24","hacienda","tamanoEmpresa"],"sl"));
+ if(c==="empresaotra")l=l.concat(["#Tu empresa o entidad"],preguntasActivas(["hacienda","tamanoEmpresa"],"empresaotra"));
+ if(c==="nuevo"&&A.perfil==="empresa")l=l.concat(["#Preparar la constitución de tu empresa"]);else if(c==="nuevo")l=l.concat(["#Preparar el inicio de actividad"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"],"nuevo"));
+ l=l.concat(["#Dónde resides o desarrollas la actividad","ccaa","provincia","municipio"],preguntasActivas(["amb","lleida","centre","ponent"],c||"actividad"));
+ var equipo=preguntasActivas(["plantilla","contratar","indefinido","joven","bcn"],c||"actividad");
  if(equipo.length)l=l.concat(["#Tu equipo y las contrataciones"],equipo);
  if(A.perfil==="autonomo"||A.perfil==="ambos"){
   l=l.concat(["#Dirección fiscal y residencia","direccionIgual"]);
