@@ -71,8 +71,8 @@ setAnswers({perfil:"ambos",direccionIgual:"no",ccaa:"Comunidad de Madrid",provin
 q = sequence();
 assert(q.includes("ccaa") && q.includes("ccaaResidencia") && q.includes("municipioResidencia"),
   "El perfil mixto debe recoger por separado la ubicación de actividad y la residencia.");
-const personalAid = context.evalAid({perfil:"personal",reqs:{ccaa:"Cataluña"}});
-const businessAid = context.evalAid({perfil:"negocio",reqs:{ccaa:"Comunidad de Madrid"}});
+const personalAid = context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{ccaa:"Cataluña"}});
+const businessAid = context.evalAid({perfil:"negocio",beneficiarios:["pymes"],reqs:{ccaa:"Comunidad de Madrid"}});
 assert(personalAid.s === "si" && businessAid.s === "si",
   "Las ayudas personales deben evaluarse con la residencia y las empresariales con el centro de actividad.");
 
@@ -179,4 +179,21 @@ assert(status.k === "pending", "Una convocatoria pendiente no debe cerrarse por 
 const ongoing = context.estado({perm:true,estadoManual:"Requisitos sujetos a comprobación oficial"});
 assert(ongoing.k === "perm", "Una prestación de solicitud continua no debe etiquetarse como pendiente de convocatoria.");
 
+
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",edad:"30",nacimientoAlta:"si",nacimientoSubsidio:"no",nacimientoCotizacionMinima:"si"});
+assert(context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{nacimientoRequisitos:"si"}}).s==="si",
+  "El nacimiento debe encajar cuando existe alta/asimilada y cotización mínima.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",edad:"30",nacimientoAlta:"si",nacimientoSubsidio:"si"});
+assert(context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{nacimientoRequisitos:"si"}}).s==="no",
+  "El subsidio asistencial por desempleo no debe marcar la prestación INSS como encaje.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",edad:"30",nacimientoAlta:"si",nacimientoSubsidio:"no",nacimientoCotizacionMinima:"no"});
+assert(context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{nacimientoRequisitos:"si"}}).s==="mid",
+  "Si falta cotización, debe quedar por confirmar el subsidio especial no contributivo.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",edad:"20",nacimientoAlta:"si",nacimientoSubsidio:"no"});
+assert(context.evalAid({perfil:"personal",beneficiarios:["particulares"],reqs:{nacimientoRequisitos:"si"}}).s==="si",
+  "A menores de 21 años no se les debe exigir cotización mínima.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"primer_hijo",ccaa:"Comunidad de Madrid",municipio:"Madrid",municipioMadrid5:"si",nacionalidad:"espanola"});
+assert(context.valorAid("municipioMadrid",{perfil:"personal"})==="si" &&
+  context.valorAid("residenciaLegal",{perfil:"personal"})==="no_aplica",
+  "Las ayudas municipales de Madrid deben usar la residencia y aceptar nacionalidad española sin pedir residencia legal.");
 console.log("OK: rutas de particulares, desempleo, familia, perfil mixto, autónomo y estado pendiente.");

@@ -1,4 +1,4 @@
-name: Actualizar y publicar
+name: Actualizar datos de Subvenly
 
 on:
   schedule:
@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: subvenly-publish
@@ -21,9 +19,6 @@ jobs:
     if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 55
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,6 +54,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 12
         run: python scripts/vigilar_fuentes.py
+
+      - name: Retirar convocatorias cerradas
+        run: python scripts/limpiar_cerradas.py
 
       - name: Validar catálogo, territorio y JavaScript
         run: python scripts/validar_datos.py
@@ -111,37 +109,34 @@ jobs:
           git add data
           git diff --cached --quiet || (git commit -m "Actualización automática de novedades" && git push)
 
-      - name: Preparar la web
-        run: |
-          mkdir _site
-          cp -r index.html favicon.svg assets fonts data _site/
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      # GitHub conserva los datos; Vercel publica automáticamente los cambios del repositorio.
 
       - name: Resumen de actualización y cobertura
         if: always()
         run: |
+          BDNS_DIAG_STATE=$(python -c 'import json; from pathlib import Path; p=Path("data/_diagnostico.json"); print(json.loads(p.read_text(encoding="utf-8")).get("estado", "desconocida") if p.exists() else "desconocida")' 2>/dev/null || echo "desconocida")
+          UE_DIAG_STATE=$(python -c 'import json; from pathlib import Path; p=Path("data/_diagnostico_ue.json"); print(json.loads(p.read_text(encoding="utf-8")).get("estado", "desconocida") if p.exists() else "desconocida")' 2>/dev/null || echo "desconocida")
+          CIDO_DIAG_STATE=$(python -c 'import json; from pathlib import Path; p=Path("data/_diagnostico_cido.json"); print(json.loads(p.read_text(encoding="utf-8")).get("estado", "desconocida") if p.exists() else "desconocida")' 2>/dev/null || echo "desconocida")
+          UE_LIMITED=$(python -c 'import json; from pathlib import Path; p=Path("data/_diagnostico_ue.json"); d=json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}; print(", ".join(d.get("terminos_al_limite", [])))' 2>/dev/null || true)
+          CIDO_LIMITED=$(python -c 'import json; from pathlib import Path; p=Path("data/_diagnostico_cido.json"); d=json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}; print(", ".join(d.get("limitesAlcanzados", [])))' 2>/dev/null || true)
           LIC_DIAG_STATE=$(python -c 'import json; from pathlib import Path; p=Path("data/_diagnostico_licitaciones.json"); print(json.loads(p.read_text(encoding="utf-8")).get("estado", "desconocida") if p.exists() else "desconocida")' 2>/dev/null || echo "desconocida")
           LIC_PARTIAL=$(python -c 'import json; from pathlib import Path; p=Path("data/_diagnostico_licitaciones.json"); d=json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}; print(", ".join(d.get("fuentes_parciales", [])))' 2>/dev/null || true)
           LIC_ERRORS=$(python -c 'import json; from pathlib import Path; p=Path("data/_diagnostico_licitaciones.json"); d=json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}; print(", ".join(e.get("fuente", "desconocida") for e in d.get("errores", [])))' 2>/dev/null || true)
           {
             echo "## Actualización de Subvenly"
             echo ""
-            echo "- Publicación web: **${{ steps.deploy.outcome }}**"
-            echo "- BDNS: **${{ steps.buscar.outcome }}**"
-            echo "- Unión Europea: **${{ steps.buscar_ue.outcome }}**"
-            echo "- CIDO (convocatorias locales de Cataluña): **${{ steps.buscar_cido.outcome }}**"
+            echo "- Publicación web: **Vercel (despliegue automático al recibir el commit de datos)**"
+            echo "- BDNS: **${{ steps.buscar.outcome }} · diagnóstico ${BDNS_DIAG_STATE}**"
+            echo "- Unión Europea: **${{ steps.buscar_ue.outcome }} · diagnóstico ${UE_DIAG_STATE}**"
+            echo "- CIDO (convocatorias locales de Cataluña): **${{ steps.buscar_cido.outcome }} · diagnóstico ${CIDO_DIAG_STATE}**"
             echo "- Licitaciones: **${{ steps.buscar_lic.outcome }} · cobertura ${LIC_DIAG_STATE}**"
             echo "- Vigilancia de fuentes: **${{ steps.vigilar_fuentes.outcome }}**"
             echo "- Vigilancia de fichas: **${{ steps.vigilar.outcome }}**"
             echo ""
-            if [[ "${{ steps.buscar.outcome }}" != "success" || "${{ steps.buscar_ue.outcome }}" != "success" || "${{ steps.buscar_cido.outcome }}" != "success" || "${{ steps.buscar_lic.outcome }}" != "success" ]]; then
-              echo "> **Aviso:** una o más fuentes automáticas no se han actualizado correctamente. La web puede seguir publicada con datos anteriores o parciales. Consulta los diagnósticos data/_diagnostico*.json."
+            if [[ "${{ steps.buscar.outcome }}" != "success" || "${{ steps.buscar_ue.outcome }}" != "success" || "${{ steps.buscar_cido.outcome }}" != "success" || "${{ steps.buscar_lic.outcome }}" != "success" || "${BDNS_DIAG_STATE}" != "correcta" || "${UE_DIAG_STATE}" != "correcta" || "${CIDO_DIAG_STATE}" != "correcta" ]]; then
+              echo "> **Aviso:** una o más fuentes no se han actualizado correctamente o su cobertura es parcial/no verificable. Consulta los diagnósticos data/_diagnostico*.json."
+              if [[ -n "${UE_LIMITED}" ]]; then echo "> La búsqueda UE alcanzó el límite de páginas en: **${UE_LIMITED}**."; fi
+              if [[ -n "${CIDO_LIMITED}" ]]; then echo "> El RSS CIDO alcanzó el umbral observado en: **${CIDO_LIMITED}**."; fi
               echo "::warning::Una o más fuentes de Subvenly no se han actualizado correctamente."
             elif [[ "${LIC_DIAG_STATE}" != "completa" ]]; then
               echo "> **Aviso de cobertura:** las licitaciones se han actualizado con los registros recibidos, pero su cobertura no es completa o no está confirmada."

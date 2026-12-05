@@ -1,0 +1,124 @@
+#!/usr/bin/env node
+"use strict";
+const fs = require("node:fs");
+const vm = require("node:vm");
+const html = fs.readFileSync("index.html", "utf8");
+if (/\b(?:localStorage|sessionStorage)\.(?:getItem|setItem)\s*\(/.test(html) || /\bLS\./.test(html)) {
+  throw new Error("Las respuestas del test no deben leerse ni persistirse en el almacenamiento del navegador.");
+}
+if (!html.includes('localStorage.removeItem("ans_subvenly")') || !html.includes('sessionStorage.removeItem("ans_subvenly")')) {
+  throw new Error("Deben eliminarse los datos heredados del test al abrir la versión nueva.");
+}
+
+function activeFunction(name) {
+  const start = html.lastIndexOf("function " + name + "(");
+  if (start < 0) throw new Error("No se encuentra la función activa " + name);
+  const end = html.indexOf("\nfunction ", start + 1);
+  return html.slice(start, end < 0 ? html.length : end);
+}
+function assertEqual(actual, expected, label) {
+  if (actual !== expected) throw new Error(label + ": esperado " + expected + ", recibido " + actual);
+}
+const values = {};
+const context = {
+  values,
+  valorAid: key => values[key],
+  nrm: value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(),
+  n1lab: value => {
+    const t = String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return t.includes("union europea") || t === "ue" ? "Unión Europea" :
+      t.startsWith("estatal") ? "Estatal" : t.includes("autonom") || t === "regional" ? "Autonómica" :
+      t.includes("local") ? "Local" : "Otros";
+  },
+  CCAA: [["Andalucía","andalucia"],["Aragón","aragon"],["Asturias","asturias|principado de asturias"],["Illes Balears","illes balears|islas baleares"],["Canarias","canarias"],["Cantabria","cantabria"],["Castilla y León","castilla y leon"],["Castilla-La Mancha","castilla-la mancha|castilla la mancha"],["Cataluña","cataluna|catalunya"],["Comunitat Valenciana","comunitat valenciana|comunidad valenciana"],["Extremadura","extremadura"],["Galicia","galicia"],["Comunidad de Madrid","comunidad de madrid"],["Región de Murcia","region de murcia"],["Navarra","navarra|comunidad foral de navarra"],["País Vasco","pais vasco|euskadi"],["La Rioja","la rioja"],["Ceuta","ceuta|ciudad autonoma de ceuta"],["Melilla","melilla|ciudad autonoma de melilla"]],
+  tiposBen: value => value && typeof value === "object" ? value : null
+};
+vm.createContext(context);
+context.fmt = value => String(value || "");
+vm.runInContext([activeFunction("estado"), activeFunction("estadoNov"), activeFunction("evalAid"), activeFunction("ccaaDe"), activeFunction("encajeNov")].join("\n"), context);
+
+assertEqual(context.ccaaDe("COMUNIDAD FORAL DE NAVARRA"), "Navarra", "La comunidad foral de Navarra debe reconocerse por su nombre oficial");
+assertEqual(context.ccaaDe("Provincia de Madrid"), "", "No debe inferirse la comunidad autónoma por una coincidencia parcial");
+assertEqual(context.estadoNov({estadoConvocatoria:"Cerrada"}), "cerrada", "Una novedad marcada como cerrada debe ocultarse");
+assertEqual(context.estadoNov({estadoManual:"Fuera de plazo"}), "cerrada", "Una novedad fuera de plazo debe ocultarse");
+assertEqual(context.estadoNov({cierreFechaHora:"2000-01-01T00:00:00Z"}), "cerrada", "Una novedad con hora de cierre pasada debe ocultarse");
+function testAid(label, answerValues, aid, expected) {
+  Object.keys(values).forEach(k => delete values[k]);
+  Object.assign(values, answerValues);
+  aid = Object.assign({beneficiarios:["particulares"]}, aid);
+  assertEqual(context.evalAid(aid).s, expected, label);
+}
+testAid("1. Requisitos exactos", {alta:"si",ccaa:"Cataluña"}, {reqs:{alta:"si",ccaa:"Cataluña"}}, "si");
+testAid("2. Requisito incumplido", {alta:"no"}, {reqs:{alta:"si"}}, "no");
+testAid("3. Respuesta ausente", {}, {reqs:{alta:"si"}}, "mid");
+testAid("4. Respuesta No sé", {alta:"nose"}, {reqs:{alta:"si"}}, "mid");
+testAid("5. Opción permitida", {familiaEvento:"primer_hijo"}, {reqs:{familiaEvento:{oneOf:["primer_hijo","otro_hijo"]}}}, "si");
+testAid("6. Opción excluida", {familiaEvento:"crianza"}, {reqs:{familiaEvento:{oneOf:["primer_hijo","otro_hijo"]}}}, "no");
+testAid("7. Valor numérico dentro del mínimo", {cotizados:"420"}, {reqs:{cotizados:{min:360}}}, "si");
+testAid("8. Valor numérico inferior al mínimo", {cotizados:"300"}, {reqs:{cotizados:{min:360}}}, "no");
+testAid("9. Ficha sin requisitos evaluables", {}, {reqs:{}}, "mid");
+testAid("10. Ficha pendiente de verificación", {alta:"si"}, {reqs:{alta:"si"},pend:true}, "mid");
+testAid("11. Beneficiarios sin verificar", {alta:"si"}, {beneficiarios:["por_verificar"],reqs:{alta:"si"}}, "mid");
+testAid("12. Convocatoria cerrada nunca puede encajar", {alta:"si"}, {cerrada:true,reqs:{alta:"si"}}, "no");
+
+function profile(overrides={}) {
+  return Object.assign({perfil:"particular",particular:true,aut:false,soc:false,ccaa:"Cataluña",muni:"Barcelona",ccaaResidencia:"Cataluña",muniResidencia:"Barcelona"}, overrides);
+}
+function novelty(label, item, pf, expected) {
+  const result = context.encajeNov(item, pf);
+  assertEqual(result.s, expected, label + " " + JSON.stringify({result,pf,item}));
+}
+const persona = {persona:true,aut:false,soc:false};
+const empresa = {persona:false,aut:true,soc:true};
+novelty("11. Ayuda autonómica en la comunidad correcta",
+  {n1:"Autonómica",n2:"Cataluña",beneficiarios:persona}, profile(), "si");
+novelty("12. Ayuda autonómica fuera de la comunidad",
+  {n1:"Autonómica",n2:"Galicia",beneficiarios:persona}, profile(), "no");
+novelty("13. Territorio autonómico sin datos suficientes",
+  {n1:"Autonómica",n2:"",beneficiarios:persona}, profile({ccaa:""}), "mid");
+novelty("14. Ayuda local en el municipio correcto",
+  {n1:"Local",n2:"Cataluña",n3:"Ajuntament de Barcelona",titulo:"Ayuda municipal",organo:"Ajuntament de Barcelona",beneficiarios:persona},
+  profile(), "si");
+novelty("15. Ayuda local en municipio distinto",
+  {n1:"Local",n2:"Cataluña",n3:"Ajuntament de Girona",titulo:"Ayuda municipal",organo:"Ajuntament de Girona",beneficiarios:persona},
+  profile(), "no");
+novelty("16. Beneficiarios no identificados",
+  {n1:"Autonómica",n2:"Cataluña",beneficiarios:""}, profile(), "mid");
+novelty("17. Ayuda estatal: no excluir por comunidad autónoma",
+  {n1:"Estatal",n2:"España",beneficiarios:empresa}, profile({perfil:"autonomo",particular:false,aut:true,soc:false}), "si");
+novelty("18. Beneficiarios incompatibles con datos incompletos",
+  {n1:"Estatal",n2:"España",beneficiarios:empresa}, profile(), "mid");
+novelty("19. Ayuda europea con beneficiarios compatibles",
+  {n1:"Unión Europea",n2:"Unión Europea",beneficiarios:persona}, profile(), "si");
+novelty("20. Ayuda europea sin beneficiarios identificados",
+  {n1:"Unión Europea",n2:"Unión Europea",beneficiarios:""}, profile(), "mid");
+
+const chatSourceStart = html.indexOf("var CHAT_CONCEPTOS=");
+const chatSourceEnd = html.indexOf("\nfunction initChatFilter()", chatSourceStart);
+if (chatSourceStart < 0 || chatSourceEnd < 0) throw new Error("No se encuentra el motor local del orientador");
+vm.runInContext(html.slice(chatSourceStart, chatSourceEnd), context);
+context.chatTokens = [];
+assertEqual(context.normalizarConsultaChat("AUTÓNOMA, energía y alquiler"), "autonoma energia y alquiler", "El orientador debe normalizar tildes y mayúsculas");
+assertEqual(context.tokenizarConsultaChat("Soy autónomo y busco subvenciones para contratar una persona").join(","), "autonom,contrat", "El orientador debe reconocer autónomos y contratación");
+assertEqual(context.tokenizarConsultaChat("Quiero ayuda para mi vivienda").join(","), "vivienda", "El orientador debe reconocer vivienda aunque se describa como ayuda para casa");
+assertEqual(context.tokenizarConsultaChat("paro y subsidio").join(","), "desempleo", "El orientador debe unificar paro y subsidio");
+assertEqual(context.tokenizarConsultaChat("a de y o").length, 0, "El orientador debe pedir más detalle ante una consulta sin términos útiles");
+assertEqual(context.tokenizarConsultaChat("uno dos tres cuatro cinco seis siete ocho nueve diez once doce").length, 8, "El orientador debe limitar el número de términos");
+context.chatTokens = ["desempleo"];
+if (!context.coincideConsultaChat("prestacion contributiva por desempleo")) throw new Error("Debe reconocer prestaciones contributivas por desempleo");
+if (!context.coincideConsultaChat("me he quedado sin trabajo")) throw new Error("Debe reconocer expresiones cotidianas de desempleo");
+if (!context.coincideConsultaChat("me han despedido")) throw new Error("Debe reconocer expresiones cotidianas de despido");
+context.chatTokens = ["vivienda"];
+if (!context.coincideConsultaChat("ayuda para el alquiler de vivienda habitual")) throw new Error("Debe reconocer alquiler y vivienda como el mismo ámbito");
+context.chatTokens = ["autonom","contrat"];
+if (!context.coincideConsultaChat("subvencion para autonomos que contratan trabajadores")) throw new Error("Debe combinar conceptos para filtrar el catálogo");
+if (context.coincideConsultaChat("ayuda para estudios universitarios")) throw new Error("No debe mostrar resultados sin coincidencia temática");
+if (!html.includes('Buscaré coincidencias únicamente en las ayudas y subvenciones disponibles en Subvenly') ||
+    !html.includes("coincideConsultaChat(texto)") || !html.includes("a.beneficiarios")) {
+  throw new Error("El orientador debe filtrar el catálogo local de Subvenly");
+}
+const chatFn = activeFunction("initChatFilter");
+if (/fetch\s*\(|XMLHttpRequest|https?:\/\//i.test(chatFn)) {
+  throw new Error("El orientador no debe realizar búsquedas externas");
+}
+console.log("OK: pruebas de compatibilidad, territorio, privacidad y orientador conversacional local.");
