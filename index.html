@@ -214,7 +214,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
 <dialog id="dlg" aria-labelledby="dtitle">
   <div class="dh"><h2 id="dtitle"></h2><button class="x" id="close" aria-label="Cerrar">×</button></div>
-  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Secciones de la ficha" aria-orientation="horizontal"></div>
   <div class="pane" id="pane"></div>
 </dialog>
 
@@ -353,7 +353,7 @@ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null
 function txt(tag,s){var e=el(tag);e.textContent=s;return e}
 function fmt(d){var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 var LBL={si:["Encaja","b-si"],mid:["Puede encajar","b-mid"],no:["No encaja","b-no"]};
-function seg(key,cb){var w=el("div","seg");
+function seg(key,cb){var w=el("div","seg");w.setAttribute("role","group");w.setAttribute("aria-label",QUESTIONS[key]||key);
   [["si","Sí"],["no","No"],["nose","No sé"]].forEach(function(o){var b=el("button","",o[1]);
     b.type="button";b.setAttribute("aria-pressed",A[key]===o[0]);
     b.onclick=function(){A[key]=o[0];save();cb()};w.appendChild(b)});return w}
@@ -483,13 +483,15 @@ function aplicaPerfil(a){
   if(A.perfil==="ambos")return true;
   return true;
 }
-var cur=null,tab="resumen";
-function openDlg(a,t){cur=a;tab=t||"resumen";document.getElementById("dtitle").textContent=a.titulo;drawDlg();
-  var d=document.getElementById("dlg");if(!d.open)d.showModal()}
-function drawDlg(){var a=cur,tabs=document.getElementById("tabs"),pane=document.getElementById("pane"),s=estado(a);tabs.innerHTML="";pane.innerHTML="";
+var cur=null,tab="resumen",lastDialogTrigger=null;
+function openDlg(a,t){lastDialogTrigger=document.activeElement;cur=a;tab=t||"resumen";document.getElementById("dtitle").textContent=a.titulo;drawDlg();
+  var d=document.getElementById("dlg");if(!d.open){d.showModal();var active=document.getElementById("dlg-tab-"+tab);if(active)active.focus()}}
+function drawDlg(){var a=cur,tabs=document.getElementById("tabs"),pane=document.getElementById("pane"),s=estado(a);tabs.innerHTML="";pane.innerHTML="";pane.setAttribute("role","tabpanel");pane.setAttribute("tabindex","0");pane.setAttribute("aria-labelledby","dlg-tab-"+tab);
   [["resumen","Resumen"],["docs","Documentación"],["eval","Evaluación"],["test","¿Me encaja?"],["cambios","Cambios detectados"]].forEach(function(o){
-    var b=el("button","",o[1]);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",tab===o[0]);
-    b.onclick=function(){tab=o[0];drawDlg()};tabs.appendChild(b)});
+    var b=el("button","",o[1]);b.type="button";b.id="dlg-tab-"+o[0];b.setAttribute("role","tab");b.setAttribute("aria-controls","pane");b.setAttribute("aria-selected",tab===o[0]);b.tabIndex=tab===o[0]?0:-1;
+    b.onclick=function(){tab=o[0];drawDlg();var active=document.getElementById("dlg-tab-"+tab);if(active)active.focus()};
+    b.addEventListener("keydown",function(e){var current=Array.from(tabs.querySelectorAll('[role="tab"]')),index=current.indexOf(b),dest=null;if(e.key==="ArrowRight")dest=current[(index+1)%current.length];else if(e.key==="ArrowLeft")dest=current[(index-1+current.length)%current.length];else if(e.key==="Home")dest=current[0];else if(e.key==="End")dest=current[current.length-1];if(dest){e.preventDefault();dest.click()}});
+    tabs.appendChild(b)});
   function list(arr){var u=el("ul");arr.forEach(function(x){u.appendChild(txt("li",x))});return u}
   if(tab==="resumen"){
     var f=el("div","facts");[["Estado",s.t],["Órgano",a.organo],["Ámbito",a.ambito],["Plazo",a.plazo],["Importe",a.importe]].forEach(function(x){
@@ -523,11 +525,11 @@ function drawDlg(){var a=cur,tabs=document.getElementById("tabs"),pane=document.
     var r2=el("div","row"),c=el("button","btn","Pedir gestión de esta ayuda");c.type="button";
     var fx=el("div","gestion");fx.hidden=true;c.onclick=function(){fx.hidden=!fx.hidden};r2.appendChild(c);
     gestionForm(a,fx,m);
-    if(s.k==="closed")r2.appendChild(alertLink(a,"alt"));pane.appendChild(r2);pane.appendChild(fx)}
+    if(s.k!=="closed"){pane.appendChild(r2);pane.appendChild(fx)}}
 }
 function gestionForm(a,box,resumen){
   box.appendChild(txt("h4","Pedir gestión"));
-  box.appendChild(txt("p","Déjanos tu nombre y teléfono y te contestamos con el encaje de tu caso. No necesitas registrarte. Tu consulta se envía por correo a Subvenly y no se guarda en la web."));
+  box.appendChild(txt("p","Déjanos tu nombre y teléfono. Se abrirá tu aplicación de correo con el mensaje preparado para hola@subvenly.es; tendrás que revisarlo y enviarlo tú. No necesitas registrarte y los datos no se guardan en la web."));
   var f=el("form");
   function campo(label,tipo,name,req){var w=el("label","campo");w.style.display="block";w.style.margin="8px 0";w.appendChild(txt("span",label+(req?" *":" (opcional)")));var i=el("input");i.type=tipo;i.name=name;i.style.width="100%";i.style.display="block";if(req)i.required=true;w.appendChild(i);return w}
   f.appendChild(campo("Nombre","text","nombre",true));
@@ -545,6 +547,7 @@ function gestionForm(a,box,resumen){
 }
 document.getElementById("close").onclick=function(){document.getElementById("dlg").close()};
 document.getElementById("dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
+document.getElementById("dlg").addEventListener("close",function(){if(lastDialogTrigger&&lastDialogTrigger.isConnected)lastDialogTrigger.focus();lastDialogTrigger=null});
 document.getElementById("reset").onclick=function(){A={};tipo="Todas";est="Todas";busquedaAyuda="";ambitoAyuda="";organoAyuda="";compatAyuda="";categoriaAyuda="";save();renderProfile();renderFilters();refrescar()};
 var NOV_MAX=15,novQ="",novN1="Todas",novT="Todos";
 function nrm(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
@@ -627,7 +630,7 @@ function renderNovedades(){var c=document.getElementById("nov-list");c.innerHTML
   if(all.length>NOV_MAX){var m=el("div","row"),b=el("button","btn alt","Ver más novedades");b.type="button";b.onclick=function(){NOV_MAX+=15;renderNovedades()};m.appendChild(b);c.appendChild(m)}}
 var CPV={"03":"Agricultura y pesca","09":"Energía","15":"Alimentación","18":"Ropa y calzado","22":"Impresos y papel","30":"Equipos informáticos y de oficina","31":"Material eléctrico","32":"Equipos de telecomunicaciones","33":"Material médico","34":"Vehículos y transporte","35":"Seguridad y defensa","37":"Deporte, música y juegos","38":"Instrumentos de laboratorio","39":"Mobiliario y electrodomésticos","42":"Maquinaria industrial","44":"Materiales de construcción","45":"Obras de construcción","48":"Software","50":"Reparación y mantenimiento","51":"Instalación","55":"Hostelería y restauración","60":"Transporte","63":"Servicios auxiliares del transporte","64":"Correos y telecomunicaciones","65":"Suministros públicos","66":"Servicios financieros y seguros","70":"Servicios inmobiliarios","71":"Arquitectura e ingeniería","72":"Servicios informáticos","73":"Investigación y desarrollo","75":"Administración pública","77":"Agricultura y jardinería","79":"Servicios a empresas (consultoría, publicidad, formación…)","80":"Educación y formación","85":"Sanidad y servicios sociales","90":"Limpieza, residuos y medio ambiente","92":"Cultura, ocio y deporte","98":"Otros servicios"};
 var licQ="",licT="",licTipo="",licSec="",licMax=0,licMia=false,LIC_MAX=15;
-function okUrl(u){return /^https?:\/\//i.test(u||"")}
+function okUrl(u){try{var x=new URL(String(u||""));return (x.protocol==="https:"||x.protocol==="http:")&&!!x.hostname}catch(e){return false}}
 function opciones(sel,pares){pares.forEach(function(p){sel.appendChild(new Option(p[1],p[0]))})}
 function buildLicTop(){var c=document.getElementById("lic-top");c.innerHTML="";var it=(LIC&&LIC.items)||[];if(!it.length)return;
   c.appendChild(el("h2","gh","Licitaciones abiertas <small>· en plazo de presentar oferta, sin revisar</small>"));
