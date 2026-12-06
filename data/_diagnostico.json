@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-05",
- "recibidas": 1042,
- "relevantes": 803,
+ "fecha": "2026-12-06",
+ "recibidas": 2167,
+ "relevantes": 1679,
  "detalles_pedidos": 100,
  "detalle_funciona": true,
  "estado": "correcta",
- "retroceso_desde": "2026-09-06",
- "retroceso_hasta": "2026-09-06",
+ "retroceso_desde": "2026-11-26",
+ "retroceso_hasta": "2026-12-02",
  "error_retroceso": "",
  "claves_primer_elemento": [
   "codigoInvente",
@@ -21,15 +21,15 @@
   "numeroConvocatoria"
  ],
  "ejemplo": {
-  "id": 1148659,
+  "id": 1148676,
   "mrr": false,
-  "numeroConvocatoria": "947098",
-  "descripcion": "SUBVENCIÓN NOMINATIVA CAMPUS INTER. 2026 PABLO DE OLAVIDE",
+  "numeroConvocatoria": "947115",
+  "descripcion": "Convocatoria anual de subvenciones destinadas a financiar la estancia de vecinos y otros en residencias de la Tercer Edad radicadas en el municipio de El Burgo de Ebro.",
   "descripcionLeng": null,
   "fechaRecepcion": "2026-12-05",
-  "nivel1": "AUTONOMICA",
-  "nivel2": "ANDALUCÍA",
-  "nivel3": "AGENCIA EMPRESARIAL PARA LA TRANSFORMACIÓN Y EL DESARROLLO ECONÓMICO",
+  "nivel1": "LOCAL",
+  "nivel2": "BURGO DE EBRO, EL",
+  "nivel3": "AYUNTAMIENTO DE BURGO DE EBRO, EL",
   "codigoInvente": null
  }
 }

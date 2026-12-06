@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-05",
- "ficheros": 2,
- "encontradas": 90,
- "guardadas": 1887,
+ "fecha": "2026-12-06",
+ "ficheros": 1,
+ "encontradas": 99,
+ "guardadas": 1970,
  "fuentes_correctas": [
   "perfiles"
  ],
@@ -12,20 +12,20 @@
  "errores": [],
  "estado": "parcial",
  "ejemplo": {
-  "id": "2026/00088S",
-  "titulo": "La presente licitación tiene por objeto la contratación con una Empresa externa en los diferentes lotes en los que se divide el contrato para ejecutar varios mantenimientos en las instalaciones del CRMF Imserso San Fernando, de acuerdo con el Pliego de Prescripciones Técnicas.",
-  "organo": "Dirección Gerente del Centro de Recuperación de Personas con Discapacidad Física (IMSERSO) Cádiz",
-  "territorio": "Cádiz",
-  "nuts": "ES612",
+  "id": "76-7-9.01-0024/2026",
+  "titulo": "Servicio de seguimiento ambiental e hidrológico de la explotación del sistema de abastecimiento Oja-Tirón mediante procedimiento abierto simplificado y pluralidad de criterios de adjudicación.",
+  "organo": "Consorcio de Aguas y Residuos de La Rioja",
+  "territorio": "",
+  "nuts": "ES230",
   "tipo": "Servicios",
-  "cpv": "50000000",
-  "presupuesto": 139303,
-  "cierre": "2026-12-15",
-  "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=GDVhNnSNI%2FGGCFcHcNGIlQ%3D%3D",
-  "visto": "2026-12-05",
-  "actualizada": "2026-11-30",
-  "feed": "perfiles",
+  "cpv": "71313000",
+  "presupuesto": 24976,
+  "cierre": "2026-12-18",
+  "link": "https://www.larioja.org/contratacion-publica/es/licitaciones/consulta-expedientes?homepage=?p_colateral%3D76-7-9.01-0024%2F2026%26p_dia_ini%3D03%26p_mes_ini%3D12%26p_ano_ini%3D2026%26p_dia_fin%3D03%26p_mes_fin%3D12%26p_ano_fin%3D2026%26p_todas%3DN",
+  "visto": "2026-12-06",
+  "actualizada": "2026-12-03",
+  "feed": "agregadas",
   "estadoEnCaptura": "PUB",
-  "fuente": "contrataciondelestado.es"
+  "fuente": "larioja.org"
  }
 }
