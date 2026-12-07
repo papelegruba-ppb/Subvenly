@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-06",
+ "fecha": "2026-12-07",
  "ficheros": 1,
- "encontradas": 99,
- "guardadas": 1970,
+ "encontradas": 106,
+ "guardadas": 2069,
  "fuentes_correctas": [
   "perfiles"
  ],
@@ -12,20 +12,20 @@
  "errores": [],
  "estado": "parcial",
  "ejemplo": {
-  "id": "76-7-9.01-0024/2026",
-  "titulo": "Servicio de seguimiento ambiental e hidrológico de la explotación del sistema de abastecimiento Oja-Tirón mediante procedimiento abierto simplificado y pluralidad de criterios de adjudicación.",
-  "organo": "Consorcio de Aguas y Residuos de La Rioja",
+  "id": "577-2026",
+  "titulo": "Servei, produccion e emission televisiva de continguts audiovisiaus en aranès en territòri d'Aran",
+  "organo": "Conselh Generau d'Aran",
   "territorio": "",
-  "nuts": "ES230",
+  "nuts": "ES513",
   "tipo": "Servicios",
-  "cpv": "71313000",
-  "presupuesto": 24976,
-  "cierre": "2026-12-18",
-  "link": "https://www.larioja.org/contratacion-publica/es/licitaciones/consulta-expedientes?homepage=?p_colateral%3D76-7-9.01-0024%2F2026%26p_dia_ini%3D03%26p_mes_ini%3D12%26p_ano_ini%3D2026%26p_dia_fin%3D03%26p_mes_fin%3D12%26p_ano_fin%3D2026%26p_todas%3DN",
-  "visto": "2026-12-06",
+  "cpv": "64228100",
+  "presupuesto": 150000,
+  "cierre": "2026-12-17",
+  "link": "https://contractaciopublica.cat/oc/detall-publicacio/88d2c64e-730d-4963-8b5c-957c60438f51/300959988",
+  "visto": "2026-12-07",
   "actualizada": "2026-12-03",
   "feed": "agregadas",
   "estadoEnCaptura": "PUB",
-  "fuente": "larioja.org"
+  "fuente": "contractaciopublica.cat"
  }
 }

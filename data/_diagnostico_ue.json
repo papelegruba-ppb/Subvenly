@@ -1,10 +1,10 @@
 {
- "fecha": "2026-12-06",
+ "fecha": "2026-12-07",
  "recibidas": 199,
  "consultas_fallidas": 0,
  "estado": "correcta",
  "ejemplo": {
-  "apiVersion": "2.160",
+  "apiVersion": "2.161",
   "reference": "50148919TOPICSen",
   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL2-2027-01-HERITAGE-02",
   "contentType": "text/plain",
