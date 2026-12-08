@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-07",
- "recibidas": 1934,
- "relevantes": 1552,
+ "fecha": "2026-12-08",
+ "recibidas": 1626,
+ "relevantes": 1252,
  "detalles_pedidos": 100,
  "detalle_funciona": true,
  "estado": "correcta",
- "retroceso_desde": "2026-11-19",
- "retroceso_hasta": "2026-11-25",
+ "retroceso_desde": "2026-11-12",
+ "retroceso_hasta": "2026-11-18",
  "error_retroceso": "",
  "claves_primer_elemento": [
   "codigoInvente",
@@ -21,15 +21,15 @@
   "numeroConvocatoria"
  ],
  "ejemplo": {
-  "id": 1148681,
+  "id": 1148809,
   "mrr": false,
-  "numeroConvocatoria": "947120",
-  "descripcion": "Subvenciones nominativas presupuesto 2025",
-  "descripcionLeng": null,
-  "fechaRecepcion": "2026-12-06",
-  "nivel1": "LOCAL",
-  "nivel2": "ALAMEDA",
-  "nivel3": "AYUNTAMIENTO DE ALAMEDA",
+  "numeroConvocatoria": "947248",
+  "descripcion": "Convocatoria de ayudas de formación de profesorado universitario (FPU) para áreas con déficit estructural de personal acreditado, así como las correspondientes subvenciones para tasas académicas (FPU-CAIB 2027)",
+  "descripcionLeng": "Convocatòria d’ajudes de formació de professorat universitari (FPU) per a àrees amb dèficit estructural de personal acreditat, així com les corresponents subvencions per a taxes acadèmiques (FPU-CAIB 2027)",
+  "fechaRecepcion": "2026-12-08",
+  "nivel1": "AUTONOMICA",
+  "nivel2": "ILLES BALEARS",
+  "nivel3": "DIRECCIÓN GENERAL DE UNIVERSIDADES, INVESTIGACIÓN Y ENSEÑANZAS ARTÍSTICAS SUPERIORES",
   "codigoInvente": null
  }
 }
