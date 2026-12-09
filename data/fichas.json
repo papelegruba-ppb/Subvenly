@@ -2908,7 +2908,6 @@
     "importe": "Hasta 300 €/mes por beneficiario",
     "resumen": "Anticipo público por alimentos judicialmente reconocidos e impagados para menores y determinados hijos mayores con discapacidad o dependencia.",
     "reqs": {
-      "familia": "si",
       "alimentosImpagados": "si",
       "alimentosBeneficiario": {
         "oneOf": [

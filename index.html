@@ -859,13 +859,13 @@ function anadirRutaPersonal(l){
  l=l.concat(["#Tu situación personal","situacionPersonal","#Preferencias personales","social","fiscal","emergencias"]);
  if(A.situacionPersonal==="familia"){
   l=l.concat(["#Nacimiento, adopción y crianza","familia","familiaEvento"]);
-  if(A.familia==="si"&&A.familiaEvento){
+  if(A.familia==="si"&&A.familiaEvento==="titulo_familiar")l=l.concat(["#Nuevos títulos familiares desde 2027","familiaMonoparentalSupuesto","familiaNumerosaNuevoSupuesto"]);
+  if(A.familia==="si"&&["primer_hijo","otro_hijo","crianza"].indexOf(A.familiaEvento)>=0){
    l=l.concat(["#Cuidados y alimentos reconocidos judicialmente","cumeCuidados","alimentosImpagados"]);
    if(A.cumeCuidados==="si")l=l.concat(["#Prestación por cuidado de menor con enfermedad grave","cumeEdad","cumeTrabajo","cumeReduccion"]);
    if(A.alimentosImpagados==="si")l=l.concat(["#Fondo estatal de garantía de alimentos","alimentosBeneficiario","alimentosResidencia","alimentosRenta"]);
-   if(A.familiaEvento==="titulo_familiar")l=l.concat(["#Nuevos títulos familiares desde 2027","familiaMonoparentalSupuesto","familiaNumerosaNuevoSupuesto"]);
   }
-  if(A.familia==="si"&&A.familiaEvento){
+  if(A.familia==="si"&&["primer_hijo","otro_hijo","embarazo","crianza"].indexOf(A.familiaEvento)>=0){
    if(["primer_hijo","otro_hijo"].indexOf(A.familiaEvento)>=0)l.push("nacimientoFecha");
    l=l.concat(["#Situación laboral para nacimiento y cuidado de menor","nacimientoAlta","nacimientoSubsidio"]);
    if(["otro_hijo","crianza"].indexOf(A.familiaEvento)>=0)l.push("menores");
@@ -880,7 +880,8 @@ function anadirRutaPersonal(l){
   }
  }
  if(A.situacionPersonal==="violencia"){
-  l=l.concat(["#Violencia y derechos (respuestas opcionales)","tipoViolencia","acreditacionViolencia"]);
+  l=l.concat(["#Violencia y derechos (respuestas opcionales)","tipoViolencia","acreditacionViolencia","#Fondo estatal de garantía de alimentos","alimentosImpagados"]);
+  if(A.alimentosImpagados==="si")l=l.concat(["#Requisitos del Fondo estatal","alimentosBeneficiario","alimentosResidencia","alimentosRenta"]);
   if(A.tipoViolencia==="violencia_genero")l=l.concat(["#Ayudas económicas: comprueba cada régimen por separado","dificultadEmpleo","ingresosArt27","ingresosCatalunya","prestacionesCatalunya"]);
   if(A.ccaa==="Cataluña")l=l.concat(["#Indemnización catalana: modalidad y requisitos específicos","indemnizacionModalidad","indemnizacionPlazo","indemnizacionResidencia"]);
   if(A.ccaa==="Cataluña"&&A.indemnizacionModalidad==="dona")l.push("indemnizacionDiscapacidadVIH");

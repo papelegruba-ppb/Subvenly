@@ -220,6 +220,12 @@ assert(q.includes("cuidadoPaliativo"),"La ruta de cuidados paliativos debe estar
 setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"crianza",cumeCuidados:"si"});
 q=sequence();
 assert(q.includes("cumeEdad") && q.includes("cumeTrabajo") && q.includes("cumeReduccion"),"La ruta familiar debe activar preguntas CUME solo cuando hay cuidados de enfermedad grave.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"titulo_familiar"});
+q=sequence();
+assert(q.includes("familiaMonoparentalSupuesto") && q.includes("familiaNumerosaNuevoSupuesto") && !q.includes("cumeCuidados") && !q.includes("alimentosImpagados"),"La consulta de títulos familiares no debe activar preguntas de nacimiento, CUME o alimentos.");
+setAnswers({perfil:"particular",situacionPersonal:"violencia",tipoViolencia:"violencia_genero",alimentosImpagados:"si"});
+q=sequence();
+assert(q.includes("alimentosBeneficiario") && q.includes("alimentosResidencia") && q.includes("alimentosRenta"),"La ruta de violencia debe ofrecer el Fondo estatal de alimentos cuando existe impago judicial.");
 setAnswers({perfil:"particular",situacionPersonal:"pensiones",pensionesTipo:"viudedad"});
 q=sequence();
 assert(q.includes("viudedadHijosComunes") && q.includes("viudedadConvivencia") && q.includes("viudedadFormalizacion"),"La ruta de viudedad debe comprobar convivencia y formalización.");
