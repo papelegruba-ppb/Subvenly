@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-08",
- "ficheros": 1,
- "encontradas": 81,
- "guardadas": 2045,
+ "fecha": "2026-12-09",
+ "ficheros": 2,
+ "encontradas": 86,
+ "guardadas": 2033,
  "fuentes_correctas": [
   "perfiles",
   "agregadas"
@@ -11,20 +11,20 @@
  "errores": [],
  "estado": "completa",
  "ejemplo": {
-  "id": "F260000731-735",
-  "titulo": "Ejecución de un programa de apoyo y acompañamiento socioeducativo y comunitario en los centros de formación de personas adultas de los barrios del Plan de Barrios 2025-2028, con medidas de contratación pública sostenible y con el apoyo del Plan de Barrios y Villas de Cataluña de la Generalitat de Ca",
-  "organo": "Foment de Ciutat SA",
-  "territorio": "",
-  "nuts": "ES511",
+  "id": "2026/00088S",
+  "titulo": "La presente licitación tiene por objeto la contratación con una Empresa externa en los diferentes lotes en los que se divide el contrato para ejecutar varios mantenimientos en las instalaciones del CRMF Imserso San Fernando, de acuerdo con el Pliego de Prescripciones Técnicas.",
+  "organo": "Dirección Gerente del Centro de Recuperación de Personas con Discapacidad Física (IMSERSO) Cádiz",
+  "territorio": "Cádiz",
+  "nuts": "ES612",
   "tipo": "Servicios",
-  "cpv": "85320000",
-  "presupuesto": 652818,
-  "cierre": "2027-01-11",
-  "link": "https://contractaciopublica.cat/ca/detall-publicacio/e3907abe-b1af-47aa-94bc-1ebb0f13d728/300959333",
-  "visto": "2026-12-08",
-  "actualizada": "2026-12-03",
-  "feed": "agregadas",
+  "cpv": "50000000",
+  "presupuesto": 139303,
+  "cierre": "2026-12-15",
+  "link": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=GDVhNnSNI%2FGGCFcHcNGIlQ%3D%3D",
+  "visto": "2026-12-05",
+  "actualizada": "2026-11-30",
+  "feed": "perfiles",
   "estadoEnCaptura": "PUB",
-  "fuente": "contractaciopublica.cat"
+  "fuente": "contrataciondelestado.es"
  }
 }

@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-08",
- "recibidas": 1626,
- "relevantes": 1252,
+ "fecha": "2026-12-09",
+ "recibidas": 1988,
+ "relevantes": 1541,
  "detalles_pedidos": 100,
  "detalle_funciona": true,
  "estado": "correcta",
- "retroceso_desde": "2026-11-12",
- "retroceso_hasta": "2026-11-18",
+ "retroceso_desde": "2026-11-05",
+ "retroceso_hasta": "2026-11-11",
  "error_retroceso": "",
  "claves_primer_elemento": [
   "codigoInvente",
@@ -21,15 +21,15 @@
   "numeroConvocatoria"
  ],
  "ejemplo": {
-  "id": 1148809,
+  "id": 1149111,
   "mrr": false,
-  "numeroConvocatoria": "947248",
-  "descripcion": "Convocatoria de ayudas de formación de profesorado universitario (FPU) para áreas con déficit estructural de personal acreditado, así como las correspondientes subvenciones para tasas académicas (FPU-CAIB 2027)",
-  "descripcionLeng": "Convocatòria d’ajudes de formació de professorat universitari (FPU) per a àrees amb dèficit estructural de personal acreditat, així com les corresponents subvencions per a taxes acadèmiques (FPU-CAIB 2027)",
-  "fechaRecepcion": "2026-12-08",
-  "nivel1": "AUTONOMICA",
-  "nivel2": "ILLES BALEARS",
-  "nivel3": "DIRECCIÓN GENERAL DE UNIVERSIDADES, INVESTIGACIÓN Y ENSEÑANZAS ARTÍSTICAS SUPERIORES",
+  "numeroConvocatoria": "947550",
+  "descripcion": "Base de ejecución 35, de las subvenciones del Presupuesto Municipal del ejercicio 2026, de fecha 06/07/2026, del Ayuntamiento de Laxe: convocatoria de subvenciones nominativas  entidad beneficiaria, A. As Quenllas  objetivo, la promoción cultural.",
+  "descripcionLeng": "Base de execución 35, das subvencións do Orzamento Municipal do exercicio 2026, con data do 06/07/2026, do Concello de Laxe: convocatoria de subvencións nominativas  entidade beneficiaria, A. As Quenllas  obxectivo, a promoción cultural.",
+  "fechaRecepcion": "2026-12-09",
+  "nivel1": "LOCAL",
+  "nivel2": "LAXE",
+  "nivel3": "AYUNTAMIENTO DE LAXE",
   "codigoInvente": null
  }
 }
