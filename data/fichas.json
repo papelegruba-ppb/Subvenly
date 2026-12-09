@@ -2803,6 +2803,7 @@
       "bajaSituacion": {
         "oneOf": [
           "menstruacion",
+          "interrupcion",
           "semana39",
           "donacion",
           "menopausia",
@@ -2814,14 +2815,21 @@
           "si",
           "no_aplica"
         ]
+      },
+      "bajaCotizacion": {
+        "oneOf": [
+          "si",
+          "no_aplica"
+        ]
       }
     },
     "requisitos": [
       "Menopausia: no basta la menopausia ni síntomas comunes; exige patología limitante por trastorno menopáusico secundario codificado, asistencia sanitaria e impedimento laboral.",
       "Violencia: lesiones causadas por hombre que sea o haya sido cónyuge/pareja análoga, incluso sin convivencia; exige asistencia, impedimento y documento oficial previo al alta que recoja indicios y relación causal.",
-      "No se exige cotización mínima en menstruación incapacitante secundaria, donación, menopausia y violencia. La gestación desde semana 39 sí exige cotización de nacimiento/cuidado.",
+      "No se exige cotización mínima en menstruación incapacitante secundaria, interrupción del embarazo, donación, menopausia y violencia. La gestación desde semana 39 sí exige los periodos mínimos de cotización del nacimiento y cuidado de menor.",
       "Subsidio desde el día siguiente a la baja; día de baja a cargo de empresa para asalariados. Cuantía ordinaria IT salvo donación (100 %). En RETA se aplican especialidades del art. 318 LGSS.",
-      "Para menopausia y lesiones por violencia de género, el proceso de IT debe haberse iniciado desde el 01/12/2026. Para menstruación incapacitante secundaria, gestación desde semana 39 y donación de órganos/tejidos, esta fecha de inicio no es requisito; en el test debe marcarse «No aplica»."
+      "Para menopausia y lesiones por violencia de género, el proceso de IT debe haberse iniciado desde el 01/12/2026. Para menstruación incapacitante secundaria, gestación desde semana 39 y donación de órganos/tejidos, esta fecha de inicio no es requisito; en el test debe marcarse «No aplica».",
+      "En las situaciones especiales del artículo 169.1.a), el subsidio se abona desde el día siguiente a la baja; la empresa paga el salario íntegro del día de baja. Donación: 100 % de la base reguladora; las demás situaciones especiales: cuantía equivalente a IT por contingencias comunes."
     ],
     "docs": [
       "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
@@ -3602,6 +3610,52 @@
       "autonomos",
       "sociedades_civiles",
       "comunidades_bienes"
+    ]
+  },
+  {
+    "id": 104,
+    "perfil": "personal",
+    "tipo": "Información de prestación",
+    "titulo": "Cálculo de la base reguladora de incapacidad temporal desde diciembre de 2026",
+    "organo": "INSS / Mutua / Tesorería General de la Seguridad Social",
+    "ambito": "Estatal",
+    "plazo": "Aplicable a hechos causantes desde el 01/12/2026",
+    "importe": "No es una ayuda adicional; determina la cuantía diaria de la prestación por incapacidad temporal",
+    "resumen": "Desde el 1 de diciembre de 2026 cambia la base reguladora de la incapacidad temporal. En el Régimen General se toma la base de cotización del mes inmediatamente anterior al mes previo al hecho causante; existen reglas especiales para nuevas altas y para el RETA.",
+    "reqs": {
+      "bajaSituacion": "baja_general",
+      "bajaAlta": "si",
+      "bajaFecha": "si"
+    },
+    "requisitos": [
+      "Régimen General, contingencias comunes: dividir la base de cotización por contingencias comunes del mes inmediatamente anterior al mes previo al hecho causante entre el número de días a que se refiera esa cotización. Si la retribución es mensual y la persona ha permanecido de alta todo el mes natural, se divide entre 30.",
+      "Contingencias profesionales: sumar la base por contingencias profesionales del mes inmediatamente anterior al mes previo al hecho causante, sin horas extraordinarias, dividida por los días de cotización, más las horas extraordinarias del año anterior al mes previo divididas entre 365.",
+      "Si la persona ingresó en la empresa en el mes anterior al hecho causante, se utiliza la base del mes inmediatamente anterior al hecho causante dividida por los días cotizados. Si ingresó en el mismo mes, se utilizan las bases de los días desde el alta hasta el día anterior a la baja médica.",
+      "RETA: la base reguladora, cualquiera que sea la contingencia, se obtiene de la base de cotización del mes inmediatamente anterior al mes previo al hecho causante dividida entre 30. Si el alta en RETA se produjo en el mismo mes de la baja, se aplica la base del mes de alta; si se produjo en el mes anterior, se toma la base del mes inmediatamente anterior a la baja.",
+      "Las situaciones especiales de IT tienen reglas de cotización y pago propias: el subsidio se abona desde el día siguiente a la baja y el día de baja corre a cargo de la empresa para personas asalariadas; la donación de órganos/tejidos se abona al 100 % de la base reguladora."
+    ],
+    "docs": [
+      "Parte médico de baja y fecha del hecho causante.",
+      "Informe de bases de cotización del Régimen General o RETA.",
+      "Nóminas y horas extraordinarias del periodo de referencia, cuando proceda."
+    ],
+    "eval": "Esta regla se aplica a hechos causantes desde 01/12/2026. No debe calcularse con la base del mes inmediatamente anterior a la baja sin comprobar la nueva regla. En RETA no se aplican los días a cargo de la empresa.",
+    "links": [
+      [
+        "BOE · RDL 31/2026 · artículos 171 y 318 LGSS",
+        "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-21872"
+      ],
+      [
+        "LGSS consolidada",
+        "https://www.boe.es/eli/es/rdlg/2015/10/30/8/con"
+      ]
+    ],
+    "categoria": "Incapacidad temporal y Seguridad Social",
+    "perm": true,
+    "permTxt": "Regla de cálculo vigente para hechos causantes desde 01/12/2026.",
+    "beneficiarios": [
+      "particulares",
+      "autonomos"
     ]
   }
 ]

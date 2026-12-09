@@ -213,7 +213,10 @@ assert(!q.includes("tamanoEmpresa") && !q.includes("contratar") && !q.includes("
   "No debe preguntar tamaño ni contratación cuando el catálogo no lo exige.");
 setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"menopausia"});
 q=sequence();
-assert(q.includes("bajaSituacion") && q.includes("bajaAlta") && q.includes("bajaFecha"),"La ruta de incapacidad temporal debe preguntar supuesto, alta y fecha de inicio cuando proceda.");
+assert(q.includes("bajaSituacion") && q.includes("bajaAlta") && q.includes("bajaFecha") && q.includes("bajaCotizacion"),"La ruta de incapacidad temporal debe preguntar supuesto, alta, fecha y cotización cuando proceda.");
+setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"baja_general"});
+q=sequence();
+assert(q.includes("bajaFecha") && q.includes("bajaCotizacion"),"La ruta de IT ordinaria debe preguntar fecha de inicio para aplicar la nueva base reguladora.");
 setAnswers({perfil:"particular",situacionPersonal:"cuidados"});
 q=sequence();
 assert(q.includes("cuidadoPaliativo"),"La ruta de cuidados paliativos debe estar disponible sin pasar por discapacidad.");

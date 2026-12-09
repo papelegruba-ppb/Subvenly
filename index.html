@@ -246,7 +246,9 @@ var QUESTIONS={
   bcn:"¿Esa persona está empadronada en la ciudad de Barcelona?",
   joven:"¿Esa persona tiene menos de 30 años y está inscrita en Garantía Juvenil?",
   situacionPersonal:"¿Qué situación describe mejor lo que necesitas?",
-  bajaSituacion:"¿Qué situación especial de incapacidad temporal quieres consultar?",
+  bajaSituacion:"¿Qué situación de incapacidad temporal quieres consultar?",
+  bajaFecha:"¿La baja médica comenzó el 01/12/2026 o después? Para menstruación, interrupción del embarazo, gestación desde semana 39 o donación, marca «No aplica» si solo consultas la situación especial.",
+  bajaCotizacion:"Si la baja es por gestación desde la semana 39, ¿cumples los periodos mínimos de cotización exigidos para nacimiento y cuidado de menor? En los demás supuestos, marca «No aplica».",
   bajaAlta:"¿Estás trabajando y de alta o en situación asimilada, incluido RETA o un régimen público?",
   bajaFecha:"Si es menopausia o lesiones por violencia, ¿la baja comenzó el 01/12/2026 o después? Para menstruación, semana 39 o donación, marca «No aplica».",
   cumeCuidados:"¿Cuidas de una persona menor o joven con cáncer u otra enfermedad grave que requiere cuidado directo y continuo?",
@@ -417,7 +419,8 @@ function opcionesPregunta(k){
     tamanoEmpresa:[["micro","Microempresa"],["pequena","Pequeña empresa"],["mediana","Mediana empresa"],["grande","Gran empresa"]],
     situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["incapacidad","Estoy de baja o quiero comprobar una incapacidad temporal especial"],["pensiones","Viudedad, orfandad o protección por terrorismo"],["duelo","Duelo, fallecimiento o acompañamiento en eutanasia"],["empleo","Estoy trabajando y quiero revisar mis derechos laborales o salariales"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad o dependencia"],["cuidados","Cuido a una persona que necesita cuidados paliativos"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
     tipoViolencia:[["violencia_genero","Violencia de género por pareja o expareja"],["violencia_sexual","Violencia sexual"],["violencia_otra","Otra forma de violencia machista"],["nose","Prefiero no especificarlo / No lo sé"]],
-    bajaSituacion:[["menstruacion","Menstruación incapacitante secundaria"],["semana39","Gestación desde la semana 39"],["donacion","Donación de órganos o tejidos"],["menopausia","Patología limitante por trastorno menopáusico secundario"],["violencia","Lesiones por violencia de género de pareja o expareja"],["nose","No lo sé / Prefiero comprobarlo"]],
+    bajaSituacion:[["baja_general","Baja médica ordinaria por enfermedad común o accidente"],["menstruacion","Menstruación incapacitante secundaria"],["interrupcion","Interrupción del embarazo"],["semana39","Gestación desde la semana 39"],["donacion","Donación de órganos o tejidos"],["menopausia","Patología limitante por trastorno menopáusico secundario"],["violencia","Lesiones por violencia de género de pareja o expareja"],["nose","No lo sé / Prefiero comprobarlo"]],
+    bajaCotizacion:[["si","Sí, cumplo la cotización exigida"],["no","No"],["no_aplica","No aplica a mi supuesto"],["nose","No lo sé"]],
     bajaAlta:[["si","Sí"],["no","No"],["nose","No lo sé"]],
     bajaFecha:[["si","Sí, comenzó el 01/12/2026 o después"],["no","No, comenzó antes"],["no_aplica","No aplica a mi supuesto"],["nose","No lo sé"]],
     cumeCuidados:[["si","Sí"],["no","No"],["nose","No lo sé"]],
@@ -784,7 +787,8 @@ Object.assign(FALTA,{
  ccaa:"residir o desarrollar la actividad en la comunidad autónoma indicada",municipioBarcelona:"residir en Barcelona ciudad si la convocatoria lo exige",municipioMadrid:"residir en Madrid ciudad si la convocatoria lo exige",
  familia:"tener una situación familiar contemplada en las bases",nacimientoFecha:"cumplir el plazo correspondiente a la fecha del nacimiento/adopción",nacimientoRequisitos:"confirmar la situación de alta o asimilada y la cotización mínima según edad; si falta cotización, revisar el subsidio especial no contributivo",menores:"tener menores a cargo según las condiciones",alquiler:"tener gastos de alquiler subvencionables",edad:"cumplir el tramo de edad de la convocatoria",unidad:"cumplir los requisitos de la unidad de convivencia",ingresos:"cumplir los límites de ingresos",contratoAlquiler:"disponer del contrato exigido",empadronamiento:"cumplir el requisito de empadronamiento si lo exige la convocatoria",residenciaLegal:"cumplir los requisitos de residencia",familiaMonoparental:"tener reconocida la condición si se solicita ese supuesto",familiaNumerosa:"tener reconocida la condición si se solicita ese supuesto",social:"cumplir los requisitos de la prestación concreta",fiscal:"cumplir los requisitos fiscales del beneficio concreto",emergencias:"estar dentro del ámbito territorial y acreditar los daños personales o en la vivienda",emergenciasActividad:"estar dentro del ámbito territorial y acreditar los daños sufridos por el negocio o centro de actividad",transporte:"pertenecer al sector y cumplir las condiciones de la medida de combustible",
  bajaAlta:"estar en alta o situación asimilada en el régimen que cubre la incapacidad temporal",
- bajaFecha:"que los procesos de menopausia/violencia se iniciaran desde 01/12/2026; en los demás supuestos no aplica",
+ bajaFecha:"que el proceso se iniciara desde 01/12/2026 cuando la norma exige esa fecha; para los supuestos especiales anteriores, no aplica",
+ bajaCotizacion:"cumplir la cotización mínima para la situación especial de gestación desde la semana 39; en los demás supuestos, no aplica",
  bajaSituacion:"que el proceso corresponda a una situación especial legal",
  cumeCuidados:"acreditar cuidado directo, continuo y permanente de menor con cáncer u otra enfermedad grave",
  cumeEdad:"cumplir el tramo de edad y, en su caso, diagnóstico previo y discapacidad/dependencia exigidos",
@@ -927,7 +931,7 @@ function anadirRutaPersonal(l){
  if(A.situacionPersonal==="cuidados")l=l.concat(["#Cuidados paliativos","cuidadoPaliativo","tramitar"]);
  if(A.situacionPersonal==="incapacidad"){
   l=l.concat(["#Incapacidad temporal especial","bajaSituacion"]);
-  if(A.bajaSituacion&&A.bajaSituacion!=="nose")l.push("bajaAlta","bajaFecha");
+  if(A.bajaSituacion&&A.bajaSituacion!=="nose")l.push("bajaAlta","bajaFecha","bajaCotizacion");
   l.push("tramitar");
  }
  if(A.situacionPersonal==="duelo")l=l.concat(["#Permiso por duelo y acompañamiento","dueloSituacion","tramitar"]);

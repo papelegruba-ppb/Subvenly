@@ -46,7 +46,7 @@ def main():
     personales = [f for f in fichas if f.get("perfil") == "personal"]
     exigir(len(personales) >= 5, "Faltan fichas personales/familiares")
     exigir(all(f.get("estadoManual") or f.get("cerrada") or f.get("cierre") or (f.get("perm") and f.get("permTxt")) for f in personales), "Ficha personal sin estado o plazo explícito")
-    exigir(set(str(x) for x in range(87, 104)).issubset(set(ids)),
+    exigir(set(str(x) for x in range(87, 105)).issubset(set(ids)),
            "Faltan fichas de las reformas sociales y laborales de 2026 (IDs 87-103)")
     titulos_personales = " ".join(str(f.get("titulo", "")).lower() for f in personales)
     exigir("prestación contributiva por desempleo" in titulos_personales and
