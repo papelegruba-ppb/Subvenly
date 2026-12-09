@@ -213,7 +213,13 @@ assert(!q.includes("tamanoEmpresa") && !q.includes("contratar") && !q.includes("
   "No debe preguntar tamaño ni contratación cuando el catálogo no lo exige.");
 setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"menopausia"});
 q=sequence();
-assert(q.includes("bajaSituacion") && q.includes("bajaAlta") && q.includes("bajaFecha") && q.includes("bajaCotizacion"),"La ruta de incapacidad temporal debe preguntar supuesto, alta, fecha y cotización cuando proceda.");
+assert(q.includes("bajaSituacion") && q.includes("bajaAlta") && q.includes("bajaFecha") && !q.includes("bajaCotizacion"),"La ruta de menopausia debe preguntar fecha de inicio, pero no cotización mínima.");
+setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"semana39"});
+q=sequence();
+assert(q.includes("bajaCotizacion") && !q.includes("bajaFecha"),"La ruta de gestación desde semana 39 debe preguntar cotización, no la fecha de la reforma.");
+setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"baja_general"});
+q=sequence();
+assert(q.includes("bajaFecha") && !q.includes("bajaCotizacion"),"La ruta de IT ordinaria debe comprobar la fecha de inicio para aplicar la nueva base reguladora.");
 setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"baja_general"});
 q=sequence();
 assert(q.includes("bajaFecha") && q.includes("bajaCotizacion"),"La ruta de IT ordinaria debe preguntar fecha de inicio para aplicar la nueva base reguladora.");

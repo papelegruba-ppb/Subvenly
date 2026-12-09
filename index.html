@@ -247,8 +247,8 @@ var QUESTIONS={
   joven:"¿Esa persona tiene menos de 30 años y está inscrita en Garantía Juvenil?",
   situacionPersonal:"¿Qué situación describe mejor lo que necesitas?",
   bajaSituacion:"¿Qué situación de incapacidad temporal quieres consultar?",
-  bajaFecha:"¿La baja médica comenzó el 01/12/2026 o después? Para menstruación, interrupción del embarazo, gestación desde semana 39 o donación, marca «No aplica» si solo consultas la situación especial.",
-  bajaCotizacion:"Si la baja es por gestación desde la semana 39, ¿cumples los periodos mínimos de cotización exigidos para nacimiento y cuidado de menor? En los demás supuestos, marca «No aplica».",
+  bajaFecha:"¿La baja médica comenzó el 01/12/2026 o después?",
+  bajaCotizacion:"Si la baja es por gestación desde la semana 39, ¿cumples los periodos mínimos de cotización exigidos para nacimiento y cuidado de menor?",
   bajaAlta:"¿Estás trabajando y de alta o en situación asimilada, incluido RETA o un régimen público?",
   bajaFecha:"Si es menopausia o lesiones por violencia, ¿la baja comenzó el 01/12/2026 o después? Para menstruación, semana 39 o donación, marca «No aplica».",
   cumeCuidados:"¿Cuidas de una persona menor o joven con cáncer u otra enfermedad grave que requiere cuidado directo y continuo?",
@@ -821,7 +821,16 @@ Object.assign(FALTA,{euskadiNatalidadRequisitos:"tener un hijo de 0 a 4 años, o
 FALTA.bases="comprobar las bases oficiales completas, los requisitos que faltan y el estado vigente de la convocatoria";
 function valorAid(k,a){
  if(a.perfil==="personal"&&["particular","autonomo","ambos"].indexOf(A.perfil)>=0){
-  // Si la persona ha elegido otra ruta, no se dejan ayudas de familia o alquiler como "por confirmar".
+  // Requisitos derivados de la situación de incapacidad temporal.
+   if(k==="bajaFecha"){
+    if(["baja_general","menopausia","violencia"].indexOf(A.bajaSituacion)>=0)return A.bajaFecha;
+    return "no_aplica";
+   }
+   if(k==="bajaCotizacion"){
+    if(A.bajaSituacion==="semana39")return A.bajaCotizacion;
+    return "no_aplica";
+   }
+   // Si la persona ha elegido otra ruta, no se dejan ayudas de familia o alquiler como "por confirmar".
   if(k==="familia"&&A.situacionPersonal!=="familia"&&A.situacionPersonal!=="violencia")return "no";
   if(k==="perfilFiscalEligible")return ["particular","autonomo","ambos"].indexOf(A.perfil)>=0?"si":"no";
   if(k==="residenciaLegal"&&A.nacionalidad==="espanola")return "no_aplica";
@@ -931,7 +940,11 @@ function anadirRutaPersonal(l){
  if(A.situacionPersonal==="cuidados")l=l.concat(["#Cuidados paliativos","cuidadoPaliativo","tramitar"]);
  if(A.situacionPersonal==="incapacidad"){
   l=l.concat(["#Incapacidad temporal especial","bajaSituacion"]);
-  if(A.bajaSituacion&&A.bajaSituacion!=="nose")l.push("bajaAlta","bajaFecha","bajaCotizacion");
+  if(A.bajaSituacion&&A.bajaSituacion!=="nose"){
+   l.push("bajaAlta");
+   if(["baja_general","menopausia","violencia"].indexOf(A.bajaSituacion)>=0)l.push("bajaFecha");
+   if(A.bajaSituacion==="semana39")l.push("bajaCotizacion");
+  }
   l.push("tramitar");
  }
  if(A.situacionPersonal==="duelo")l=l.concat(["#Permiso por duelo y acompañamiento","dueloSituacion","tramitar"]);
