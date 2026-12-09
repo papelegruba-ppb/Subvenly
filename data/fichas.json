@@ -373,8 +373,8 @@
     "titulo": "Prestación por nacimiento y cuidado de menor",
     "organo": "Seguridad Social · Estado",
     "ambito": "Estatal",
-    "plazo": "Según fecha del hecho causante; semanas adicionales solicitables desde 01/03/2027",
-    "estadoManual": "Revisada a 09/12/2026. Desde 26/11/2026: 20 semanas por progenitor y 34 en monoparentalidad. Semana adicional (dos en monoparentalidad) para hechos desde esa fecha, solicitables desde 01/03/2027. En el Régimen del Mar existe subsidio sin cotización mínima si se cumplen los demás requisitos.",
+    "plazo": "Ampliación a 20 semanas (34 en monoparentalidad) desde 26/11/2026; el periodo que completa la ampliación se solicita desde 01/03/2027",
+    "estadoManual": "Revisada a 09/12/2026. Desde 26/11/2026: 20 semanas por progenitor y 34 en monoparentalidad. La semana que eleva 19 a 20 (dos semanas que elevan 32 a 34 en monoparentalidad) ya está incluida en ese total; para hechos causantes desde 26/11/2026 puede solicitarse desde 01/03/2027. En el Régimen del Mar existe subsidio sin cotización mínima si se cumplen los demás requisitos.",
     "importe": "Según la base reguladora y la situación laboral",
     "resumen": "Prestación estatal por nacimiento, adopción, guarda o acogimiento. Desde 26/11/2026 el descanso es de 20 semanas por progenitor y 34 en monoparentalidad. Como regla general exige alta/asimilada y cotización mínima según edad. El paro contributivo se suspende y se solicita la prestación al INSS; el subsidio asistencial se mantiene según instrucciones del SEPE. Excepción: personas trabajadoras del mar pueden acceder sin periodo mínimo de cotización si cumplen el resto.",
     "reqs": {
@@ -400,7 +400,7 @@
       "Si se cobra paro contributivo: justificante de suspensión del SEPE.",
       "Si se pertenece al Régimen del Mar: acreditación del encuadramiento y demás requisitos."
     ],
-    "eval": "Distinguir fecha del hecho causante. La semana adicional para hechos desde 26/11/2026 podrá solicitarse desde 01/03/2027. La excepción de cotización mínima es específica del Régimen del Mar. Paro contributivo y subsidio asistencial tienen tratamientos distintos.",
+    "eval": "El permiso total es de 20 semanas por progenitor y 34 en monoparentalidad. La semana adicional (dos en monoparentalidad) que amplía el régimen anterior de 19/32 ya está incluida en ese total, no se suma por encima; para hechos causantes desde 26/11/2026 puede solicitarse desde 01/03/2027. La excepción de cotización mínima es específica del Régimen del Mar. Paro contributivo y subsidio asistencial tienen tratamientos distintos.",
     "links": [
       [
         "Prestación oficial por nacimiento y cuidado de menor · Seguridad Social",
@@ -2863,7 +2863,8 @@
       "Extensión hasta 23 años si diagnóstico anterior a mayoría de edad; hasta 26 si antes de 23 existe discapacidad ≥65 %; excepcionalmente más allá de 26 con discapacidad ≥65 % o dependencia grado III, convivencia y cuidado persistentes.",
       "Deben trabajar ambas personas progenitoras o existir monoparentalidad; en separación/divorcio/violencia puede acceder quien convive con la persona enferma aunque la otra no trabaje, cumpliendo el resto.",
       "Ambos progenitores pueden ser beneficiarios alternativa o simultáneamente. En simultaneidad por la misma persona, cada uno percibe 50 % de su base. Estancia temporal de respiro no rompe convivencia si se mantiene el cuidado efectivo.",
-      "Con hijos comunes no se exige inscripción registral ni documento público para acreditar pareja de hecho a estos efectos."
+      "Con hijos comunes no se exige inscripción registral ni documento público para acreditar pareja de hecho a estos efectos.",
+      "En el empleo público, el EBEP contempla reducción de jornada manteniendo retribuciones íntegras en los supuestos y condiciones del artículo 49.e), con reglas específicas de monoparentalidad, simultaneidad y extensión excepcional por discapacidad grave/dependencia grado III."
     ],
     "docs": [
       "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
@@ -2961,7 +2962,12 @@
     "reqs": {
       "pensionesTipo": "viudedad",
       "viudedadSituacion": "si",
-      "viudedadHijosComunes": "si",
+      "viudedadHijosComunes": {
+        "oneOf": [
+          "si",
+          "no"
+        ]
+      },
       "viudedadConvivencia": "si",
       "viudedadFormalizacion": "si"
     },
@@ -3203,20 +3209,21 @@
     "ambito": "Estatal",
     "plazo": "Cuando exista necesidad de cuidados paliativos y se cumplan los requisitos",
     "importe": "No es prestación económica; reducción conlleva disminución proporcional del salario",
-    "resumen": "Derecho a solicitar adaptación y reducción de jornada para cuidar cónyuge, pareja, familiares hasta segundo grado y determinadas personas dependientes convivientes que requieran cuidados paliativos.",
+    "resumen": "Las personas trabajadoras pueden solicitar adaptación de jornada y reducción para cuidar de cónyuge o pareja de hecho, familiares en los grados previstos y determinadas personas dependientes convivientes que requieran cuidados paliativos. La adaptación y la reducción son derechos distintos y tienen requisitos propios.",
     "reqs": {
       "cuidadoPaliativo": "si"
     },
     "requisitos": [
-      "El artículo 34.8 ET reconoce adaptación de jornada y forma de prestación para cuidados paliativos en los supuestos legales.",
-      "Si no hay regulación colectiva aplicable, la empresa debe negociar en un máximo de 15 días; sin oposición motivada expresa se presume concedida.",
-      "El artículo 37.6 ET permite reducción diaria entre un octavo y la mitad, con disminución proporcional del salario, para cuidado directo de cónyuge/pareja o familiar hasta segundo grado que requiera cuidados paliativos.",
-      "Empleo público: derechos paralelos en EBEP; revisar régimen del personal estatutario."
+      "Artículo 34.8 ET (adaptación): permite solicitar adaptación de duración/distribución de jornada y forma de prestación para cuidar de hijos mayores de 12 años, cónyuge/pareja, familiares por consanguinidad hasta segundo grado y otras personas dependientes convivientes que no puedan valerse por sí mismas o requieran cuidados paliativos.",
+      "Si no existe regulación colectiva aplicable, la empresa debe abrir negociación con máxima celeridad y un máximo de 15 días; si no hay oposición motivada expresa en ese plazo, se presume concedida. La negativa o alternativa debe motivarse por escrito.",
+      "Artículo 37.6 ET (reducción): permite reducir la jornada diaria entre un octavo y la mitad, con disminución proporcional del salario, para cuidado directo de cónyuge/pareja o familiar hasta segundo grado de consanguinidad o afinidad —incluido el familiar consanguíneo de la pareja de hecho— que no pueda valerse por sí mismo o requiera cuidados paliativos.",
+      "En empleo público, el artículo 48.h) EBEP reconoce reducción para cuidar directamente de cónyuge/pareja o familiar hasta segundo grado de consanguinidad o afinidad que no pueda valerse por sí mismo o requiera cuidados paliativos.",
+      "El permiso de un día para acompañar a una persona en la prestación de ayuda para morir, cuando la persona trabajadora haya sido designada, es un derecho distinto y se recoge en la ficha de permisos por duelo y acompañamiento."
     ],
     "docs": [
       "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
     ],
-    "eval": "Adaptación y reducción son derechos distintos. La adaptación no implica necesariamente reducción salarial; la reducción sí.",
+    "eval": "La adaptación de jornada del artículo 34.8 y la reducción del artículo 37.6 son derechos distintos. La adaptación no implica necesariamente reducción salarial; la reducción sí conlleva disminución proporcional. La empresa debe motivar la negativa y puede plantear alternativa.",
     "links": [
       [
         "BOE · RDL 42/2026",
@@ -3273,6 +3280,47 @@
       "grandes_empresas",
       "sociedades_civiles",
       "comunidades_bienes"
+    ]
+  },
+  {
+    "id": 98,
+    "perfil": "personal",
+    "tipo": "Permiso retribuido",
+    "titulo": "Permiso por duelo y acompañamiento en la prestación de ayuda para morir",
+    "organo": "Empresa / Administración empleadora",
+    "ambito": "Estatal",
+    "plazo": "Desde 26/11/2026; ejercer el permiso de duelo dentro de las cuatro semanas posteriores al fallecimiento",
+    "importe": "Permiso retribuido: 10 días laborables o 3 días laborables (+2 por desplazamiento) en el sector privado; régimen específico para empleo público",
+    "resumen": "Desde el 26/11/2026 se amplía y flexibiliza el permiso por duelo y se reconoce un día de permiso retribuido para acompañar a una persona en la prestación de ayuda para morir, cuando la persona trabajadora haya sido designada por ella.",
+    "reqs": {
+      "dueloSituacion": "si"
+    },
+    "requisitos": [
+      "Sector privado (art. 37.3 ET): 10 días laborables por fallecimiento del cónyuge, pareja de hecho o parientes de primer grado de consanguinidad; 3 días laborables por familiares de primer grado de afinidad o segundo grado de consanguinidad o afinidad, ampliados en dos días cuando sea necesario desplazamiento.",
+      "El permiso por duelo puede iniciarse, a elección de la persona trabajadora, en cualquier momento dentro de las cuatro semanas posteriores al fallecimiento. La negociación colectiva puede permitir disfrutarlo en días discontinuos dentro de ese periodo.",
+      "Empleo público (art. 48 EBEP): 10 días hábiles por fallecimiento del cónyuge, pareja de hecho o familiar de primer grado de consanguinidad; 3 días hábiles por familiar de primer grado de afinidad o segundo grado de consanguinidad o afinidad si ocurre en la misma localidad, y 5 si ocurre en distinta localidad. Puede iniciarse en cualquier momento dentro de las cuatro semanas y disfrutarse discontinuamente si las necesidades del servicio lo permiten.",
+      "Sector privado y empleo público: un día de permiso por el tiempo de acompañamiento cuando la persona trabajadora o funcionaria haya sido designada por quien recibe la prestación de ayuda para morir, en el día en que se realice."
+    ],
+    "docs": [
+      "Comunicación a la empresa o administración empleadora.",
+      "Documento acreditativo del fallecimiento y del parentesco/pareja cuando se solicite permiso por duelo.",
+      "Designación por la persona que recibe la prestación de ayuda para morir, cuando se solicite el permiso de acompañamiento."
+    ],
+    "eval": "No confundir el permiso retribuido por duelo con los permisos por hospitalización/enfermedad grave ni con la reducción de jornada por cuidados paliativos. El permiso de acompañamiento en eutanasia es de un día y exige designación por la persona que recibe la prestación.",
+    "links": [
+      [
+        "BOE · RDL 42/2026 · artículos 37.3 ET y 48 EBEP",
+        "https://www.boe.es/eli/es/rdl/2026/11/24/42"
+      ],
+      [
+        "Estatuto de los Trabajadores consolidado",
+        "https://www.boe.es/eli/es/rdlg/2015/10/23/2/con"
+      ]
+    ],
+    "categoria": "Conciliación y derechos laborales",
+    "estadoManual": "Derecho vigente desde 26/11/2026.",
+    "beneficiarios": [
+      "particulares"
     ]
   }
 ]

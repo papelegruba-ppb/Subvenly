@@ -211,4 +211,16 @@ setAnswers({perfil:"empresa",forma:"sl",sl:"si",ccaa:"Cataluña"});
 q = sequence();
 assert(!q.includes("tamanoEmpresa") && !q.includes("contratar") && !q.includes("indefinido"),
   "No debe preguntar tamaño ni contratación cuando el catálogo no lo exige.");
-console.log("OK: rutas personales, autónomo, empresa y preguntas condicionales según fichas activas.");
+setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"menopausia"});
+q=sequence();
+assert(q.includes("bajaSituacion") && q.includes("bajaAlta"),"La ruta de incapacidad temporal debe preguntar supuesto y situación de alta.");
+setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"crianza",cumeCuidados:"si"});
+q=sequence();
+assert(q.includes("cumeEdad") && q.includes("cumeTrabajo") && q.includes("cumeReduccion"),"La ruta familiar debe activar preguntas CUME solo cuando hay cuidados de enfermedad grave.");
+setAnswers({perfil:"particular",situacionPersonal:"pensiones",pensionesTipo:"viudedad"});
+q=sequence();
+assert(q.includes("viudedadHijosComunes") && q.includes("viudedadConvivencia") && q.includes("viudedadFormalizacion"),"La ruta de viudedad debe comprobar convivencia y formalización.");
+setAnswers({perfil:"particular",situacionPersonal:"duelo"});
+q=sequence();
+assert(q.includes("dueloSituacion"),"La ruta de duelo debe ofrecer el permiso retribuido de duelo/eutanasia.");
+console.log("OK: rutas personales, autónomo, empresa, IT especial, CUME, viudedad, duelo y preguntas condicionales.");

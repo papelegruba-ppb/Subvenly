@@ -269,6 +269,7 @@ var QUESTIONS={
   familiaNumerosaNuevoSupuesto:"¿Encajas en alguno de los nuevos supuestos de familia numerosa que entran en vigor en 2027?",
   cuidadoPaliativo:"¿Necesitas cuidar a tu cónyuge, pareja, familiar hasta segundo grado o persona dependiente conviviente que requiere cuidados paliativos?",
   empresaIT62:"¿Tienes personas trabajadoras de 62 años o más que estén en incapacidad temporal?",
+  dueloSituacion:"¿Necesitas un permiso por fallecimiento de un familiar o para acompañar a alguien en la prestación de ayuda para morir?",
   tipoViolencia:"¿Qué situación de violencia quieres consultar? (Puedes no responder)",
   indemnizacionModalidad:"¿Para quién se solicita la indemnización de Cataluña?",
   indemnizacionPlazo:"¿La resolución o diligencias que acreditan los hechos tienen menos de cinco años?",
@@ -409,7 +410,7 @@ function controlPregunta(k){
 function opcionesPregunta(k){
   var opts={
     tamanoEmpresa:[["micro","Microempresa"],["pequena","Pequeña empresa"],["mediana","Mediana empresa"],["grande","Gran empresa"]],
-    situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["incapacidad","Estoy de baja o quiero comprobar una incapacidad temporal especial"],["pensiones","Viudedad, orfandad o protección por terrorismo"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad, dependencia o cuidados"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
+    situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["incapacidad","Estoy de baja o quiero comprobar una incapacidad temporal especial"],["pensiones","Viudedad, orfandad o protección por terrorismo"],["duelo","Duelo, fallecimiento o acompañamiento en eutanasia"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad, dependencia o cuidados"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
     tipoViolencia:[["violencia_genero","Violencia de género por pareja o expareja"],["violencia_sexual","Violencia sexual"],["violencia_otra","Otra forma de violencia machista"],["nose","Prefiero no especificarlo / No lo sé"]],
     bajaSituacion:[["menstruacion","Menstruación incapacitante secundaria"],["semana39","Gestación desde la semana 39"],["donacion","Donación de órganos o tejidos"],["menopausia","Patología limitante por trastorno menopáusico secundario"],["violencia","Lesiones por violencia de género de pareja o expareja"],["nose","No lo sé / Prefiero comprobarlo"]],
     bajaAlta:[["si","Sí"],["no","No"],["nose","No lo sé"]],
@@ -434,6 +435,7 @@ function opcionesPregunta(k){
     familiaNumerosaNuevoSupuesto:[["si","Sí"],["no","No"],["nose","No lo sé"]],
     cuidadoPaliativo:[["si","Sí"],["no","No"],["nose","No lo sé"]],
     empresaIT62:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    dueloSituacion:[["si","Sí"],["no","No"],["nose","No lo sé"]],
     indemnizacionModalidad:[["dona","Soy una mujer víctima de violencia machista"],["fill_feminicidi","Soy hijo/a de una mujer fallecida por feminicidio"],["mare_vicaria","Soy una madre que ha perdido un hijo/a por violencia vicaria"],["nose","No lo sé / Prefiero no responder"]],
     indemnizacionPlazo:[["si","Sí, menos de cinco años"],["no","No, han pasado más de cinco años"],["nose","No lo sé; necesito comprobar la fecha"]],
     indemnizacionResidencia:[["si","Sí"],["no","No"],["nose","No lo sé / Prefiero comprobarlo"]],
@@ -793,7 +795,8 @@ Object.assign(FALTA,{
  familiaMonoparentalSupuesto:"encajar en la definición estatal de familia monoparental",
  familiaNumerosaNuevoSupuesto:"encajar en uno de los supuestos ampliados de familia numerosa desde 2027",
  cuidadoPaliativo:"necesitar cuidar a una persona que requiere cuidados paliativos en los términos legales",
- empresaIT62:"tener personal de 62 años o más en situación de incapacidad temporal"
+ empresaIT62:"tener personal de 62 años o más en situación de incapacidad temporal",
+ dueloSituacion:"tener un supuesto de permiso por duelo o acompañamiento en ayuda para morir"
 });
 Object.assign(FALTA,{euskadiNatalidadRequisitos:"tener un hijo de 0 a 4 años, o de 4 a 7 años si es tercero/sucesivo o pertenece a familia monoparental oficial",andaluciaNatalidadRequisitos:"tener parto múltiple o nacimiento del tercer hijo/sucesivo con otro hijo menor de 3 años y cumplir límites de renta",catalunyaResidencia5:"acreditar 5 años de residencia legal en Cataluña, incluidos 2 inmediatamente anteriores",catalunyaRenta:"no superar el límite de renta de la unidad familiar aplicable en 2026",madridNatalidadRequisitos:"cumplir simultáneamente edad máxima, residencia de 5 años en los últimos 10, renta y supuesto de embarazo/nacimiento/adopción",galiciaBenvidaRequisitos:"residir en Galicia, cumplir el supuesto de gestación/nacimiento/adopción de 2026 y los límites de renta",asturiasNatalidadRequisitos:"cumplir periodo de nacimiento/adopción, 12 meses de residencia e ingresos máximos de la convocatoria",maternidadRequisitos:"tener un hijo menor de 3 años y cumplir una de las vías de alta/cotización o prestación por desempleo previstas por la AEAT",familiaNumerosaRequisitos:"tener título oficial en vigor y cumplir los requisitos fiscales y de cotización, desempleo o pensión",perfilFiscalEligible:"estar buscando ayudas como persona particular, autónoma o en ambas situaciones",familiaCategoriaElegible:"tener título oficial de familia numerosa en vigor con categoría general o especial"});
 FALTA.bases="comprobar las bases oficiales completas, los requisitos que faltan y el estado vigente de la convocatoria";
@@ -910,6 +913,7 @@ function anadirRutaPersonal(l){
   if(A.bajaSituacion&&A.bajaSituacion!=="nose")l.push("bajaAlta");
   l.push("tramitar");
  }
+ if(A.situacionPersonal==="duelo")l=l.concat(["#Permiso por duelo y acompañamiento","dueloSituacion","tramitar"]);
  if(A.situacionPersonal==="pensiones"){
   l=l.concat(["#Pensiones y protección por supervivencia","pensionesTipo"]);
   if(A.pensionesTipo==="viudedad")l=l.concat(["viudedadSituacion","viudedadHijosComunes","viudedadConvivencia","viudedadFormalizacion","viudedadTransitoria"]);
