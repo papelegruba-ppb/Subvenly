@@ -4,7 +4,7 @@
 ## 1. Cadena normativa
 - RDL 31/2026, de 20 de octubre: publicado 21/10/2026 y convalidado por Resolución BOE-A-2026-24292. Entrada general 21/10/2026, con efectos especiales.
 - RDL 35/2026, de 10 de noviembre: publicado 11/11/2026 y convalidado por Resolución BOE-A-2026-24296. Entrada general 12/11/2026; cambios de familia numerosa y título monoparental desde 01/01/2027.
-- RDL 39/2026, de 17 de noviembre: en vigor desde 19/11/2026; contiene otras reformas laborales y de transparencia retributiva, sin sustituir los artículos LGSS centrales del RDL 31.
+- RDL 39/2026, de 17 de noviembre: publicado el 18/11/2026, en vigor desde 19/11/2026 y convalidado por Resolución de 26/11/2026 (BOE-A-2026-25022). No modifica los artículos LGSS centrales del RDL 31, pero incorpora derechos laborales de información, estabilidad contractual, pluriempleo, protección frente a represalias y transparencia retributiva.
 - RDL 42/2026, de 24 de noviembre: publicado 25/11/2026 y en vigor desde 26/11/2026. Reescribe ET 34.8, 37.3, 37.6 y 48.4-5, EBEP 48-49 y LGSS 177. Usar su texto posterior cuando modifica el ET.
 - RD 1013/2026, de 18 de noviembre: SMI 2027 de 1.286 €/mes o 42,87 €/día, con efectos 01/01/2027.
 
@@ -38,6 +38,15 @@ Desde 01/01/2027 amplía familia numerosa a ciertos hogares con dos hijos, famil
 ### RDL 42/2026 — nacimiento, conciliación y cuidados
 Desde 26/11/2026: 20 semanas por progenitor y 34 en monoparentalidad. Distribución: seis semanas obligatorias; once (22 monoparentalidad) hasta 12 meses; tres (seis monoparentalidad) hasta ocho años. La semana que eleva el permiso de 19 a 20 semanas (dos semanas, de 32 a 34, en monoparentalidad) ya está incluida en el total de 20/34; para hechos causantes desde 26/11/2026 puede solicitarse desde 01/03/2027. Mantiene extensión CUME y reconoce adaptación/reducción de jornada por cuidados paliativos. Además, amplía el permiso por duelo: 10 días laborables por cónyuge/pareja o familiar de primer grado de consanguinidad; 3 días por primer grado de afinidad o segundo grado de consanguinidad/afinidad, +2 por desplazamiento; inicio a elección dentro de cuatro semanas. Reconoce un día retribuido para acompañar a una persona designada en la prestación de ayuda para morir. En empleo público hay reglas paralelas de 10 días hábiles y 3/5 días. El procedimiento de adaptación del art. 34.8 ET tiene negociación máxima de 15 días si no hay regulación colectiva; sin oposición motivada expresa se presume concesión.
 
+## 3 bis. RDL 39/2026 — derechos laborales y transparencia retributiva
+- **Información contractual:** la empresa debe informar por escrito de los elementos esenciales de la relación laboral a todas las personas trabajadoras, cualquiera que sea la duración del contrato; existe régimen transitorio para contratos inferiores a cuatro semanas.
+- **Transición a empleo más estable (ET 21 bis):** derecho a solicitar aumento de jornada parcial, conversión parcial/completa, temporal a indefinido (incluidos fijos-discontinuos) y fijo-discontinuo a indefinido ordinario. Para otros cambios a un puesto más previsible/estable se exige seis meses de antigüedad. Respuesta motivada por escrito en un mes; tres meses si la plantilla no supera diez personas. La empresa debe informar de vacantes.
+- **Pluriempleo:** no se puede prohibir o limitar trabajar para otras empresas salvo incompatibilidades objetivas (salud/seguridad, confidencialidad, integridad del servicio público o conflictos de intereses). Se mantiene el pacto de plena dedicación con compensación económica.
+- **Garantía de indemnidad:** se prohíben perjuicios o represalias por reclamar derechos laborales; las decisiones desfavorables como reacción a reclamaciones son nulas.
+- **Igualdad retributiva:** derecho a solicitar por escrito información sobre la retribución individual y medias por sexo para trabajo igual o de igual valor, con respuesta en dos meses; derecho a divulgar el propio salario y nulidad de cláusulas que lo prohíban. Todas las empresas deben mantener registro retributivo; empresas de 50+ deben facilitar criterios de progresión y más información sobre brecha salarial. Justificación de diferencias: 25 % en empresas de 50+ y 5 % en empresas de 100+.
+- **Acceso al empleo:** las ofertas deben informar de la retribución inicial; no se puede pedir historial salarial a candidaturas y las denominaciones de vacantes deben ser neutras por género.
+- **Periodo de prueba y horas complementarias:** límites de duración del periodo de prueba según tipo de puesto y tamaño de empresa; preaviso de tres días para horas complementarias salvo plazo inferior en convenio, con derecho a rechazar sin perjuicio si no se respeta y conservación de la retribución si la empresa cancela horas ya comunicadas.
+
 ## 4. Fechas
 21/10/2026: entrada general RDL 31. 23/10/2026: efectos CUME. 01/11/2026: mínimo doble SMI para pensiones extraordinarias por terrorismo. 01/12/2026: nuevos supuestos IT por menopausia y violencia, solo procesos iniciados desde esa fecha. 26/11/2026: permiso nacimiento 20/34 semanas. 01/01/2027: bases RETA excluidas de regularización; título monoparental; cambios familia numerosa; SMI 2027. 01/03/2027: solicitudes semana adicional/dos semanas monoparental. 21/10/2027: fin vía transitoria viudedad. Cuatro años desde 21/10/2026: vía transitoria de ayuda complementaria terrorismo.
 
@@ -48,6 +57,7 @@ Desde 26/11/2026: 20 semanas por progenitor y 34 en monoparentalidad. Distribuci
 - Convalidación RDL 35: https://www.boe.es/eli/es/res/2026/11/18/(6)
 - RDL 42/2026: https://www.boe.es/eli/es/rdl/2026/11/24/42
 - RDL 39/2026: https://www.boe.es/eli/es/rdl/2026/11/17/39
+- Convalidación RDL 39: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25022
 - SMI 2027: https://www.boe.es/eli/es/rd/2026/11/18/1013
 - LGSS consolidada: https://www.boe.es/eli/es/rdlg/2015/10/30/8/con
 - RD 1618/2007 consolidado: https://www.boe.es/eli/es/rd/2007/12/07/1618/con

@@ -271,6 +271,10 @@ var QUESTIONS={
   cuidadoPaliativo:"¿Necesitas cuidar a tu cónyuge, pareja, familiar hasta segundo grado o persona dependiente conviviente que requiere cuidados paliativos?",
   empresaIT62:"¿Tienes personas trabajadoras de 62 años o más que estén en incapacidad temporal?",
   dueloSituacion:"¿Necesitas un permiso por fallecimiento de un familiar o para acompañar a alguien en la prestación de ayuda para morir?",
+  empleoDerecho:"¿Qué derecho laboral quieres consultar?",
+  empleoTransicionTipo:"¿Qué cambio contractual quieres solicitar?",
+  empleoAntiguedad:"Si se trata de otro puesto más estable distinto de las conversiones anteriores, ¿tienes seis meses de antigüedad? Si no aplica, marca «No aplica».",
+  empresaTransparencia:"¿Tienes personas empleadas y quieres revisar las obligaciones de transparencia salarial de la empresa?",
   tipoViolencia:"¿Qué situación de violencia quieres consultar? (Puedes no responder)",
   indemnizacionModalidad:"¿Para quién se solicita la indemnización de Cataluña?",
   indemnizacionPlazo:"¿La resolución o diligencias que acreditan los hechos tienen menos de cinco años?",
@@ -411,7 +415,7 @@ function controlPregunta(k){
 function opcionesPregunta(k){
   var opts={
     tamanoEmpresa:[["micro","Microempresa"],["pequena","Pequeña empresa"],["mediana","Mediana empresa"],["grande","Gran empresa"]],
-    situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["incapacidad","Estoy de baja o quiero comprobar una incapacidad temporal especial"],["pensiones","Viudedad, orfandad o protección por terrorismo"],["duelo","Duelo, fallecimiento o acompañamiento en eutanasia"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad o dependencia"],["cuidados","Cuido a una persona que necesita cuidados paliativos"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
+    situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["incapacidad","Estoy de baja o quiero comprobar una incapacidad temporal especial"],["pensiones","Viudedad, orfandad o protección por terrorismo"],["duelo","Duelo, fallecimiento o acompañamiento en eutanasia"],["empleo","Estoy trabajando y quiero revisar mis derechos laborales o salariales"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad o dependencia"],["cuidados","Cuido a una persona que necesita cuidados paliativos"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
     tipoViolencia:[["violencia_genero","Violencia de género por pareja o expareja"],["violencia_sexual","Violencia sexual"],["violencia_otra","Otra forma de violencia machista"],["nose","Prefiero no especificarlo / No lo sé"]],
     bajaSituacion:[["menstruacion","Menstruación incapacitante secundaria"],["semana39","Gestación desde la semana 39"],["donacion","Donación de órganos o tejidos"],["menopausia","Patología limitante por trastorno menopáusico secundario"],["violencia","Lesiones por violencia de género de pareja o expareja"],["nose","No lo sé / Prefiero comprobarlo"]],
     bajaAlta:[["si","Sí"],["no","No"],["nose","No lo sé"]],
@@ -438,6 +442,10 @@ function opcionesPregunta(k){
     cuidadoPaliativo:[["si","Sí"],["no","No"],["nose","No lo sé"]],
     empresaIT62:[["si","Sí"],["no","No"],["nose","No lo sé"]],
     dueloSituacion:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    empleoDerecho:[["salario","Información salarial e igualdad retributiva"],["estabilidad","Solicitar un empleo o contrato más estable"],["varios_empleos","Compatibilidad de varios empleos"],["represalias","Protección frente a represalias por reclamar derechos"],["contrato","Información del contrato, periodo de prueba y horas complementarias"],["todo","Quiero revisar todos estos derechos"]],
+    empleoTransicionTipo:[["tiempo_parcial_a_completo","Aumentar jornada parcial o pasar entre jornada parcial y completa"],["temporal_a_indefinido","Pasar de temporal a indefinido (incluido fijo-discontinuo)"],["fijo_discontinuo_a_indefinido","Pasar de fijo-discontinuo a indefinido ordinario"],["otro_puesto_estable","Solicitar otro puesto más previsible o estable"],["nose","No lo sé"]],
+    empleoAntiguedad:[["si","Sí, al menos seis meses"],["no","No"],["no_aplica","No aplica a mi tipo de conversión"],["nose","No lo sé"]],
+    empresaTransparencia:[["si","Sí"],["no","No"],["nose","No lo sé"]],
     indemnizacionModalidad:[["dona","Soy una mujer víctima de violencia machista"],["fill_feminicidi","Soy hijo/a de una mujer fallecida por feminicidio"],["mare_vicaria","Soy una madre que ha perdido un hijo/a por violencia vicaria"],["nose","No lo sé / Prefiero no responder"]],
     indemnizacionPlazo:[["si","Sí, menos de cinco años"],["no","No, han pasado más de cinco años"],["nose","No lo sé; necesito comprobar la fecha"]],
     indemnizacionResidencia:[["si","Sí"],["no","No"],["nose","No lo sé / Prefiero comprobarlo"]],
@@ -799,7 +807,11 @@ Object.assign(FALTA,{
  familiaNumerosaNuevoSupuesto:"encajar en uno de los supuestos ampliados de familia numerosa desde 2027",
  cuidadoPaliativo:"necesitar cuidar a una persona que requiere cuidados paliativos en los términos legales",
  empresaIT62:"tener personal de 62 años o más en situación de incapacidad temporal",
- dueloSituacion:"tener un supuesto de permiso por duelo o acompañamiento en ayuda para morir"
+ dueloSituacion:"tener un supuesto de permiso por duelo o acompañamiento en ayuda para morir",
+ empleoDerecho:"estar consultando el derecho laboral correspondiente",
+ empleoTransicionTipo:"solicitar una conversión o vacante comprendida en el artículo 21 bis ET",
+ empleoAntiguedad:"acreditar seis meses cuando se trate de otro puesto más estable no incluido en las conversiones específicas",
+ empresaTransparencia:"tener personal contratado y obligaciones de registro e información salarial"
 });
 Object.assign(FALTA,{euskadiNatalidadRequisitos:"tener un hijo de 0 a 4 años, o de 4 a 7 años si es tercero/sucesivo o pertenece a familia monoparental oficial",andaluciaNatalidadRequisitos:"tener parto múltiple o nacimiento del tercer hijo/sucesivo con otro hijo menor de 3 años y cumplir límites de renta",catalunyaResidencia5:"acreditar 5 años de residencia legal en Cataluña, incluidos 2 inmediatamente anteriores",catalunyaRenta:"no superar el límite de renta de la unidad familiar aplicable en 2026",madridNatalidadRequisitos:"cumplir simultáneamente edad máxima, residencia de 5 años en los últimos 10, renta y supuesto de embarazo/nacimiento/adopción",galiciaBenvidaRequisitos:"residir en Galicia, cumplir el supuesto de gestación/nacimiento/adopción de 2026 y los límites de renta",asturiasNatalidadRequisitos:"cumplir periodo de nacimiento/adopción, 12 meses de residencia e ingresos máximos de la convocatoria",maternidadRequisitos:"tener un hijo menor de 3 años y cumplir una de las vías de alta/cotización o prestación por desempleo previstas por la AEAT",familiaNumerosaRequisitos:"tener título oficial en vigor y cumplir los requisitos fiscales y de cotización, desempleo o pensión",perfilFiscalEligible:"estar buscando ayudas como persona particular, autónoma o en ambas situaciones",familiaCategoriaElegible:"tener título oficial de familia numerosa en vigor con categoría general o especial"});
 FALTA.bases="comprobar las bases oficiales completas, los requisitos que faltan y el estado vigente de la convocatoria";
@@ -919,6 +931,11 @@ function anadirRutaPersonal(l){
   l.push("tramitar");
  }
  if(A.situacionPersonal==="duelo")l=l.concat(["#Permiso por duelo y acompañamiento","dueloSituacion","tramitar"]);
+ if(A.situacionPersonal==="empleo"){
+  l=l.concat(["#Derechos laborales y salariales","empleoDerecho"]);
+  if(A.empleoDerecho==="estabilidad"||A.empleoDerecho==="todo")l=l.concat(["empleoTransicionTipo","empleoAntiguedad"]);
+  l.push("tramitar");
+ }
  if(A.situacionPersonal==="pensiones"){
   l=l.concat(["#Pensiones y protección por supervivencia","pensionesTipo"]);
   if(A.pensionesTipo==="viudedad")l=l.concat(["viudedadSituacion","viudedadHijosComunes","viudedadConvivencia","viudedadFormalizacion","viudedadTransitoria"]);
@@ -960,7 +977,7 @@ function secuencia(){
  if(c==="empresaotra")l=l.concat(["#Tu empresa o entidad"],preguntasActivas(["hacienda","tamanoEmpresa"],"empresaotra"));
  if(c==="nuevo"&&A.perfil==="empresa")l=l.concat(["#Preparar la constitución de tu empresa"]);else if(c==="nuevo")l=l.concat(["#Preparar el inicio de actividad"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"],"nuevo"));
  l=l.concat(["#Dónde resides o desarrollas la actividad","ccaa","provincia","municipio"],preguntasActivas(["amb","lleida","centre","ponent"],c||"actividad"));
- var equipo=preguntasActivas(["plantilla","contratar","indefinido","joven","bcn","empresaIT62"],c||"actividad");
+ var equipo=preguntasActivas(["plantilla","contratar","indefinido","joven","bcn","empresaIT62","empresaTransparencia"],c||"actividad");
  if(equipo.length)l=l.concat(["#Tu equipo y las contrataciones"],equipo);
  if(A.perfil==="autonomo"||A.perfil==="ambos"){
   l=l.concat(["#Dirección fiscal y residencia","direccionIgual"]);

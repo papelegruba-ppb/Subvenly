@@ -1934,6 +1934,26 @@
       "monitor": true,
       "nota": "Reglamento del Fondo, modificado por los RDL 31/2026 y 35/2026.",
       "oficial": true
+    },
+    {
+      "id": "boe-rdl-39-2026",
+      "nombre": "BOE · Real Decreto-ley 39/2026 · transparencia retributiva y condiciones laborales previsibles",
+      "ambito": "Estatal",
+      "categoria": "Normativa laboral e igualdad retributiva",
+      "url": "https://www.boe.es/eli/es/rdl/2026/11/17/39",
+      "monitor": true,
+      "nota": "Reforma ET, RD 902/2020, Ley 3/2023, RD 723/2026 y régimen sancionador. Entrada en vigor 19/11/2026; convalidado por Resolución BOE-A-2026-25022.",
+      "oficial": true
+    },
+    {
+      "id": "boe-rdl-39-convalidacion",
+      "nombre": "BOE · Resolución de convalidación del RDL 39/2026 · BOE-A-2026-25022",
+      "ambito": "Estatal",
+      "categoria": "Convalidación parlamentaria",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25022",
+      "monitor": true,
+      "nota": "Resolución de 26/11/2026, publicada el 28/11/2026.",
+      "oficial": true
     }
   ],
   "coberturaTerritorial": [
