@@ -220,9 +220,7 @@ assert(q.includes("bajaCotizacion") && !q.includes("bajaFecha"),"La ruta de gest
 setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"baja_general"});
 q=sequence();
 assert(q.includes("bajaFecha") && !q.includes("bajaCotizacion"),"La ruta de IT ordinaria debe comprobar la fecha de inicio para aplicar la nueva base reguladora.");
-setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"baja_general"});
-q=sequence();
-assert(q.includes("bajaFecha") && q.includes("bajaCotizacion"),"La ruta de IT ordinaria debe preguntar fecha de inicio para aplicar la nueva base reguladora.");
+
 setAnswers({perfil:"particular",situacionPersonal:"cuidados"});
 q=sequence();
 assert(q.includes("cuidadoPaliativo"),"La ruta de cuidados paliativos debe estar disponible sin pasar por discapacidad.");
