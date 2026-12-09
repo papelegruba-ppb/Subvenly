@@ -232,4 +232,10 @@ assert(q.includes("viudedadHijosComunes") && q.includes("viudedadConvivencia") &
 setAnswers({perfil:"particular",situacionPersonal:"duelo"});
 q=sequence();
 assert(q.includes("dueloSituacion"),"La ruta de duelo debe ofrecer el permiso retribuido de duelo/eutanasia.");
-console.log("OK: rutas personales, autónomo, empresa, IT especial, CUME, viudedad, duelo y preguntas condicionales.");
+setAnswers({perfil:"particular",situacionPersonal:"empleo",empleoDerecho:"salario"});
+q=sequence();
+assert(q.includes("empleoDerecho") && !q.includes("empleoTransicionTipo"),"La ruta salarial no debe activar preguntas de conversión contractual.");
+setAnswers({perfil:"particular",situacionPersonal:"empleo",empleoDerecho:"estabilidad"});
+q=sequence();
+assert(q.includes("empleoTransicionTipo") && q.includes("empleoAntiguedad"),"La ruta de transición laboral debe comprobar tipo de conversión y antigüedad cuando proceda.");
+console.log("OK: rutas personales, autónomo, empresa, IT especial, CUME, viudedad, duelo, empleo y preguntas condicionales.");
