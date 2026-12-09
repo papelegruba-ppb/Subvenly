@@ -45,7 +45,7 @@ def main():
                "Beneficiario no reconocido en ficha " + str(f.get("id")))
     personales = [f for f in fichas if f.get("perfil") == "personal"]
     exigir(len(personales) >= 5, "Faltan fichas personales/familiares")
-    exigir(all(f.get("estadoManual") or f.get("cerrada") or f.get("cierre") for f in personales), "Ficha personal sin estado o plazo explícito")
+    exigir(all(f.get("estadoManual") or f.get("cerrada") or f.get("cierre") or (f.get("perm") and f.get("permTxt")) for f in personales), "Ficha personal sin estado o plazo explícito")
     titulos_personales = " ".join(str(f.get("titulo", "")).lower() for f in personales)
     exigir("prestación contributiva por desempleo" in titulos_personales and
            "subsidio por cotizaciones insuficientes" in titulos_personales and
