@@ -3363,7 +3363,9 @@
       "La persona trabajadora puede solicitar y recibir por escrito, en un máximo de dos meses, información sobre su retribución individual y las retribuciones medias desglosadas por sexo en los grupos, categorías o niveles de quienes realizan el mismo trabajo o uno de igual valor.",
       "La información obtenida sobre otras personas solo puede utilizarse para ejercer el derecho a la igualdad retributiva. Las cláusulas contractuales que prohíban revelar la propia retribución son nulas.",
       "En empresas de 50 o más personas, deben facilitarse los criterios de progresión retributiva y la información sobre brecha salarial. Si la media de un sexo supera a la del otro en un 25 % o más, la empresa debe justificarlo; en empresas de 100 o más personas, el umbral de justificación es del 5 %.",
-      "Las acciones por vulneración del derecho a la igualdad retributiva prescriben a los tres años desde que cesa la situación discriminatoria."
+      "Las acciones por vulneración del derecho a la igualdad retributiva prescriben a los tres años desde que cesa la situación discriminatoria.",
+      "La solicitud de información puede formularse una vez al año o cuando se produzcan cambios que lo justifiquen. Si la respuesta es inexacta o incompleta, se pueden pedir aclaraciones y detalles razonables; la empresa debe responder motivadamente en quince días.",
+      "Quien haya dejado de trabajar en la empresa también puede ejercer el derecho respecto del periodo trabajado, siempre que lo solicite dentro del año siguiente al cese."
     ],
     "docs": [
       "Contrato, nóminas, comunicaciones empresariales y documentación laboral que corresponda al derecho ejercido."
@@ -3516,7 +3518,8 @@
       "La información escrita sobre los elementos esenciales del contrato debe facilitarse a toda persona trabajadora, también en relaciones inferiores a cuatro semanas, tanto al inicio como cuando cambien elementos esenciales que no consten en el contrato escrito. Para contratos muy breves existe régimen transitorio específico.",
       "Periodo de prueba: regla general máxima de seis meses para personal técnico titulado y dos meses para el resto; en empresas de menos de 25 personas, máximo de tres meses para personal no técnico. En contratos temporales de seis meses o más, máximo un mes; en contratos inferiores, reducción proporcional. El convenio puede justificar excepciones en los términos legales.",
       "Las horas complementarias pactadas deben comunicarse con al menos tres días de preaviso, salvo que el convenio establezca uno inferior. Si no se respeta el preaviso, la persona trabajadora puede rechazar la tarea sin consecuencias desfavorables.",
-      "Si la empresa cancela total o parcialmente horas complementarias ya comunicadas, la persona trabajadora conserva el derecho a la retribución correspondiente a las horas no realizadas."
+      "Si la empresa cancela total o parcialmente horas complementarias ya comunicadas, la persona trabajadora conserva el derecho a la retribución correspondiente a las horas no realizadas.",
+      "Para relaciones laborales de duración inferior a cuatro semanas que ya estuvieran vigentes el 19/11/2026, si la persona no recibió la información esencial, la empresa debe facilitarla dentro de diez días hábiles desde que la solicite."
     ],
     "docs": [
       "Contrato, nóminas, comunicaciones empresariales y documentación laboral que corresponda al derecho ejercido."
@@ -3558,7 +3561,10 @@
       "Las personas trabajadoras pueden solicitar información individual y medias salariales por sexo para trabajos iguales o de igual valor; el plazo de respuesta escrita es de dos meses. Cuando exista representación legal, el acceso al registro se canaliza a través de ella, con las garantías legales.",
       "Las empresas de 50 o más personas deben poner a disposición los criterios de progresión retributiva y facilitar la información sobre brecha salarial prevista en la norma.",
       "En empresas de 50 o más personas, una diferencia media por sexo del 25 % o más requiere justificación objetiva; en empresas de 100 o más personas, el umbral es del 5 %.",
-      "Las ofertas de empleo deben incluir la retribución inicial del puesto; no se puede pedir a las candidaturas su historial retributivo y las denominaciones de vacantes deben ser neutras en cuanto al género."
+      "Las ofertas de empleo deben incluir la retribución inicial del puesto; no se puede pedir a las candidaturas su historial retributivo y las denominaciones de vacantes deben ser neutras en cuanto al género.",
+      "La información sobre brecha retributiva se remite a la Comisión de seguimiento: anualmente en empresas de 250 o más personas y cada tres años en empresas de 50 a 249. Primera remisión transitoria: antes del 08/06/2027 para empresas de 150 o más personas; antes del 08/06/2031 para empresas de 50 a 149.",
+      "Si se detectan diferencias retributivas no justificadas con criterios objetivos y neutros, la empresa debe corregirlas en un plazo razonable que no puede superar seis meses.",
+      "En contratación pública, los órganos de contratación deben incluir garantías de cumplimiento de igualdad retributiva y transparencia por contratistas y subcontratistas. Los incumplimientos graves o reiterados pueden dar lugar a penalidades o resolución del contrato en los supuestos legales."
     ],
     "docs": [
       "Contrato, nóminas, comunicaciones empresariales y documentación laboral que corresponda al derecho ejercido."
@@ -3576,6 +3582,14 @@
       [
         "BOE · Ley 3/2023 de Empleo consolidada",
         "https://www.boe.es/eli/es/l/2023/02/28/3/con"
+      ],
+      [
+        "BOE · Ley 9/2017 de Contratos del Sector Público",
+        "https://www.boe.es/eli/es/l/2017/11/08/9/con"
+      ],
+      [
+        "BOE · LISOS consolidada",
+        "https://www.boe.es/eli/es/rdlg/2000/08/04/5/con"
       ]
     ],
     "categoria": "Cumplimiento laboral e igualdad retributiva",

@@ -4,8 +4,8 @@
 ## 1. Cadena normativa
 - RDL 31/2026, de 20 de octubre: publicado 21/10/2026 y convalidado por Resolución BOE-A-2026-24292. Entrada general 21/10/2026, con efectos especiales.
 - RDL 35/2026, de 10 de noviembre: publicado 11/11/2026 y convalidado por Resolución BOE-A-2026-24296. Entrada general 12/11/2026; cambios de familia numerosa y título monoparental desde 01/01/2027.
-- RDL 39/2026, de 17 de noviembre: publicado el 18/11/2026, en vigor desde 19/11/2026 y convalidado por Resolución de 26/11/2026 (BOE-A-2026-25022). No modifica los artículos LGSS centrales del RDL 31, pero incorpora derechos laborales de información, estabilidad contractual, pluriempleo, protección frente a represalias y transparencia retributiva.
-- RDL 42/2026, de 24 de noviembre: publicado 25/11/2026 y en vigor desde 26/11/2026. Reescribe ET 34.8, 37.3, 37.6 y 48.4-5, EBEP 48-49 y LGSS 177. Usar su texto posterior cuando modifica el ET.
+- RDL 39/2026, de 17 de noviembre: publicado el 18/11/2026 y en vigor desde 19/11/2026. A 09/12/2026 no consta resolución de convalidación publicada en BOE; el plazo constitucional de 30 días sigue abierto. No modifica los artículos LGSS centrales del RDL 31, pero incorpora derechos laborales de información, estabilidad contractual, pluriempleo, protección frente a represalias y transparencia retributiva.
+- RDL 42/2026, de 24 de noviembre: publicado 25/11/2026 y en vigor desde 26/11/2026. A 09/12/2026 no consta resolución de convalidación publicada en BOE; el plazo constitucional de 30 días sigue abierto. Reescribe ET 34.8, 37.3, 37.6 y 48.4-5, EBEP 48-49 y LGSS 177. Usar su texto posterior cuando modifica el ET.
 - RD 1013/2026, de 18 de noviembre: SMI 2027 de 1.286 €/mes o 42,87 €/día, con efectos 01/01/2027.
 
 ## 2. RDL 31/2026: cambios materiales
@@ -57,7 +57,7 @@ Desde 26/11/2026: 20 semanas por progenitor y 34 en monoparentalidad. Distribuci
 - Convalidación RDL 35: https://www.boe.es/eli/es/res/2026/11/18/(6)
 - RDL 42/2026: https://www.boe.es/eli/es/rdl/2026/11/24/42
 - RDL 39/2026: https://www.boe.es/eli/es/rdl/2026/11/17/39
-- Convalidación RDL 39: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25022
+- RDL 39/2026 (BOE-A-2026-24121): https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24121
 - SMI 2027: https://www.boe.es/eli/es/rd/2026/11/18/1013
 - LGSS consolidada: https://www.boe.es/eli/es/rdlg/2015/10/30/8/con
 - RD 1618/2007 consolidado: https://www.boe.es/eli/es/rd/2007/12/07/1618/con
