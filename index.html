@@ -246,6 +246,29 @@ var QUESTIONS={
   bcn:"¿Esa persona está empadronada en la ciudad de Barcelona?",
   joven:"¿Esa persona tiene menos de 30 años y está inscrita en Garantía Juvenil?",
   situacionPersonal:"¿Qué situación describe mejor lo que necesitas?",
+  bajaSituacion:"¿Qué situación especial de incapacidad temporal quieres consultar?",
+  bajaAlta:"¿Estás trabajando y de alta o en situación asimilada, incluido RETA o un régimen público?",
+  cumeCuidados:"¿Cuidas de una persona menor o joven con cáncer u otra enfermedad grave que requiere cuidado directo y continuo?",
+  cumeEdad:"¿Qué edad tiene la persona causante y qué situación de diagnóstico/discapacidad/dependencia se aplica?",
+  cumeTrabajo:"¿Trabajan ambas personas progenitoras o existe una única persona progenitora en la familia?",
+  cumeReduccion:"¿La reducción de jornada para el cuidado es de al menos el 50 %?",
+  alimentosImpagados:"¿Existe un derecho de alimentos reconocido judicialmente que está impagado?",
+  alimentosBeneficiario:"¿Quién es titular del derecho de alimentos impagado?",
+  alimentosResidencia:"Si el menor no es español ni de la UE, ¿acredita dos años de residencia legal en España? Si no aplica, responde Sí.",
+  alimentosRenta:"¿Los ingresos anuales de la unidad familiar están dentro del límite del Fondo (SMI anual × coeficiente según número de hijos menores)?",
+  pensionesTipo:"¿Qué pensión o protección quieres consultar?",
+  viudedadSituacion:"¿Ha fallecido tu cónyuge o pareja de hecho y quieres comprobar la pensión de viudedad?",
+  viudedadHijosComunes:"¿Tenéis hijos en común?",
+  viudedadConvivencia:"¿Puedes acreditar convivencia estable e ininterrumpida durante al menos dos años (con hijos comunes) o cinco años (sin hijos comunes)?",
+  viudedadFormalizacion:"Si no hay hijos comunes: ¿la pareja estaba inscrita o formalizada en documento público al menos dos años antes del fallecimiento? Si hay hijos comunes, responde Sí.",
+  viudedadTransitoria:"¿El fallecimiento ocurrió antes del 21/10/2026 y necesitas acogerte a la vía transitoria?",
+  orfandadSituacion:"¿La persona causante falleció por violencia contra la mujer o violencia sexual en los términos legales?",
+  orfandadEdad:"¿La persona huérfana cumple el requisito de edad o incapacidad aplicable?",
+  terrorismoSituacion:"¿Han pasado cinco años desde el delito y no existe sentencia firme o no se fijó indemnización por responsabilidad civil, o se trata de un caso anterior a la reforma sin indemnización?",
+  familiaMonoparentalSupuesto:"¿Tu unidad familiar encaja en alguno de los supuestos legales de familia monoparental estatal?",
+  familiaNumerosaNuevoSupuesto:"¿Encajas en alguno de los nuevos supuestos de familia numerosa que entran en vigor en 2027?",
+  cuidadoPaliativo:"¿Necesitas cuidar a tu cónyuge, pareja, familiar hasta segundo grado o persona dependiente conviviente que requiere cuidados paliativos?",
+  empresaIT62:"¿Tienes personas trabajadoras de 62 años o más que estén en incapacidad temporal?"
   tipoViolencia:"¿Qué situación de violencia quieres consultar? (Puedes no responder)",
   indemnizacionModalidad:"¿Para quién se solicita la indemnización de Cataluña?",
   indemnizacionPlazo:"¿La resolución o diligencias que acreditan los hechos tienen menos de cinco años?",
@@ -386,8 +409,31 @@ function controlPregunta(k){
 function opcionesPregunta(k){
   var opts={
     tamanoEmpresa:[["micro","Microempresa"],["pequena","Pequeña empresa"],["mediana","Mediana empresa"],["grande","Gran empresa"]],
-    situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad, dependencia o cuidados"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
+    situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["incapacidad","Estoy de baja o quiero comprobar una incapacidad temporal especial"],["pensiones","Viudedad, orfandad o protección por terrorismo"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad, dependencia o cuidados"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
     tipoViolencia:[["violencia_genero","Violencia de género por pareja o expareja"],["violencia_sexual","Violencia sexual"],["violencia_otra","Otra forma de violencia machista"],["nose","Prefiero no especificarlo / No lo sé"]],
+    bajaSituacion:[["menstruacion","Menstruación incapacitante secundaria"],["semana39","Gestación desde la semana 39"],["donacion","Donación de órganos o tejidos"],["menopausia","Patología limitante por trastorno menopáusico secundario"],["violencia","Lesiones por violencia de género de pareja o expareja"],["nose","No lo sé / Prefiero comprobarlo"]],
+    bajaAlta:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    cumeCuidados:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    cumeEdad:[["menor18","Menor de 18 años"],["18_22_diagnostico","De 18 a 22 años; enfermedad diagnosticada antes de los 18"],["23_25_discapacidad","De 23 a 25 años; discapacidad ≥65 % reconocida antes de los 23"],["mas26_discapacidad_dependencia","Más de 26 años; discapacidad ≥65 % o dependencia grado III"],["no","No se cumple ninguno de estos supuestos"],["nose","No lo sé"]],
+    cumeTrabajo:[["si","Sí, trabajan ambas personas progenitoras o es una familia monoparental"],["no","No"],["nose","No lo sé"]],
+    cumeReduccion:[["si","Sí, al menos el 50 %"],["no","No"],["nose","No lo sé"]],
+    alimentosImpagados:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    alimentosBeneficiario:[["menor_espanol_ue","Menor español o nacional de la UE residente en España"],["menor_no_ue","Menor de fuera de la UE"],["adulto_discapacidad65","Hijo/a mayor de edad español con discapacidad ≥65 %"],["adulto_dependencia","Hijo/a mayor de edad español con dependencia reconocida"],["nose","No lo sé"]],
+    alimentosResidencia:[["si","Sí o no se aplica el requisito de dos años"],["no","No"],["nose","No lo sé"]],
+    alimentosRenta:[["si","Sí, no se supera el límite"],["no","No, se supera"],["nose","No lo sé; necesito calcularlo"]],
+    pensionesTipo:[["viudedad","Pensión de viudedad"],["orfandad","Pensión o prestación de orfandad"],["terrorismo","Indemnización o protección por terrorismo"],["nose","No lo sé"]],
+    viudedadSituacion:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    viudedadHijosComunes:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    viudedadConvivencia:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    viudedadFormalizacion:[["si","Sí o no se exige por existir hijos comunes"],["no","No"],["nose","No lo sé"]],
+    viudedadTransitoria:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    orfandadSituacion:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    orfandadEdad:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    terrorismoSituacion:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    familiaMonoparentalSupuesto:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    familiaNumerosaNuevoSupuesto:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    cuidadoPaliativo:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    empresaIT62:[["si","Sí"],["no","No"],["nose","No lo sé"]]
     indemnizacionModalidad:[["dona","Soy una mujer víctima de violencia machista"],["fill_feminicidi","Soy hijo/a de una mujer fallecida por feminicidio"],["mare_vicaria","Soy una madre que ha perdido un hijo/a por violencia vicaria"],["nose","No lo sé / Prefiero no responder"]],
     indemnizacionPlazo:[["si","Sí, menos de cinco años"],["no","No, han pasado más de cinco años"],["nose","No lo sé; necesito comprobar la fecha"]],
     indemnizacionResidencia:[["si","Sí"],["no","No"],["nose","No lo sé / Prefiero comprobarlo"]],
@@ -720,11 +766,34 @@ Object.assign(QUESTIONS,{
  provinciaResidencia:"Provincia de residencia:",
  municipioResidencia:"Municipio de residencia:"
 });
-Object.assign(DEP,{nacimientoFecha:"familia",menores:"familia",contratoAlquiler:"alquiler",empadronamiento:"alquiler",familiaMonoparental:"familia",familiaNumerosa:"familia",municipioMadrid5:"municipioMadrid",nacimientoSubsidio:"nacimientoAlta",nacimientoCotizacionMinima:"nacimientoSubsidio"});
+Object.assign(DEP,{nacimientoFecha:"familia",menores:"familia",contratoAlquiler:"alquiler",empadronamiento:"alquiler",familiaMonoparental:"familia",familiaNumerosa:"familia",municipioMadrid5:"municipioMadrid",nacimientoSubsidio:"nacimientoAlta",nacimientoCotizacionMinima:"nacimientoSubsidio",cumeEdad:"cumeCuidados",cumeTrabajo:"cumeCuidados",cumeReduccion:"cumeCuidados",alimentosBeneficiario:"alimentosImpagados",alimentosResidencia:"alimentosImpagados",alimentosRenta:"alimentosImpagados"});
 delete DEP.familiaMonoparental;delete DEP.familiaNumerosa;
 Object.assign(FALTA,{
  ccaa:"residir o desarrollar la actividad en la comunidad autónoma indicada",municipioBarcelona:"residir en Barcelona ciudad si la convocatoria lo exige",municipioMadrid:"residir en Madrid ciudad si la convocatoria lo exige",
- familia:"tener una situación familiar contemplada en las bases",nacimientoFecha:"cumplir el plazo correspondiente a la fecha del nacimiento/adopción",nacimientoRequisitos:"confirmar la situación de alta o asimilada y la cotización mínima según edad; si falta cotización, revisar el subsidio especial no contributivo",menores:"tener menores a cargo según las condiciones",alquiler:"tener gastos de alquiler subvencionables",edad:"cumplir el tramo de edad de la convocatoria",unidad:"cumplir los requisitos de la unidad de convivencia",ingresos:"cumplir los límites de ingresos",contratoAlquiler:"disponer del contrato exigido",empadronamiento:"cumplir el requisito de empadronamiento si lo exige la convocatoria",residenciaLegal:"cumplir los requisitos de residencia",familiaMonoparental:"tener reconocida la condición si se solicita ese supuesto",familiaNumerosa:"tener reconocida la condición si se solicita ese supuesto",social:"cumplir los requisitos de la prestación concreta",fiscal:"cumplir los requisitos fiscales del beneficio concreto",emergencias:"estar dentro del ámbito territorial y acreditar los daños personales o en la vivienda",emergenciasActividad:"estar dentro del ámbito territorial y acreditar los daños sufridos por el negocio o centro de actividad",transporte:"pertenecer al sector y cumplir las condiciones de la medida de combustible"
+ familia:"tener una situación familiar contemplada en las bases",nacimientoFecha:"cumplir el plazo correspondiente a la fecha del nacimiento/adopción",nacimientoRequisitos:"confirmar la situación de alta o asimilada y la cotización mínima según edad; si falta cotización, revisar el subsidio especial no contributivo",menores:"tener menores a cargo según las condiciones",alquiler:"tener gastos de alquiler subvencionables",edad:"cumplir el tramo de edad de la convocatoria",unidad:"cumplir los requisitos de la unidad de convivencia",ingresos:"cumplir los límites de ingresos",contratoAlquiler:"disponer del contrato exigido",empadronamiento:"cumplir el requisito de empadronamiento si lo exige la convocatoria",residenciaLegal:"cumplir los requisitos de residencia",familiaMonoparental:"tener reconocida la condición si se solicita ese supuesto",familiaNumerosa:"tener reconocida la condición si se solicita ese supuesto",social:"cumplir los requisitos de la prestación concreta",fiscal:"cumplir los requisitos fiscales del beneficio concreto",emergencias:"estar dentro del ámbito territorial y acreditar los daños personales o en la vivienda",emergenciasActividad:"estar dentro del ámbito territorial y acreditar los daños sufridos por el negocio o centro de actividad",transporte:"pertenecer al sector y cumplir las condiciones de la medida de combustible",
+ bajaAlta:"estar en alta o situación asimilada en el régimen que cubre la incapacidad temporal",
+ bajaSituacion:"que el proceso corresponda a una situación especial legal",
+ cumeCuidados:"acreditar cuidado directo, continuo y permanente de menor con cáncer u otra enfermedad grave",
+ cumeEdad:"cumplir el tramo de edad y, en su caso, diagnóstico previo y discapacidad/dependencia exigidos",
+ cumeTrabajo:"que ambas personas progenitoras trabajen o exista una única persona progenitora, con las excepciones legales",
+ cumeReduccion:"reducir la jornada al menos un 50 %",
+ alimentosImpagados:"tener alimentos judicialmente reconocidos e impagados",
+ alimentosBeneficiario:"pertenecer a una categoría de beneficiarios del Fondo estatal",
+ alimentosResidencia:"cumplir la residencia legal exigida si el menor es de fuera de la UE",
+ alimentosRenta:"no superar el límite de ingresos calculado con el SMI y el coeficiente por hijos menores",
+ pensionesTipo:"estar consultando el régimen de pensión correspondiente",
+ viudedadSituacion:"ser cónyuge o pareja de hecho de la persona fallecida y reunir los requisitos generales",
+ viudedadHijosComunes:"acreditar si existen hijos comunes",
+ viudedadConvivencia:"acreditar la convivencia legalmente exigida",
+ viudedadFormalizacion:"cumplir la formalización exigida cuando no hay hijos comunes",
+ viudedadTransitoria:"cumplir la fecha de fallecimiento y el plazo de la vía transitoria",
+ orfandadSituacion:"que el fallecimiento se deba a violencia contra la mujer o violencia sexual en los términos legales",
+ orfandadEdad:"cumplir el requisito de edad o incapacidad aplicable",
+ terrorismoSituacion:"encajar en los supuestos de falta de sentencia firme o indemnización y respetar los plazos",
+ familiaMonoparentalSupuesto:"encajar en la definición estatal de familia monoparental",
+ familiaNumerosaNuevoSupuesto:"encajar en uno de los supuestos ampliados de familia numerosa desde 2027",
+ cuidadoPaliativo:"necesitar cuidar a una persona que requiere cuidados paliativos en los términos legales",
+ empresaIT62:"tener personal de 62 años o más en situación de incapacidad temporal"
 });
 Object.assign(FALTA,{euskadiNatalidadRequisitos:"tener un hijo de 0 a 4 años, o de 4 a 7 años si es tercero/sucesivo o pertenece a familia monoparental oficial",andaluciaNatalidadRequisitos:"tener parto múltiple o nacimiento del tercer hijo/sucesivo con otro hijo menor de 3 años y cumplir límites de renta",catalunyaResidencia5:"acreditar 5 años de residencia legal en Cataluña, incluidos 2 inmediatamente anteriores",catalunyaRenta:"no superar el límite de renta de la unidad familiar aplicable en 2026",madridNatalidadRequisitos:"cumplir simultáneamente edad máxima, residencia de 5 años en los últimos 10, renta y supuesto de embarazo/nacimiento/adopción",galiciaBenvidaRequisitos:"residir en Galicia, cumplir el supuesto de gestación/nacimiento/adopción de 2026 y los límites de renta",asturiasNatalidadRequisitos:"cumplir periodo de nacimiento/adopción, 12 meses de residencia e ingresos máximos de la convocatoria",maternidadRequisitos:"tener un hijo menor de 3 años y cumplir una de las vías de alta/cotización o prestación por desempleo previstas por la AEAT",familiaNumerosaRequisitos:"tener título oficial en vigor y cumplir los requisitos fiscales y de cotización, desempleo o pensión",perfilFiscalEligible:"estar buscando ayudas como persona particular, autónoma o en ambas situaciones",familiaCategoriaElegible:"tener título oficial de familia numerosa en vigor con categoría general o especial"});
 FALTA.bases="comprobar las bases oficiales completas, los requisitos que faltan y el estado vigente de la convocatoria";
@@ -785,6 +854,12 @@ function anadirRutaPersonal(l){
  if(A.situacionPersonal==="familia"){
   l=l.concat(["#Nacimiento, adopción y crianza","familia","familiaEvento"]);
   if(A.familia==="si"&&A.familiaEvento){
+   l=l.concat(["#Cuidados y alimentos reconocidos judicialmente","cumeCuidados","alimentosImpagados"]);
+   if(A.cumeCuidados==="si")l=l.concat(["#Prestación por cuidado de menor con enfermedad grave","cumeEdad","cumeTrabajo","cumeReduccion"]);
+   if(A.alimentosImpagados==="si")l=l.concat(["#Fondo estatal de garantía de alimentos","alimentosBeneficiario","alimentosResidencia","alimentosRenta"]);
+   if(A.familiaEvento==="titulo_familiar")l=l.concat(["#Nuevos títulos familiares desde 2027","familiaMonoparentalSupuesto","familiaNumerosaNuevoSupuesto"]);
+  }
+  if(A.familia==="si"&&A.familiaEvento){
    if(["primer_hijo","otro_hijo"].indexOf(A.familiaEvento)>=0)l.push("nacimientoFecha");
    l=l.concat(["#Situación laboral para nacimiento y cuidado de menor","nacimientoAlta","nacimientoSubsidio"]);
    if(["otro_hijo","crianza"].indexOf(A.familiaEvento)>=0)l.push("menores");
@@ -829,7 +904,19 @@ function anadirRutaPersonal(l){
   if(A.alquiler==="si")l=l.concat(["contratoAlquiler","empadronamiento"]);
   l=l.concat(["edad","ingresosPersonales","unidadFamiliar","tramitar"]);
  }
- if(A.situacionPersonal==="discapacidad")l=l.concat(["#Cuidados y apoyos","nacionalidad","residenciaLegal","edad","ingresosPersonales","unidadFamiliar","tramitar"]);
+ if(A.situacionPersonal==="discapacidad")l=l.concat(["#Cuidados y apoyos","nacionalidad","residenciaLegal","edad","ingresosPersonales","unidadFamiliar","cuidadoPaliativo","tramitar"]);
+ if(A.situacionPersonal==="incapacidad"){
+  l=l.concat(["#Incapacidad temporal especial","bajaSituacion"]);
+  if(A.bajaSituacion&&A.bajaSituacion!=="nose")l.push("bajaAlta");
+  l.push("tramitar");
+ }
+ if(A.situacionPersonal==="pensiones"){
+  l=l.concat(["#Pensiones y protección por supervivencia","pensionesTipo"]);
+  if(A.pensionesTipo==="viudedad")l=l.concat(["viudedadSituacion","viudedadHijosComunes","viudedadConvivencia","viudedadFormalizacion","viudedadTransitoria"]);
+  if(A.pensionesTipo==="orfandad")l=l.concat(["orfandadSituacion","orfandadEdad"]);
+  if(A.pensionesTipo==="terrorismo")l.push("terrorismoSituacion");
+  l.push("tramitar");
+ }
  if(A.situacionPersonal==="estudios")l=l.concat(["#Estudios y juventud","nacionalidad","residenciaLegal","edad","ingresosPersonales","tramitar"]);
  if(A.situacionPersonal==="otra")l=l.concat(["#Tu situación","nacionalidad","residenciaLegal","ingresosPersonales","unidadFamiliar","tramitar"]);
  return l;
@@ -864,7 +951,7 @@ function secuencia(){
  if(c==="empresaotra")l=l.concat(["#Tu empresa o entidad"],preguntasActivas(["hacienda","tamanoEmpresa"],"empresaotra"));
  if(c==="nuevo"&&A.perfil==="empresa")l=l.concat(["#Preparar la constitución de tu empresa"]);else if(c==="nuevo")l=l.concat(["#Preparar el inicio de actividad"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"],"nuevo"));
  l=l.concat(["#Dónde resides o desarrollas la actividad","ccaa","provincia","municipio"],preguntasActivas(["amb","lleida","centre","ponent"],c||"actividad"));
- var equipo=preguntasActivas(["plantilla","contratar","indefinido","joven","bcn"],c||"actividad");
+ var equipo=preguntasActivas(["plantilla","contratar","indefinido","joven","bcn","empresaIT62"],c||"actividad");
  if(equipo.length)l=l.concat(["#Tu equipo y las contrataciones"],equipo);
  if(A.perfil==="autonomo"||A.perfil==="ambos"){
   l=l.concat(["#Dirección fiscal y residencia","direccionIgual"]);

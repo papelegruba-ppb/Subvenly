@@ -373,10 +373,10 @@
     "titulo": "Prestación por nacimiento y cuidado de menor",
     "organo": "Seguridad Social · Estado",
     "ambito": "Estatal",
-    "plazo": "Consultar requisitos y solicitud oficiales",
-    "estadoManual": "Requisitos y condiciones: comprobar en la fuente oficial",
+    "plazo": "Según fecha del hecho causante; semanas adicionales solicitables desde 01/03/2027",
+    "estadoManual": "Revisada a 09/12/2026. Desde 26/11/2026: 20 semanas por progenitor y 34 en monoparentalidad. Semana adicional (dos en monoparentalidad) para hechos desde esa fecha, solicitables desde 01/03/2027. En el Régimen del Mar existe subsidio sin cotización mínima si se cumplen los demás requisitos.",
     "importe": "Según la base reguladora y la situación laboral",
-    "resumen": "Prestación estatal por nacimiento, adopción, guarda con fines de adopción o acogimiento. Como regla general exige estar en alta o situación asimilada al alta y cumplir la cotización mínima según la edad. IMPORTANTE: si se cobra la prestación contributiva por desempleo, se suspende en el SEPE y se solicita esta prestación al INSS. Si se cobra un subsidio asistencial por desempleo, el SEPE indica que se continúa cobrando el subsidio y no se reconoce esta prestación del INSS.",
+    "resumen": "Prestación estatal por nacimiento, adopción, guarda o acogimiento. Desde 26/11/2026 el descanso es de 20 semanas por progenitor y 34 en monoparentalidad. Como regla general exige alta/asimilada y cotización mínima según edad. El paro contributivo se suspende y se solicita la prestación al INSS; el subsidio asistencial se mantiene según instrucciones del SEPE. Excepción: personas trabajadoras del mar pueden acceder sin periodo mínimo de cotización si cumplen el resto.",
     "reqs": {
       "familia": "si",
       "familiaEvento": {
@@ -388,18 +388,19 @@
       "nacimientoRequisitos": "si"
     },
     "requisitos": [
-      "Estar afiliado/a y en alta o en situación asimilada al alta al inicio del periodo de descanso, y cumplir los demás requisitos legales.",
-      "Acreditar el periodo mínimo de cotización exigible según la edad. Si se cumplen los demás requisitos pero no la cotización mínima, comprobar si procede el subsidio especial no contributivo por nacimiento y cuidado de menor.",
-      "Si se está cobrando la prestación contributiva por desempleo (el paro contributivo): solicitar primero su suspensión en el SEPE y después solicitar la prestación por nacimiento y cuidado de menor al INSS. Al finalizar, se puede pedir la reanudación del paro dentro del plazo indicado por el SEPE.",
-      "AVISO SOBRE SUBSIDIOS: si se está cobrando un subsidio asistencial por desempleo (por ejemplo, un subsidio del SEPE tras agotar el paro), no se cobra además la prestación del INSS por nacimiento y cuidado de menor; según el SEPE, se continúa percibiendo el subsidio en la misma cuantía y duración y se comunica la situación a la oficina de empleo.",
-      "No confundir el subsidio asistencial por desempleo con otras ayudas públicas: cobrar una ayuda distinta no excluye automáticamente el derecho; hay que revisar sus reglas de compatibilidad y los requisitos de alta/asimilada al alta y cotización."
+      "Estar en alta o situación asimilada al alta al inicio del descanso y cumplir los demás requisitos.",
+      "Régimen General: cotización mínima según edad; menos de 21 años, sin mínimo; 21-25 años, 90 días en últimos 7 años o 180 en total; desde 26 años, 180 días en últimos 7 años o 360 en total.",
+      "Régimen Especial del Mar: subsidio sin periodo mínimo de cotización si se cumplen los demás requisitos del artículo 178 LGSS.",
+      "Desde 26/11/2026: 20 semanas por progenitor y 34 en monoparentalidad; seis obligatorias, once (22 en monoparentalidad) hasta los 12 meses y tres (seis) hasta los ocho años.",
+      "Semana adicional (dos en monoparentalidad) para hechos causantes desde 26/11/2026, solicitables desde 01/03/2027.",
+      "Paro contributivo: suspensión en SEPE y solicitud al INSS; al finalizar, reanudación en plazo. Subsidio asistencial: el SEPE indica que se mantiene y no se reconoce además la prestación INSS. No extender esta incompatibilidad a otras ayudas sin análisis."
     ],
     "docs": [
-      "Documentación indicada en el trámite oficial del INSS.",
-      "Si se cobra prestación contributiva por desempleo: justificante/documento del SEPE acreditando su suspensión para solicitar la prestación al INSS.",
-      "Si se cobra un subsidio asistencial: comunicar la situación al servicio público de empleo y seguir sus instrucciones."
+      "Documentación del trámite oficial INSS.",
+      "Si se cobra paro contributivo: justificante de suspensión del SEPE.",
+      "Si se pertenece al Régimen del Mar: acreditación del encuadramiento y demás requisitos."
     ],
-    "eval": "La prestación contributiva por desempleo y el subsidio asistencial tienen un tratamiento diferente. El paro contributivo se suspende y puede dar paso a la prestación del INSS si se cumplen los requisitos. Si se percibe un subsidio asistencial por desempleo, el SEPE indica que se mantiene ese subsidio y no se reconoce la prestación del INSS por nacimiento y cuidado de menor. Esto no significa que cualquier ayuda pública sea incompatible. La Seguridad Social debe valorar cada supuesto y, cuando proceda, el subsidio especial no contributivo.",
+    "eval": "Distinguir fecha del hecho causante. La semana adicional para hechos desde 26/11/2026 podrá solicitarse desde 01/03/2027. La excepción de cotización mínima es específica del Régimen del Mar. Paro contributivo y subsidio asistencial tienen tratamientos distintos.",
     "links": [
       [
         "Prestación oficial por nacimiento y cuidado de menor · Seguridad Social",
@@ -412,6 +413,14 @@
       [
         "Seguridad Social · Requisitos y subsidio especial no contributivo",
         "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/PrestacionesPensionesTrabajadores/6b96a085-4dc0-47af-b2cb-97e00716791e"
+      ],
+      [
+        "BOE · RDL 42/2026 (20/34 semanas)",
+        "https://www.boe.es/eli/es/rdl/2026/11/24/42"
+      ],
+      [
+        "BOE · RDL 31/2026 (Régimen del Mar)",
+        "https://www.boe.es/eli/es/rdl/2026/10/20/31/con"
       ]
     ],
     "categoria": "Familia y nacimiento",
@@ -1457,7 +1466,7 @@
     "ambito": "Estatal",
     "plazo": "Solicitud de abono anticipado mientras se cumplan los requisitos; también puede aplicarse en la declaración anual del IRPF",
     "importe": "Hasta 1.200 €/año (100 €/mes) categoría general; hasta 2.400 €/año (200 €/mes) categoría especial; incremento de hasta 600 €/año por cada hijo que exceda del mínimo exigido",
-    "resumen": "Deducción estatal del IRPF para quienes formen parte de una familia numerosa y cumplan los requisitos fiscales. El Modelo 143 permite cobrarla anticipadamente por transferencia mensual. No es una subvención independiente. Si no se solicita el anticipo, puede aplicarse en la declaración de la Renta.",
+    "resumen": "Deducción estatal del IRPF para familias numerosas reconocidas oficialmente. Desde 01/01/2027 se amplían los supuestos: monoparentales con dos hijos, determinados hogares con dos hijos y discapacidad, progenitores separados con tres o más hijos económicamente dependientes y ciertos grupos de hermanos huérfanos.",
     "reqs": {
       "familiaNumerosa": "si",
       "familiaNumerosaRequisitos": "si",
@@ -1470,7 +1479,9 @@
       "Tener actividad por cuenta propia o ajena con alta en Seguridad Social/mutualidad, percibir prestación contributiva o asistencial por desempleo, o percibir una pensión pública que dé derecho a la deducción.",
       "Para el abono anticipado cuando se trabaja, se aplican periodos mínimos de alta/cotización que dependen del régimen y de la jornada. En tiempo parcial del Régimen General se exige, con carácter general, jornada de al menos el 50 % y alta durante todo el mes.",
       "Categoría general: hasta 1.200 € anuales. Categoría especial: hasta 2.400 € anuales. Se incrementa hasta 600 € anuales por cada hijo que exceda del mínimo legal para la categoría.",
-      "La solicitud individual se divide entre las personas con derecho; la colectiva cede el derecho a favor del primer solicitante, que recibe el importe íntegro."
+      "La solicitud individual se divide entre las personas con derecho; la colectiva cede el derecho a favor del primer solicitante, que recibe el importe íntegro.",
+      "Desde 01/01/2027 se incluyen nuevos supuestos: progenitor solo con dos hijos; dos hijos cuando uno tenga discapacidad/incapacidad; dos hijos y discapacidad ≥33 % de un progenitor; progenitor separado/divorciado con tres o más hijos económicamente dependientes; y determinados grupos de hermanos huérfanos.",
+      "Desde 01/01/2027 cada hijo con discapacidad ≥33 % o incapacidad para trabajar computa como dos. Categoría especial: cuatro o más hijos; tres con parto/acogimiento múltiple; o tres con ingresos anuales por miembro ≤150 % IPREM."
     ],
     "docs": [
       "Título oficial de familia numerosa en vigor expedido por la comunidad autónoma.",
@@ -1491,11 +1502,15 @@
       [
         "Importe de la deducción (AEAT)",
         "https://sede.agenciatributaria.gob.es/Sede/ciudadanos-familias-personas-discapacidad/deducciones-relacionadas-hijos-descendientes/deduccion-familia-numerosa/importe-deduccion.html"
+      ],
+      [
+        "BOE · RDL 35/2026 · ampliación de familia numerosa",
+        "https://www.boe.es/eli/es/rdl/2026/11/10/35"
       ]
     ],
     "categoria": "Familia y fiscalidad",
     "perfil": "personal",
-    "estadoManual": "Deducción fiscal vigente; el abono anticipado se solicita mientras se cumplan los requisitos. Verificar título de familia numerosa, cotización y modalidad aplicable.",
+    "estadoManual": "Deducción vigente. Desde 01/01/2027 se amplían los supuestos legales de familia numerosa por RDL 35/2026; comprobar título autonómico, categoría y requisitos AEAT.",
     "beneficiarios": [
       "particulares"
     ]
@@ -2769,6 +2784,495 @@
     "consultado": "2026-11-06",
     "beneficiarios": [
       "autonomos"
+    ]
+  },
+  {
+    "id": 87,
+    "perfil": "personal",
+    "tipo": "Prestación",
+    "titulo": "Situaciones especiales de incapacidad temporal: menopausia, violencia y otros supuestos",
+    "organo": "INSS / Mutua / Servicio Público de Salud",
+    "ambito": "Estatal",
+    "plazo": "Menopausia y lesiones por violencia: procesos iniciados desde 01/12/2026",
+    "importe": "Subsidio IT ordinario; donación de órganos/tejidos: 100 % base reguladora",
+    "resumen": "IT especial por menstruación incapacitante secundaria, interrupción del embarazo, gestación desde semana 39, donación, patología limitante por trastorno menopáusico secundario codificado y lesiones por violencia de género de pareja o expareja.",
+    "reqs": {
+      "bajaAlta": "si",
+      "bajaSituacion": {
+        "oneOf": [
+          "menstruacion",
+          "semana39",
+          "donacion",
+          "menopausia",
+          "violencia"
+        ]
+      }
+    },
+    "requisitos": [
+      "Menopausia: no basta la menopausia ni síntomas comunes; exige patología limitante por trastorno menopáusico secundario codificado, asistencia sanitaria e impedimento laboral.",
+      "Violencia: lesiones causadas por hombre que sea o haya sido cónyuge/pareja análoga, incluso sin convivencia; exige asistencia, impedimento y documento oficial previo al alta que recoja indicios y relación causal.",
+      "No se exige cotización mínima en menstruación incapacitante secundaria, donación, menopausia y violencia. La gestación desde semana 39 sí exige cotización de nacimiento/cuidado.",
+      "Subsidio desde el día siguiente a la baja; día de baja a cargo de empresa para asalariados. Cuantía ordinaria IT salvo donación (100 %). En RETA se aplican especialidades del art. 318 LGSS."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "No es baja automática por menopausia ni por ser víctima de violencia: exige patología/lesión, asistencia, incapacidad laboral y acreditación. Los dos nuevos supuestos se aplican a procesos iniciados desde 01/12/2026.",
+    "links": [
+      [
+        "BOE · RDL 31/2026",
+        "https://www.boe.es/eli/es/rdl/2026/10/20/31/con"
+      ],
+      [
+        "LGSS consolidada",
+        "https://www.boe.es/eli/es/rdlg/2015/10/30/8/con"
+      ]
+    ],
+    "categoria": "Incapacidad temporal y derechos laborales",
+    "estadoManual": "Derecho vigente; baja y codificación clínica corresponden al servicio sanitario.",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 88,
+    "perfil": "personal",
+    "tipo": "Prestación",
+    "titulo": "Prestación CUME por cuidado de menores con cáncer u otra enfermedad grave",
+    "organo": "INSS o mutua colaboradora",
+    "ambito": "Estatal",
+    "plazo": "Mientras se mantengan requisitos y necesidad de cuidado",
+    "importe": "100 % base reguladora de contingencias profesionales, proporcional a reducción; simultaneidad por misma persona: 50 % de la base de cada progenitor",
+    "resumen": "Compensa la pérdida de ingresos por reducir al menos un 50 % la jornada para cuidar de forma directa, continua y permanente a un menor con cáncer u otra enfermedad grave que requiera ingreso o tratamiento de intensidad equivalente.",
+    "reqs": {
+      "familia": "si",
+      "cumeCuidados": "si",
+      "cumeEdad": {
+        "oneOf": [
+          "menor18",
+          "18_22_diagnostico",
+          "23_25_discapacidad",
+          "mas26_discapacidad_dependencia"
+        ]
+      },
+      "cumeTrabajo": "si",
+      "cumeReduccion": "si"
+    },
+    "requisitos": [
+      "Informe de facultativo de atención primaria/especializada del servicio público de salud y reducción de jornada ≥50 %.",
+      "Extensión hasta 23 años si diagnóstico anterior a mayoría de edad; hasta 26 si antes de 23 existe discapacidad ≥65 %; excepcionalmente más allá de 26 con discapacidad ≥65 % o dependencia grado III, convivencia y cuidado persistentes.",
+      "Deben trabajar ambas personas progenitoras o existir monoparentalidad; en separación/divorcio/violencia puede acceder quien convive con la persona enferma aunque la otra no trabaje, cumpliendo el resto.",
+      "Ambos progenitores pueden ser beneficiarios alternativa o simultáneamente. En simultaneidad por la misma persona, cada uno percibe 50 % de su base. Estancia temporal de respiro no rompe convivencia si se mantiene el cuidado efectivo.",
+      "Con hijos comunes no se exige inscripción registral ni documento público para acreditar pareja de hecho a estos efectos."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "La extensión de edad no es automática. El tratamiento ambulatorio equivalente requiere desarrollo reglamentario; no equivale a cualquier tratamiento sin hospitalización.",
+    "links": [
+      [
+        "BOE · RDL 31/2026 · arts. 190-192 LGSS",
+        "https://www.boe.es/eli/es/rdl/2026/10/20/31/con"
+      ],
+      [
+        "BOE · RDL 42/2026 · art. 37.6 ET actualizado",
+        "https://www.boe.es/eli/es/rdl/2026/11/24/42"
+      ],
+      [
+        "LGSS consolidada",
+        "https://www.boe.es/eli/es/rdlg/2015/10/30/8/con"
+      ]
+    ],
+    "categoria": "Familia, cuidados y conciliación",
+    "estadoManual": "Derecho vigente; comprobar requisitos médicos, de jornada y Seguridad Social.",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 89,
+    "perfil": "personal",
+    "tipo": "Prestación",
+    "titulo": "Fondo de Garantía del Pago de Alimentos (anticipo estatal)",
+    "organo": "Ministerio de Inclusión · Dirección General de Ordenación de la Seguridad Social",
+    "ambito": "Estatal",
+    "plazo": "Procedimiento ordinario o urgente; consultar trámite",
+    "importe": "Hasta 300 €/mes por beneficiario",
+    "resumen": "Anticipo público por alimentos judicialmente reconocidos e impagados para menores y determinados hijos mayores con discapacidad o dependencia.",
+    "reqs": {
+      "familia": "si",
+      "alimentosImpagados": "si",
+      "alimentosBeneficiario": {
+        "oneOf": [
+          "menor_espanol_ue",
+          "menor_no_ue",
+          "adulto_discapacidad65",
+          "adulto_dependencia"
+        ]
+      },
+      "alimentosResidencia": "si",
+      "alimentosRenta": "si"
+    },
+    "requisitos": [
+      "Debe existir derecho de alimentos judicialmente reconocido e impagado mediante resolución o convenio judicialmente aprobado.",
+      "Beneficiarios: menores españoles o de la UE residentes en España; menores no UE con residencia legal de dos años (regla especial para menores de dos años y guardador español); hijos mayores españoles con discapacidad ≥65 % o dependencia reconocida.",
+      "Ingresos anuales ≤ SMI anual vigente × coeficiente: 1,75 con un hijo menor y +0,25 por cada hijo menor adicional. Máximo 300 €/mes por beneficiario.",
+      "Procedimiento urgente si ingresos ≤ mitad del límite o la persona solicitante es víctima de violencia de género. Resolución: tres meses ordinario, dos meses urgente; silencio estimatorio.",
+      "La ampliación a mayores con discapacidad/dependencia no permite contar automáticamente a adultos como hijos menores para aumentar el coeficiente: confirmar criterio gestor cuando sea decisivo."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "No confundir con el Fondo catalán de garantía de pensiones y prestaciones alimentarias. El cálculo depende del SMI y número de hijos menores; no usar una cuantía fija plurianual.",
+    "links": [
+      [
+        "BOE · RDL 31/2026",
+        "https://www.boe.es/eli/es/rdl/2026/10/20/31/con"
+      ],
+      [
+        "BOE · RDL 35/2026",
+        "https://www.boe.es/eli/es/rdl/2026/11/10/35"
+      ],
+      [
+        "RD 1618/2007 consolidado",
+        "https://www.boe.es/eli/es/rd/2007/12/07/1618/con"
+      ],
+      [
+        "SMI 2027",
+        "https://www.boe.es/eli/es/rd/2026/11/18/1013"
+      ]
+    ],
+    "categoria": "Familia y prestaciones alimentarias",
+    "estadoManual": "Derecho vigente; verificar nacionalidad, residencia, ingresos y situación judicial.",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 90,
+    "perfil": "personal",
+    "tipo": "Pensión",
+    "titulo": "Pensión de viudedad para parejas de hecho: requisitos actualizados y vía transitoria",
+    "organo": "INSS / Clases Pasivas",
+    "ambito": "Estatal",
+    "plazo": "Vía transitoria para fallecimientos anteriores al 21/10/2026: hasta 21/10/2027",
+    "importe": "Según base reguladora y régimen",
+    "resumen": "Con hijos comunes basta convivencia estable durante dos años inmediatamente anteriores al fallecimiento; sin hijos comunes se exigen cinco años de convivencia y formalización al menos dos años antes.",
+    "reqs": {
+      "pensionesTipo": "viudedad",
+      "viudedadSituacion": "si",
+      "viudedadHijosComunes": "si",
+      "viudedadConvivencia": "si",
+      "viudedadFormalizacion": "si"
+    },
+    "requisitos": [
+      "Con hijos comunes: convivencia estable de dos años inmediatamente anteriores, acreditada por empadronamiento; no se exige inscripción ni documento público.",
+      "Sin hijos comunes: cinco años de convivencia y registro/documento público al menos dos años antes del fallecimiento.",
+      "Vía transitoria para fallecimientos anteriores al 21/10/2026: solicitud hasta 21/10/2027 si se cumplen los nuevos requisitos. Existe además rehabilitación de determinadas pensiones suspendidas bajo la regulación anterior.",
+      "Efectos económicos transitorios desde el primer día del mes siguiente a la solicitud; aplicar límites de concurrencia de pensiones."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "No confundir el requisito de dos años con hijos comunes con el de cinco años sin hijos comunes. La vía transitoria no es el plazo ordinario de todas las solicitudes.",
+    "links": [
+      [
+        "BOE · RDL 31/2026",
+        "https://www.boe.es/eli/es/rdl/2026/10/20/31/con"
+      ],
+      [
+        "LGSS consolidada",
+        "https://www.boe.es/eli/es/rdlg/2015/10/30/8/con"
+      ]
+    ],
+    "categoria": "Pensiones y supervivencia",
+    "estadoManual": "Derecho vigente; vía transitoria hasta 21/10/2027.",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 91,
+    "perfil": "personal",
+    "tipo": "Pensión / Prestación",
+    "titulo": "Pensión y prestación de orfandad por violencia contra la mujer",
+    "organo": "INSS / Clases Pasivas",
+    "ambito": "Estatal",
+    "plazo": "Según reglas de prestaciones y pensiones de supervivencia",
+    "importe": "Pensión mínima o prestación especial: doble del SMI mensual vigente, con límite conjunto si hay varios beneficiarios",
+    "resumen": "Protección reforzada de hijos/as de mujeres fallecidas por violencia contra la mujer o violencia sexual; incluye prestación especial cuando no se reúnen requisitos de pensión ordinaria.",
+    "reqs": {
+      "pensionesTipo": "orfandad",
+      "orfandadSituacion": "si",
+      "orfandadEdad": "si"
+    },
+    "requisitos": [
+      "La causante debe haber fallecido por violencia contra la mujer o violencia sexual en los términos legales.",
+      "La prestación especial se dirige a hijos/as que cumplen edad pero no reúnen requisitos de pensión ordinaria; equivale al doble del SMI mensual, con límite conjunto para todas las personas beneficiarias.",
+      "La pensión de orfandad causada por violencia contra la mujer tiene mínimo conjunto de doble SMI mensual.",
+      "El derecho no se extingue por adopción de los hijos de la causante fallecida por violencia. Se presume orfandad absoluta en determinados supuestos de abandono del progenitor superviviente y tutela/acogimiento por violencia."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "No toda situación de violencia genera esta prestación: debe existir fallecimiento de la causante en los términos legales. El importe doble del SMI es conjunto, no por hijo.",
+    "links": [
+      [
+        "BOE · RDL 31/2026",
+        "https://www.boe.es/eli/es/rdl/2026/10/20/31/con"
+      ],
+      [
+        "LGSS consolidada",
+        "https://www.boe.es/eli/es/rdlg/2015/10/30/8/con"
+      ]
+    ],
+    "categoria": "Pensiones y supervivencia",
+    "estadoManual": "Derecho vigente; el organismo gestor determina el régimen y la cuantía.",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 92,
+    "perfil": "personal",
+    "tipo": "Indemnización",
+    "titulo": "Ayuda complementaria a víctimas del terrorismo sin indemnización por responsabilidad civil",
+    "organo": "Ministerio del Interior",
+    "ambito": "Estatal",
+    "plazo": "Regla general: un año desde que se cumplen cinco años del delito; hechos anteriores: cuatro años desde 21/10/2026",
+    "importe": "Hasta cuantías legales; fallecimiento: referencias de 500.000 € o 350.000 € según perceptores",
+    "resumen": "Completa indemnizaciones por daños personales cuando han pasado cinco años desde el delito y no existe sentencia firme o no se fijó responsabilidad civil; incluye vía transitoria para hechos anteriores.",
+    "reqs": {
+      "pensionesTipo": "terrorismo",
+      "terrorismoSituacion": "si"
+    },
+    "requisitos": [
+      "Deben pasar cinco años desde el delito sin sentencia firme, o existir sentencia que no fije indemnización por responsabilidad civil.",
+      "En lesiones incapacitantes se incrementa hasta las cuantías del artículo 20.4 de la Ley 29/2011.",
+      "En fallecimiento, referencias de 500.000 € o 350.000 € según composición de perceptores prevista en el artículo 20.8.",
+      "Para hechos anteriores al 21/10/2026, ayuda complementaria solicitables durante cuatro años desde esa fecha, abonada en tres anualidades. Si un perceptor falleció antes de la solicitud, su parte no acrece ni pasa a derechohabientes."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "No es indemnización automática ni se aplica a cualquier delito violento: deben cumplirse Ley 29/2011, plazos y reglas de distribución.",
+    "links": [
+      [
+        "BOE · RDL 31/2026",
+        "https://www.boe.es/eli/es/rdl/2026/10/20/31/con"
+      ],
+      [
+        "Ley 29/2011 consolidada",
+        "https://www.boe.es/eli/es/l/2011/09/22/29/con"
+      ]
+    ],
+    "categoria": "Indemnizaciones y protección a víctimas",
+    "estadoManual": "Derecho vigente; plazos según vía aplicable.",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 93,
+    "perfil": "autonomo",
+    "tipo": "Información de cotización",
+    "titulo": "Bases de cotización de autónomos: periodos excluidos de la regularización",
+    "organo": "Tesorería General de la Seguridad Social",
+    "ambito": "Estatal",
+    "plazo": "Efectos desde 01/01/2027",
+    "importe": "No es ayuda; evita regularizaciones posteriores de bases ya utilizadas para reconocer prestaciones",
+    "resumen": "Desde 2027 determinadas bases de autónomos quedan fuera de la regularización anual cuando ya se han utilizado para calcular una prestación o corresponden a periodos protegidos en que deben permanecer de alta.",
+    "reqs": {
+      "alta": "si"
+    },
+    "requisitos": [
+      "Se excluyen meses cuyas bases se utilizaron para calcular la base reguladora de una prestación reconocida antes de la regularización, y bases posteriores hasta el hecho causante.",
+      "Durante IT, riesgo embarazo/lactancia, nacimiento y cuidado, corresponsabilidad lactante, CUME y cese/sostenibilidad de actividad, si debe mantenerse el alta, la base mensual aplicada será definitiva y no se regularizará.",
+      "La medida no elimina la regularización de todos los meses ni modifica por sí sola el importe de la prestación."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "Es una regla de cotización, no una subvención ni devolución automática. Si la regularización incluye meses protegidos, contrastar con el art. 309 LGSS y solicitar revisión a TGSS.",
+    "links": [
+      [
+        "BOE · RDL 31/2026",
+        "https://www.boe.es/eli/es/rdl/2026/10/20/31/con"
+      ],
+      [
+        "Importass",
+        "https://portal.seg-social.gob.es/wps/portal/importass/importass"
+      ],
+      [
+        "LGSS consolidada",
+        "https://www.boe.es/eli/es/rdlg/2015/10/30/8/con"
+      ]
+    ],
+    "categoria": "Cotización y Seguridad Social",
+    "estadoManual": "Efectos desde 01/01/2027.",
+    "beneficiarios": [
+      "autonomos"
+    ]
+  },
+  {
+    "id": 94,
+    "perfil": "personal",
+    "tipo": "Reconocimiento de situación familiar",
+    "titulo": "Título estatal de familia monoparental",
+    "organo": "Comunidad autónoma o ciudad autónoma de residencia",
+    "ambito": "Estatal",
+    "plazo": "Solicitable desde 01/01/2027",
+    "importe": "No es prestación económica; acredita situación familiar para derechos y beneficios",
+    "resumen": "Título estatal con validez en toda España, expedido por la comunidad autónoma o ciudad autónoma de residencia.",
+    "reqs": {
+      "familia": "si",
+      "familiaMonoparentalSupuesto": "si"
+    },
+    "requisitos": [
+      "Incluye progenitor único con descendientes menores; tutela exclusiva/acogimiento permanente/guarda; determinados hogares con custodia exclusiva sin alimentos; violencia de género del otro progenitor; ausencia forzada del otro progenitor durante al menos un año.",
+      "Regla general: hijos solteros menores de 21 años; ampliación a 26 si estudian y en supuestos de violencia; excepciones por discapacidad/incapacidad y dependencia económica.",
+      "Categoría especial: dos o más hijos; un hijo con renta por miembro ≤150 % IPREM; un hijo con discapacidad ≥33 % o incapacidad; o progenitor con discapacidad ≥33 % o incapacidad.",
+      "Título autonómico con validez nacional y posible formato digital. Compatible con familia numerosa, pero no se acumulan beneficios de igual naturaleza salvo previsión específica."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "El título produce efectos desde 01/01/2027 y lo expide la administración autonómica de residencia. Comprobar el procedimiento autonómico de solicitud.",
+    "links": [
+      [
+        "BOE · RDL 35/2026",
+        "https://www.boe.es/eli/es/rdl/2026/11/10/35"
+      ],
+      [
+        "Convalidación RDL 35/2026",
+        "https://www.boe.es/eli/es/res/2026/11/18/(6)"
+      ]
+    ],
+    "categoria": "Familia y títulos oficiales",
+    "estadoManual": "Derecho aprobado y convalidado; solicitudes desde 01/01/2027.",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 95,
+    "perfil": "personal",
+    "tipo": "Reconocimiento de situación familiar",
+    "titulo": "Ampliación de los supuestos de familia numerosa desde 2027",
+    "organo": "Comunidad autónoma o ciudad autónoma de residencia",
+    "ambito": "Estatal",
+    "plazo": "Efectos desde 01/01/2027",
+    "importe": "Título oficial y acceso a beneficios según normativa aplicable",
+    "resumen": "Se amplían los supuestos de familia numerosa a ciertos hogares con dos hijos, familias monoparentales con dos hijos, progenitores separados con tres o más hijos dependientes y determinados grupos de hermanos huérfanos.",
+    "reqs": {
+      "familia": "si",
+      "familiaNumerosaNuevoSupuesto": "si"
+    },
+    "requisitos": [
+      "Nuevos supuestos: progenitor solo con dos hijos; dos hijos cuando uno tenga discapacidad/incapacidad; dos hijos y discapacidad ≥33 % de un progenitor; progenitor separado/divorciado con tres o más hijos económicamente dependientes; determinados grupos de hermanos huérfanos.",
+      "Categoría especial: cuatro o más hijos; tres cuando al menos dos procedan de parto/adopción/acogimiento múltiple; o tres con ingresos anuales por miembro ≤150 % IPREM.",
+      "Cada hijo con discapacidad ≥33 % o incapacidad para trabajar computa como dos. Custodia compartida: los hijos pueden figurar en ambos títulos.",
+      "Los cambios en Ley 40/2003 producen efectos desde 01/01/2027."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "No anticipar la clasificación ni beneficios antes de 01/01/2027. La administración autonómica expide el título y verifica composición y categoría.",
+    "links": [
+      [
+        "BOE · RDL 35/2026",
+        "https://www.boe.es/eli/es/rdl/2026/11/10/35"
+      ],
+      [
+        "Ley 40/2003 consolidada",
+        "https://www.boe.es/eli/es/l/2003/11/18/40/con"
+      ]
+    ],
+    "categoria": "Familia y títulos oficiales",
+    "estadoManual": "Normativa aprobada y convalidada; efectos desde 01/01/2027.",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 96,
+    "perfil": "personal",
+    "tipo": "Derecho laboral",
+    "titulo": "Adaptación y reducción de jornada por cuidados paliativos",
+    "organo": "Empresa / Administración empleadora",
+    "ambito": "Estatal",
+    "plazo": "Cuando exista necesidad de cuidados paliativos y se cumplan los requisitos",
+    "importe": "No es prestación económica; reducción conlleva disminución proporcional del salario",
+    "resumen": "Derecho a solicitar adaptación y reducción de jornada para cuidar cónyuge, pareja, familiares hasta segundo grado y determinadas personas dependientes convivientes que requieran cuidados paliativos.",
+    "reqs": {
+      "cuidadoPaliativo": "si"
+    },
+    "requisitos": [
+      "El artículo 34.8 ET reconoce adaptación de jornada y forma de prestación para cuidados paliativos en los supuestos legales.",
+      "Si no hay regulación colectiva aplicable, la empresa debe negociar en un máximo de 15 días; sin oposición motivada expresa se presume concedida.",
+      "El artículo 37.6 ET permite reducción diaria entre un octavo y la mitad, con disminución proporcional del salario, para cuidado directo de cónyuge/pareja o familiar hasta segundo grado que requiera cuidados paliativos.",
+      "Empleo público: derechos paralelos en EBEP; revisar régimen del personal estatutario."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "Adaptación y reducción son derechos distintos. La adaptación no implica necesariamente reducción salarial; la reducción sí.",
+    "links": [
+      [
+        "BOE · RDL 42/2026",
+        "https://www.boe.es/eli/es/rdl/2026/11/24/42"
+      ],
+      [
+        "Estatuto de los Trabajadores consolidado",
+        "https://www.boe.es/eli/es/rdlg/2015/10/23/2/con"
+      ]
+    ],
+    "categoria": "Conciliación y derechos laborales",
+    "estadoManual": "Derecho vigente desde 26/11/2026.",
+    "beneficiarios": [
+      "particulares"
+    ]
+  },
+  {
+    "id": 97,
+    "perfil": null,
+    "tipo": "Bonificación de cotización",
+    "titulo": "Reducción del 75 % de cuotas empresariales durante la IT de trabajadores de 62 años o más",
+    "organo": "Tesorería General de la Seguridad Social",
+    "ambito": "Estatal",
+    "plazo": "Durante los periodos de IT que cumplan el supuesto legal",
+    "importe": "Reducción del 75 % de cuotas empresariales por contingencias comunes",
+    "resumen": "Empresas y personas autónomas empleadoras tienen derecho a reducir el 75 % de las cuotas empresariales por contingencias comunes durante la IT de trabajadores que hayan cumplido 62 años.",
+    "reqs": {
+      "empresaIT62": "si"
+    },
+    "requisitos": [
+      "La persona trabajadora debe haber cumplido 62 años y encontrarse en IT.",
+      "La reducción se aplica a cuotas empresariales por contingencias comunes; no es una prestación para el trabajador ni reduce su cuota personal.",
+      "La obligación de cotizar continúa durante IT, incluidas las situaciones especiales del artículo 169 LGSS."
+    ],
+    "docs": [
+      "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
+    ],
+    "eval": "Reducción de cuotas para quien emplea, no pago al trabajador. Comprobar instrucciones de liquidación de TGSS.",
+    "links": [
+      [
+        "BOE · RDL 31/2026",
+        "https://www.boe.es/eli/es/rdl/2026/10/20/31/con"
+      ],
+      [
+        "LGSS consolidada",
+        "https://www.boe.es/eli/es/rdlg/2015/10/30/8/con"
+      ]
+    ],
+    "categoria": "Bonificaciones y cotización empresarial",
+    "estadoManual": "Derecho vigente desde 21/10/2026.",
+    "beneficiarios": [
+      "autonomos",
+      "pymes",
+      "grandes_empresas",
+      "sociedades_civiles",
+      "comunidades_bienes"
     ]
   }
 ]

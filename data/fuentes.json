@@ -1884,6 +1884,56 @@
       "monitor": true,
       "nota": "Beca general y ayudas de apoyo educativo por curso; el plazo se publica por curso académico.",
       "oficial": true
+    },
+    {
+      "id": "boe-rdl-31-2026",
+      "nombre": "BOE · Real Decreto-ley 31/2026 · protección de Seguridad Social y otras normas sociales",
+      "ambito": "Estatal",
+      "categoria": "Normativa de Seguridad Social y derechos sociales",
+      "url": "https://www.boe.es/eli/es/rdl/2026/10/20/31/con",
+      "monitor": true,
+      "nota": "Norma principal para IT, CUME, viudedad, orfandad, cotización de autónomos, Régimen del Mar y víctimas del terrorismo.",
+      "oficial": true
+    },
+    {
+      "id": "boe-rdl-42-2026",
+      "nombre": "BOE · Real Decreto-ley 42/2026 · permisos, nacimiento y conciliación",
+      "ambito": "Estatal",
+      "categoria": "Normativa laboral y de conciliación",
+      "url": "https://www.boe.es/eli/es/rdl/2026/11/24/42",
+      "monitor": true,
+      "nota": "Modifica posteriormente ET y EBEP; revisar nacimiento, CUME y cuidados paliativos.",
+      "oficial": true
+    },
+    {
+      "id": "boe-smi-2027",
+      "nombre": "BOE · Real Decreto 1013/2026 · SMI 2027",
+      "ambito": "Estatal",
+      "categoria": "Normativa laboral y cuantías de referencia",
+      "url": "https://www.boe.es/eli/es/rd/2026/11/18/1013",
+      "monitor": true,
+      "nota": "Fija el SMI desde 01/01/2027 en 1.286 €/mes o 42,87 €/día.",
+      "oficial": true
+    },
+    {
+      "id": "boe-lgss-consolidada",
+      "nombre": "BOE · Ley General de la Seguridad Social consolidada",
+      "ambito": "Estatal",
+      "categoria": "Normativa de Seguridad Social",
+      "url": "https://www.boe.es/eli/es/rdlg/2015/10/30/8/con",
+      "monitor": true,
+      "nota": "Texto consolidado de consulta; contrastar cada cambio con la norma modificadora.",
+      "oficial": true
+    },
+    {
+      "id": "boe-rd-1618-2007-fondo",
+      "nombre": "BOE · Real Decreto 1618/2007 · Fondo de Garantía del Pago de Alimentos",
+      "ambito": "Estatal",
+      "categoria": "Normativa de prestaciones familiares",
+      "url": "https://www.boe.es/eli/es/rd/2007/12/07/1618/con",
+      "monitor": true,
+      "nota": "Reglamento del Fondo, modificado por los RDL 31/2026 y 35/2026.",
+      "oficial": true
     }
   ],
   "coberturaTerritorial": [
