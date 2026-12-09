@@ -374,7 +374,6 @@
     "organo": "Seguridad Social · Estado",
     "ambito": "Estatal",
     "plazo": "Ampliación a 20 semanas (34 en monoparentalidad) desde 26/11/2026; el periodo que completa la ampliación se solicita desde 01/03/2027",
-    "estadoManual": "Revisada a 09/12/2026. Desde 26/11/2026: 20 semanas por progenitor y 34 en monoparentalidad. La semana que eleva 19 a 20 (dos semanas que elevan 32 a 34 en monoparentalidad) ya está incluida en ese total; para hechos causantes desde 26/11/2026 puede solicitarse desde 01/03/2027. En el Régimen del Mar existe subsidio sin cotización mínima si se cumplen los demás requisitos.",
     "importe": "Según la base reguladora y la situación laboral",
     "resumen": "Prestación estatal por nacimiento, adopción, guarda o acogimiento. Desde 26/11/2026 el descanso es de 20 semanas por progenitor y 34 en monoparentalidad. Como regla general exige alta/asimilada y cotización mínima según edad. El paro contributivo se suspende y se solicita la prestación al INSS; el subsidio asistencial se mantiene según instrucciones del SEPE. Excepción: personas trabajadoras del mar pueden acceder sin periodo mínimo de cotización si cumplen el resto.",
     "reqs": {
@@ -426,7 +425,9 @@
     "categoria": "Familia y nacimiento",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Derecho vigente; duración y cotización según fecha del hecho causante y régimen aplicable."
   },
   {
     "id": 25,
@@ -1510,10 +1511,11 @@
     ],
     "categoria": "Familia y fiscalidad",
     "perfil": "personal",
-    "estadoManual": "Deducción vigente. Desde 01/01/2027 se amplían los supuestos legales de familia numerosa por RDL 35/2026; comprobar título autonómico, categoría y requisitos AEAT.",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Deducción fiscal vigente; comprobar título oficial y requisitos de AEAT."
   },
   {
     "id": 59,
@@ -2836,10 +2838,11 @@
       ]
     ],
     "categoria": "Incapacidad temporal y derechos laborales",
-    "estadoManual": "Derecho vigente; baja y codificación clínica corresponden al servicio sanitario.",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Derecho vigente; la baja requiere parte médico y acreditación del supuesto legal."
   },
   {
     "id": 88,
@@ -2892,10 +2895,11 @@
       ]
     ],
     "categoria": "Familia, cuidados y conciliación",
-    "estadoManual": "Derecho vigente; comprobar requisitos médicos, de jornada y Seguridad Social.",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Prestación vigente mientras se mantengan enfermedad, cuidado y reducción de jornada exigidos."
   },
   {
     "id": 89,
@@ -2950,10 +2954,11 @@
       ]
     ],
     "categoria": "Familia y prestaciones alimentarias",
-    "estadoManual": "Derecho vigente; verificar nacionalidad, residencia, ingresos y situación judicial.",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Solicitud permanente sujeta a resolución judicial, residencia e ingresos."
   },
   {
     "id": 90,
@@ -2998,10 +3003,11 @@
       ]
     ],
     "categoria": "Pensiones y supervivencia",
-    "estadoManual": "Derecho vigente; vía transitoria hasta 21/10/2027.",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Solicitud según régimen y fecha de fallecimiento; vía transitoria hasta 21/10/2027."
   },
   {
     "id": 91,
@@ -3039,10 +3045,11 @@
       ]
     ],
     "categoria": "Pensiones y supervivencia",
-    "estadoManual": "Derecho vigente; el organismo gestor determina el régimen y la cuantía.",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Prestación/pensión sujeta a requisitos de supervivencia y acreditación de violencia."
   },
   {
     "id": 92,
@@ -3079,10 +3086,11 @@
       ]
     ],
     "categoria": "Indemnizaciones y protección a víctimas",
-    "estadoManual": "Derecho vigente; plazos según vía aplicable.",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Ayuda sujeta a plazos y supuestos específicos de la Ley 29/2011."
   },
   {
     "id": 93,
@@ -3241,10 +3249,11 @@
       ]
     ],
     "categoria": "Conciliación y derechos laborales",
-    "estadoManual": "Derecho vigente desde 26/11/2026.",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Derecho laboral vigente desde 26/11/2026; condiciones según ET/EBEP."
   },
   {
     "id": 97,
@@ -3279,14 +3288,15 @@
       ]
     ],
     "categoria": "Bonificaciones y cotización empresarial",
-    "estadoManual": "Derecho vigente desde 21/10/2026.",
     "beneficiarios": [
       "autonomos",
       "pymes",
       "grandes_empresas",
       "sociedades_civiles",
       "comunidades_bienes"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Reducción de cuotas aplicable durante IT si se cumplen los requisitos legales."
   },
   {
     "id": 98,
@@ -3324,9 +3334,10 @@
       ]
     ],
     "categoria": "Conciliación y derechos laborales",
-    "estadoManual": "Derecho vigente desde 26/11/2026.",
     "beneficiarios": [
       "particulares"
-    ]
+    ],
+    "perm": true,
+    "permTxt": "Permiso retribuido vigente desde 26/11/2026; parentesco y régimen determinan la duración."
   }
 ]
