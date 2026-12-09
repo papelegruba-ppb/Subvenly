@@ -213,7 +213,10 @@ assert(!q.includes("tamanoEmpresa") && !q.includes("contratar") && !q.includes("
   "No debe preguntar tamaño ni contratación cuando el catálogo no lo exige.");
 setAnswers({perfil:"particular",situacionPersonal:"incapacidad",bajaSituacion:"menopausia"});
 q=sequence();
-assert(q.includes("bajaSituacion") && q.includes("bajaAlta"),"La ruta de incapacidad temporal debe preguntar supuesto y situación de alta.");
+assert(q.includes("bajaSituacion") && q.includes("bajaAlta") && q.includes("bajaFecha"),"La ruta de incapacidad temporal debe preguntar supuesto, alta y fecha de inicio cuando proceda.");
+setAnswers({perfil:"particular",situacionPersonal:"cuidados"});
+q=sequence();
+assert(q.includes("cuidadoPaliativo"),"La ruta de cuidados paliativos debe estar disponible sin pasar por discapacidad.");
 setAnswers({perfil:"particular",situacionPersonal:"familia",familia:"si",familiaEvento:"crianza",cumeCuidados:"si"});
 q=sequence();
 assert(q.includes("cumeEdad") && q.includes("cumeTrabajo") && q.includes("cumeReduccion"),"La ruta familiar debe activar preguntas CUME solo cuando hay cuidados de enfermedad grave.");

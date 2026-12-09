@@ -2806,13 +2806,20 @@
           "menopausia",
           "violencia"
         ]
+      },
+      "bajaFecha": {
+        "oneOf": [
+          "si",
+          "no_aplica"
+        ]
       }
     },
     "requisitos": [
       "Menopausia: no basta la menopausia ni síntomas comunes; exige patología limitante por trastorno menopáusico secundario codificado, asistencia sanitaria e impedimento laboral.",
       "Violencia: lesiones causadas por hombre que sea o haya sido cónyuge/pareja análoga, incluso sin convivencia; exige asistencia, impedimento y documento oficial previo al alta que recoja indicios y relación causal.",
       "No se exige cotización mínima en menstruación incapacitante secundaria, donación, menopausia y violencia. La gestación desde semana 39 sí exige cotización de nacimiento/cuidado.",
-      "Subsidio desde el día siguiente a la baja; día de baja a cargo de empresa para asalariados. Cuantía ordinaria IT salvo donación (100 %). En RETA se aplican especialidades del art. 318 LGSS."
+      "Subsidio desde el día siguiente a la baja; día de baja a cargo de empresa para asalariados. Cuantía ordinaria IT salvo donación (100 %). En RETA se aplican especialidades del art. 318 LGSS.",
+      "Para menopausia y lesiones por violencia de género, el proceso de IT debe haberse iniciado desde el 01/12/2026. Para menstruación incapacitante secundaria, gestación desde semana 39 y donación de órganos/tejidos, esta fecha de inicio no es requisito; en el test debe marcarse «No aplica»."
     ],
     "docs": [
       "Documentación oficial acreditativa del hecho causante y de los requisitos personales, familiares, laborales o económicos aplicables."
