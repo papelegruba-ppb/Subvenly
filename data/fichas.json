@@ -427,7 +427,7 @@
       "particulares"
     ],
     "perm": true,
-    "permTxt": "Derecho vigente; duración y cotización según fecha del hecho causante y régimen aplicable."
+    "permTxt": "Derecho en vigor desde 26/11/2026; la ampliación del RDL 42/2026 está pendiente de convalidación parlamentaria a 09/12/2026."
   },
   {
     "id": 25,
@@ -2907,7 +2907,7 @@
       "particulares"
     ],
     "perm": true,
-    "permTxt": "Prestación vigente mientras se mantengan enfermedad, cuidado y reducción de jornada exigidos."
+    "permTxt": "Prestación vigente por RDL 31/2026; las reglas paralelas del EBEP introducidas por RDL 42/2026 están pendientes de convalidación a 09/12/2026."
   },
   {
     "id": 89,
@@ -3269,7 +3269,7 @@
       "particulares"
     ],
     "perm": true,
-    "permTxt": "Derecho laboral vigente desde 26/11/2026; condiciones según ET/EBEP."
+    "permTxt": "Derecho en vigor desde 26/11/2026 por RDL 42/2026; pendiente de convalidación parlamentaria a 09/12/2026."
   },
   {
     "id": 97,
@@ -3354,7 +3354,7 @@
       "particulares"
     ],
     "perm": true,
-    "permTxt": "Permiso retribuido vigente desde 26/11/2026; parentesco y régimen determinan la duración."
+    "permTxt": "Permiso en vigor desde 26/11/2026 por RDL 42/2026; pendiente de convalidación parlamentaria a 09/12/2026."
   },
   {
     "id": 99,
@@ -3403,7 +3403,7 @@
     ],
     "categoria": "Igualdad retributiva y derechos laborales",
     "perm": true,
-    "permTxt": "Derecho laboral vigente desde 19/11/2026; aplicación según el contrato, convenio y tamaño de empresa.",
+    "permTxt": "Derecho u obligación en vigor desde 19/11/2026 por RDL 39/2026; pendiente de convalidación parlamentaria a 09/12/2026.",
     "beneficiarios": [
       "particulares"
     ]
@@ -3464,7 +3464,7 @@
     ],
     "categoria": "Contratación y estabilidad laboral",
     "perm": true,
-    "permTxt": "Derecho laboral vigente desde 19/11/2026; aplicación según el contrato, convenio y tamaño de empresa.",
+    "permTxt": "Derecho u obligación en vigor desde 19/11/2026 por RDL 39/2026; pendiente de convalidación parlamentaria a 09/12/2026.",
     "beneficiarios": [
       "particulares"
     ]
@@ -3511,7 +3511,7 @@
     ],
     "categoria": "Derechos laborales y protección frente a represalias",
     "perm": true,
-    "permTxt": "Derecho laboral vigente desde 19/11/2026; aplicación según el contrato, convenio y tamaño de empresa.",
+    "permTxt": "Derecho u obligación en vigor desde 19/11/2026 por RDL 39/2026; pendiente de convalidación parlamentaria a 09/12/2026.",
     "beneficiarios": [
       "particulares"
     ]
@@ -3561,7 +3561,7 @@
     ],
     "categoria": "Contratos y jornada laboral",
     "perm": true,
-    "permTxt": "Derecho laboral vigente desde 19/11/2026; aplicación según el contrato, convenio y tamaño de empresa.",
+    "permTxt": "Derecho u obligación en vigor desde 19/11/2026 por RDL 39/2026; pendiente de convalidación parlamentaria a 09/12/2026.",
     "beneficiarios": [
       "particulares"
     ]
@@ -3618,7 +3618,7 @@
     ],
     "categoria": "Cumplimiento laboral e igualdad retributiva",
     "perm": true,
-    "permTxt": "Derecho laboral vigente desde 19/11/2026; aplicación según el contrato, convenio y tamaño de empresa.",
+    "permTxt": "Derecho u obligación en vigor desde 19/11/2026 por RDL 39/2026; pendiente de convalidación parlamentaria a 09/12/2026.",
     "beneficiarios": [
       "microempresas",
       "pymes",
