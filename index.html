@@ -367,7 +367,7 @@ function falta(k,a){var f=FALTA[k];return typeof f==="object"?f[a.reqs[k]]:f}
 var AIDS=[],NOV={items:[]},LIC={items:[]},VIG={};
 
 // ===== LÓGICA =====
-var A={},VISTOS_FUENTES={},tipo="Todas",est="Todas",busquedaAyuda="",ambitoAyuda="",organoAyuda="",compatAyuda="",categoriaAyuda="";
+var A={},VISTOS_FUENTES={},tipo="Todas",est="Todas",busquedaAyuda="",ambitoAyuda="",organoAyuda="",compatAyuda="",categoriaAyuda="",VER_OTRAS_AYUDAS=false;
 var chatTokens=[];
 // Las respuestas del test solo viven en memoria durante la sesión. Se eliminan
 // los datos heredados de versiones anteriores sin mostrarlos ni reutilizarlos.
@@ -1234,12 +1234,32 @@ function renderList(){
  if(!items.length){l.appendChild(el("div","empty","No hay fichas con estos filtros."));return}
  var answered=!!A.perfil;
  if(!answered){var g=el("div","grid");items.forEach(function(it){g.appendChild(mkCard(it,"si",false))});l.appendChild(g);return}
- [["si","Te encajan","cumples los requisitos"],["mid","Pueden encajar","falta confirmar algo"],["no","Casi. Mira qué te falta.","mira qué necesitarías"]].forEach(function(gr){
-  var grp=items.filter(function(it){return it.e.s===gr[0]});
-  l.appendChild(el("h2","gh",gr[1]+" ("+grp.length+") <small>· "+gr[2]+"</small>"));
-  if(!grp.length){l.appendChild(el("div","empty","Ninguna en este grupo."));return}
-  var g=el("div","grid");grp.forEach(function(it){g.appendChild(mkCard(it,gr[0],true))});l.appendChild(g);
- });
+ var confirmadas=items.filter(function(it){return it.e.s==="si"});
+ var otras=items.filter(function(it){return it.e.s!=="si"});
+ var mostrarOtras=VER_OTRAS_AYUDAS||compatAyuda==="mid"||compatAyuda==="no";
+ if(confirmadas.length){
+  l.appendChild(el("h2","gh","Te encajan ("+confirmadas.length+") <small>· cumplen los requisitos comprobados</small>"));
+  var gsi=el("div","grid");confirmadas.forEach(function(it){gsi.appendChild(mkCard(it,"si",true))});l.appendChild(gsi);
+ }else{
+  l.appendChild(el("div","empty","Con estas respuestas todavía no podemos confirmar ninguna ayuda. No te mostraremos opciones dudosas como si tuvieras derecho a ellas."));
+ }
+ if(otras.length&&!mostrarOtras){
+  var rowO=el("div","row"),btnO=el("button","btn alt","Ver otras opciones ("+otras.length+") que requieren comprobaciones adicionales");
+  btnO.type="button";btnO.onclick=function(){VER_OTRAS_AYUDAS=true;renderList()};rowO.appendChild(btnO);l.appendChild(rowO);
+  return;
+ }
+ if(mostrarOtras){
+  [["mid","Otras opciones por confirmar","faltan requisitos o datos por comprobar"],["no","No encajan con tus respuestas","no cumplen uno o más requisitos comprobados"]].forEach(function(gr){
+   var grp=items.filter(function(it){return it.e.s===gr[0]});
+   if(!grp.length)return;
+   l.appendChild(el("h2","gh",gr[1]+" ("+grp.length+") <small>· "+gr[2]+"</small>"));
+   var gg=el("div","grid");grp.forEach(function(it){gg.appendChild(mkCard(it,gr[0],true))});l.appendChild(gg);
+  });
+  if(VER_OTRAS_AYUDAS&&compatAyuda===""){
+   var rowHide=el("div","row"),btnHide=el("button","btn alt","Ocultar otras opciones");
+   btnHide.type="button";btnHide.onclick=function(){VER_OTRAS_AYUDAS=false;renderList()};rowHide.appendChild(btnHide);l.appendChild(rowHide);
+  }
+ }
 }
 function perfilNov(){
  var c=camino(),aut=A.perfil==="autonomo"||A.perfil==="ambos"||c==="aut"||c==="nuevo",soc=A.perfil==="empresa"||c==="sl"||c==="empresaotra",misma=A.direccionIgual==="si";
