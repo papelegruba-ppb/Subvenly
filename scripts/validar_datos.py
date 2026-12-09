@@ -46,6 +46,8 @@ def main():
     personales = [f for f in fichas if f.get("perfil") == "personal"]
     exigir(len(personales) >= 5, "Faltan fichas personales/familiares")
     exigir(all(f.get("estadoManual") or f.get("cerrada") or f.get("cierre") or (f.get("perm") and f.get("permTxt")) for f in personales), "Ficha personal sin estado o plazo explícito")
+    exigir(set(str(x) for x in range(87, 104)).issubset(set(ids)),
+           "Faltan fichas de las reformas sociales y laborales de 2026 (IDs 87-103)")
     titulos_personales = " ".join(str(f.get("titulo", "")).lower() for f in personales)
     exigir("prestación contributiva por desempleo" in titulos_personales and
            "subsidio por cotizaciones insuficientes" in titulos_personales and
@@ -70,6 +72,9 @@ def main():
     exigir(len(territorios) >= 19, "El registro debe contemplar las 17 comunidades y Ceuta/Melilla")
     nombres_territorio = {x.get("nombre") for x in territorios}
     exigir({"Andalucía", "Cataluña", "Comunidad de Madrid", "Ceuta", "Melilla"}.issubset(nombres_territorio), "Faltan territorios clave en el registro de fuentes")
+    ids_fuentes_normativas = {x.get("id") for x in fuentes}
+    exigir({"boe-rdl-31-2026", "boe-rdl-35-2026-familias", "boe-rdl-39-2026", "boe-rdl-42-2026"}.issubset(ids_fuentes_normativas),
+           "Faltan fuentes oficiales de los RDL 31, 35, 39 o 42/2026")
     sids = [x.get("id") for x in fuentes]
     exigir(len(sids) == len(set(sids)), "Hay IDs de fuentes duplicados")
     urls = [x.get("url") for x in fuentes]
