@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-09",
- "recibidas": 1988,
- "relevantes": 1541,
+ "fecha": "2026-12-10",
+ "recibidas": 2052,
+ "relevantes": 1654,
  "detalles_pedidos": 100,
  "detalle_funciona": true,
  "estado": "correcta",
- "retroceso_desde": "2026-11-05",
- "retroceso_hasta": "2026-11-11",
+ "retroceso_desde": "2026-10-29",
+ "retroceso_hasta": "2026-11-04",
  "error_retroceso": "",
  "claves_primer_elemento": [
   "codigoInvente",
@@ -21,15 +21,15 @@
   "numeroConvocatoria"
  ],
  "ejemplo": {
-  "id": 1149111,
+  "id": 1149458,
   "mrr": false,
-  "numeroConvocatoria": "947550",
-  "descripcion": "Base de ejecución 35, de las subvenciones del Presupuesto Municipal del ejercicio 2026, de fecha 06/07/2026, del Ayuntamiento de Laxe: convocatoria de subvenciones nominativas  entidad beneficiaria, A. As Quenllas  objetivo, la promoción cultural.",
-  "descripcionLeng": "Base de execución 35, das subvencións do Orzamento Municipal do exercicio 2026, con data do 06/07/2026, do Concello de Laxe: convocatoria de subvencións nominativas  entidade beneficiaria, A. As Quenllas  obxectivo, a promoción cultural.",
-  "fechaRecepcion": "2026-12-09",
-  "nivel1": "LOCAL",
-  "nivel2": "LAXE",
-  "nivel3": "AYUNTAMIENTO DE LAXE",
-  "codigoInvente": null
+  "numeroConvocatoria": "947897",
+  "descripcion": "Convocatoria de movilidad internacional erasmus+ KA131 con estados miembros de la UE y terceros países asociados al programa y terceros países no asociados al programa, con fines de docencia. Fase 1 2027 (identif UCLM 1234)",
+  "descripcionLeng": null,
+  "fechaRecepcion": "2026-12-10",
+  "nivel1": "OTROS",
+  "nivel2": "UNIVERSIDAD DE CASTILLA-LA MANCHA",
+  "nivel3": null,
+  "codigoInvente": "INV00005334"
  }
 }
