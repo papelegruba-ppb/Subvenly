@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-10",
- "recibidas": 2052,
- "relevantes": 1654,
+ "fecha": "2026-12-11",
+ "recibidas": 2548,
+ "relevantes": 2059,
  "detalles_pedidos": 100,
  "detalle_funciona": true,
  "estado": "correcta",
- "retroceso_desde": "2026-10-29",
- "retroceso_hasta": "2026-11-04",
+ "retroceso_desde": "2026-10-22",
+ "retroceso_hasta": "2026-10-28",
  "error_retroceso": "",
  "claves_primer_elemento": [
   "codigoInvente",
@@ -21,15 +21,15 @@
   "numeroConvocatoria"
  ],
  "ejemplo": {
-  "id": 1149458,
+  "id": 1149821,
   "mrr": false,
-  "numeroConvocatoria": "947897",
-  "descripcion": "Convocatoria de movilidad internacional erasmus+ KA131 con estados miembros de la UE y terceros países asociados al programa y terceros países no asociados al programa, con fines de docencia. Fase 1 2027 (identif UCLM 1234)",
+  "numeroConvocatoria": "948260",
+  "descripcion": "Subvención directa al Ayuntamiento de Banyoles por Real Decreto 614/2026, de 22 de julio, por el que se regula la concesión directa de subvenciones a entidades relacionadas con el patrimonio cultural y las bellas artes en el año 2026.",
   "descripcionLeng": null,
-  "fechaRecepcion": "2026-12-10",
-  "nivel1": "OTROS",
-  "nivel2": "UNIVERSIDAD DE CASTILLA-LA MANCHA",
-  "nivel3": null,
-  "codigoInvente": "INV00005334"
+  "fechaRecepcion": "2026-12-11",
+  "nivel1": "ESTADO",
+  "nivel2": "MINISTERIO DE CULTURA",
+  "nivel3": "DIRECCIÓN GENERAL DE PATRIMONIO CULTURAL Y BELLAS ARTES",
+  "codigoInvente": null
  }
 }
