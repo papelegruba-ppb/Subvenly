@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validaciones de integridad para Subvenly. No requiere dependencias externas."""
 import json, pathlib, re, subprocess, tempfile, sys
+import limpiar_cerradas
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -34,9 +35,19 @@ def main():
             exigir(str(item[1]).startswith(("https://", "http://", "#")), "URL mal formada en ficha " + str(f.get("id")))
         if f.get("pend"):
             exigir(f.get("plazo") or f.get("estadoManual"), "Ficha pendiente sin estado explicativo: " + str(f.get("id")))
+        beneficiarios = f.get("beneficiarios")
+        permitidos = {"particulares", "autonomos", "microempresas", "pymes", "grandes_empresas",
+                      "empresas", "entidades_sin_animo_de_lucro", "sociedades_civiles",
+                      "comunidades_bienes", "agrupaciones", "sector_publico", "por_verificar"}
+        exigir(isinstance(beneficiarios, list) and beneficiarios,
+               "Ficha sin beneficiarios clasificados: " + str(f.get("id")))
+        exigir(all(x in permitidos for x in beneficiarios),
+               "Beneficiario no reconocido en ficha " + str(f.get("id")))
     personales = [f for f in fichas if f.get("perfil") == "personal"]
     exigir(len(personales) >= 5, "Faltan fichas personales/familiares")
-    exigir(all(f.get("estadoManual") or f.get("cerrada") or f.get("cierre") for f in personales), "Ficha personal sin estado o plazo explícito")
+    exigir(all(f.get("estadoManual") or f.get("cerrada") or f.get("cierre") or (f.get("perm") and f.get("permTxt")) for f in personales), "Ficha personal sin estado o plazo explícito")
+    exigir(set(str(x) for x in range(87, 105)).issubset(set(ids)),
+           "Faltan fichas de las reformas sociales y laborales de 2026 (IDs 87-103)")
     titulos_personales = " ".join(str(f.get("titulo", "")).lower() for f in personales)
     exigir("prestación contributiva por desempleo" in titulos_personales and
            "subsidio por cotizaciones insuficientes" in titulos_personales and
@@ -48,11 +59,6 @@ def main():
                    "Reconocimiento de dependencia y prestaciones del SAAD"):
         exigir(titulo.lower() in titulos_personales,
                "Falta una ficha importante de prestaciones personales: " + titulo)
-    exigir("becas generales para estudios postobligatorios" in titulos_personales,
-           "Falta la ficha de becas generales y sus convocatorias anuales")
-    becas = next((f for f in fichas if f.get("id") == 51), {})
-    exigir(becas.get("pend") is True and "fuera de plazo" in str(becas.get("estadoManual", "")).lower(),
-           "La beca general 2026/27 debe quedar como edición cerrada y próxima edición pendiente")
     exigir(all(any("miteco.gob.es" in str(link[1]) for link in (f.get("links") or []))
                for f in personales if f.get("titulo") == "Bono social eléctrico y bono social térmico"),
            "El bono social debe enlazar a la fuente oficial del MITECO")
@@ -66,6 +72,9 @@ def main():
     exigir(len(territorios) >= 19, "El registro debe contemplar las 17 comunidades y Ceuta/Melilla")
     nombres_territorio = {x.get("nombre") for x in territorios}
     exigir({"Andalucía", "Cataluña", "Comunidad de Madrid", "Ceuta", "Melilla"}.issubset(nombres_territorio), "Faltan territorios clave en el registro de fuentes")
+    ids_fuentes_normativas = {x.get("id") for x in fuentes}
+    exigir({"boe-rdl-31-2026", "boe-rdl-35-2026-familias", "boe-rdl-39-2026", "boe-rdl-42-2026"}.issubset(ids_fuentes_normativas),
+           "Faltan fuentes oficiales de los RDL 31, 35, 39 o 42/2026")
     sids = [x.get("id") for x in fuentes]
     exigir(len(sids) == len(set(sids)), "Hay IDs de fuentes duplicados")
     urls = [x.get("url") for x in fuentes]
@@ -181,11 +190,12 @@ def main():
            "El filtro Por verificar debe existir en las funciones efectivas de la interfaz")
     for token in ("busquedaAyuda", "categoriaAyuda", "ambitoAyuda", "organoAyuda", "compatAyuda", "aplicaPerfil(a)", "mkCard(it,gr[0],true)"):
         exigir(token in render_list, "El render de resultados ha perdido un filtro o las fichas agrupadas: " + token)
-    equitat = next((f for f in fichas if f.get("id") == 50), {})
-    exigir(equitat.get("cierre") == "2026-10-30" and
-           equitat.get("cierreFechaHora") == "2026-10-30T14:00:00+01:00" and
-           not equitat.get("estadoManual"),
-           "La Beca Equitat debe usar fecha y hora de cierre estructuradas, no un estado manual permanente")
+    exigir(not any(limpiar_cerradas.esta_cerrada(f) for f in fichas),
+           "El catálogo activo no debe acumular fichas de convocatorias cerradas")
+    exigir(not any(limpiar_cerradas.esta_cerrada(n) for n in novedades.get("items", [])),
+           "El catálogo de novedades no debe acumular convocatorias cerradas")
+    exigir(not any(limpiar_cerradas.esta_cerrada(l) for l in licitaciones.get("items", [])),
+           "El catálogo de licitaciones no debe acumular expedientes con plazo de oferta vencido")
 
     # Cada requisito debe tener una pregunta directa o derivarse de preguntas visibles.
     question_blocks = re.findall(r"var QUESTIONS\s*=\s*\{([\s\S]*?)\n\};", html)
@@ -241,6 +251,11 @@ def main():
     exigir(prueba_rutas.returncode == 0,
            "Fallaron las pruebas de rutas del test: " + (prueba_rutas.stdout + prueba_rutas.stderr).strip())
     print(prueba_rutas.stdout.strip())
+    prueba_compatibilidad = subprocess.run(["node", str(ROOT / "scripts" / "test_compatibilidad.js")],
+                                          capture_output=True, text=True, cwd=ROOT)
+    exigir(prueba_compatibilidad.returncode == 0,
+           "Fallaron las pruebas de compatibilidad: " + (prueba_compatibilidad.stdout + prueba_compatibilidad.stderr).strip())
+    print(prueba_compatibilidad.stdout.strip())
     prueba_actualizadores = subprocess.run([sys.executable, str(ROOT / "scripts" / "test_actualizadores.py")],
                                            capture_output=True, text=True, cwd=ROOT)
     exigir(prueba_actualizadores.returncode == 0,

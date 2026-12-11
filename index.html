@@ -11,8 +11,8 @@
 @font-face{font-family:"Fraunces";src:url("fonts/Fraunces-var.woff") format("woff");font-weight:500 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url("fonts/Inter-var.woff") format("woff");font-weight:400 600;font-style:normal;font-display:swap}
 :root{
-  --bg:#FBFAF6;--card:#FFFFFF;--ink:#3F4045;--mut:#8A8C92;--line:#E4E2D9;
-  --accent:#B79CE0;--accent-2:#F2E45C;--accent-ink:#2B2540;
+  --bg:#FBFAF6;--card:#FFFFFF;--ink:#3F4045;--mut:#65676D;--line:#E4E2D9;
+  --accent:#B79CE0;--accent-2:#F2E45C;--accent-ink:#2B2540;--focus:#69459A;
   --ok:#1E7A46;--okbg:#E3F4EA;--mid:#8A5A00;--midbg:#FFF1CF;--no:#A3302A;--nobg:#FBE5E3;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
@@ -50,7 +50,7 @@ h1{font-family:"Fraunces",serif;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1
 .seg button{border:0;background:transparent;color:var(--ink);padding:7px 14px;font:inherit;font-size:.88rem;cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer;transition:background .15s}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -95,6 +95,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .dh{padding:18px 20px 0;display:flex;justify-content:space-between;gap:12px}
 .dh h2{margin:0;font-size:1.15rem;line-height:1.3;font-family:"Fraunces",serif;font-weight:600}
 .x{border:0;background:transparent;color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer;padding:0 4px}
+.section-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px}.section-tabs button{border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--mut);font:inherit;font-weight:600;padding:10px 16px;cursor:pointer}.section-tabs button[aria-selected="true"]{background:var(--ink);color:white;border-color:var(--ink)}
 .tabs{display:flex;gap:4px;padding:12px 20px 0;border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:.92rem;padding:8px 12px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
@@ -106,11 +107,45 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .facts div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.88rem}
 .facts b{display:block;color:var(--mut);font-weight:500;font-size:.78rem}
 .res{border-radius:12px;padding:12px 14px;margin-top:12px}
-.lead,.card p:not(.meta),.card li,.pane p,.pane li,.notice,.miss li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.lead,.card p:not(.meta),.card li,.pane p,.pane li,.notice,.miss li{text-align:left;hyphens:auto;-webkit-hyphens:auto}
 @media (max-width:520px){.lead,.card p:not(.meta),.card li,.pane p,.pane li,.notice,.miss li{text-align:left}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:12px;top:12px;z-index:2000;padding:10px 14px;border-radius:8px;background:var(--card);color:var(--ink);border:2px solid var(--ink);transform:translateY(-160%)}
+.skip-link:focus{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.chat-panel{margin:18px 0}.chat-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.chat-followup{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chat-followup button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:.88rem;cursor:pointer}.chat-followup button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.chat-form .fld{min-width:0;margin:0}.chat-feedback{margin:10px 0 0;color:var(--mut);font-size:.9rem}
+@media(max-width:620px){.chat-form{grid-template-columns:1fr 1fr}.chat-form .fld{grid-column:1/-1}.chat-form button{width:100%}}
+
+/* Navegación libre y orientador flotante */
+.chat-user-query{max-width:92%;margin:12px 0 12px auto;padding:10px 13px;border-radius:13px 13px 4px 13px;background:var(--accent);color:var(--accent-ink);font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}.chat-user-query[hidden]{display:none}
+
+.subvenly-chat{position:fixed;right:20px;bottom:20px;z-index:1000;font-family:"Inter",sans-serif}
+.subvenly-chat-launcher{display:flex;align-items:center;gap:9px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);padding:13px 18px;font:600 .92rem "Inter",sans-serif;box-shadow:0 6px 24px rgba(35,25,55,.2);cursor:pointer}
+.subvenly-chat-launcher span:first-child{font-size:1.2rem}
+.subvenly-chat-panel{position:absolute;right:0;bottom:64px;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 110px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px rgba(20,15,30,.24);display:flex;flex-direction:column;overflow:hidden}
+.subvenly-chat-panel[hidden]{display:none}
+.subvenly-chat-head{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;background:var(--accent);color:var(--accent-ink)}
+.subvenly-chat-head strong,.subvenly-chat-head small{display:block}.subvenly-chat-head small{font-size:.76rem;opacity:1;margin-top:2px}
+.subvenly-chat-close{border:0;background:transparent;color:inherit;font-size:1.7rem;cursor:pointer;line-height:1}
+.subvenly-chat-body{padding:15px;overflow:auto;flex:1;min-height:0}
+.chat-welcome{background:var(--bg);border:1px solid var(--line);border-radius:13px 13px 13px 4px;padding:11px 13px;font-size:.9rem}
+.subvenly-chat-panel .chat-feedback{font-size:.88rem;line-height:1.5;margin:12px 0}
+.subvenly-chat-panel .chat-followup{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.subvenly-chat-panel .chat-followup button{font-size:.82rem;padding:8px 11px}
+.subvenly-chat-panel .chat-form{padding:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.subvenly-chat-panel .chat-form .fld{min-width:0;width:100%;grid-column:1/-1}
+.subvenly-chat-panel .chat-form button{font-size:.85rem;padding:8px 12px}
+.subvenly-chat-note{font-size:.7rem;color:var(--mut);padding:0 13px 10px;margin:0}
+#test-panel{scroll-margin-top:16px}
+#test-panel[open]{padding-bottom:18px}
+@media(max-width:520px){.subvenly-chat{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}.subvenly-chat-panel{right:-2px;width:calc(100vw - 24px);height:min(72dvh,620px)}.subvenly-chat-launcher{padding:12px 15px}}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+<main id="main-content">
 <div class="wrap">
 
   <header class="brand">
@@ -119,34 +154,67 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   </header>
 
   <h1>Encuentra las ayudas que te tocan, antes de que cierren.</h1>
-  <p class="lead">Cuéntame quién eres y te ordeno las ayudas. Primero las que te encajan, después lo que te falta para las demás. Abre cada ficha para ver requisitos, documentación y hacer su test.</p>
-  <div class="notice">Prototipo. Las fichas con enlace oficial se han resumido a partir de los trámites publicados por cada administración, pero las condiciones cambian: contrasta siempre con el trámite oficial antes de presentar nada.</div>
+  <p class="lead">Explora libremente las ayudas, subvenciones y licitaciones. Puedes utilizar los buscadores y filtros, consultar cada ficha, hacer el test de compatibilidad o hablar con Subvenly cuando te venga bien. No necesitas registrarte ni completar un test para navegar.</p>
+  <div class="notice">Información orientativa. Subvenly organiza y resume requisitos, plazos y fuentes oficiales. Las convocatorias y condiciones pueden cambiar; comprueba siempre la ficha y el trámite oficial antes de solicitar. La elegibilidad final y la concesión corresponden al organismo gestor.</div>
 
-  <section class="panel" aria-labelledby="tt">
-    <h2 id="tt">Cuéntame quién eres</h2>
-    <p class="sub">Puedes contestar «No sé» o dejar preguntas en blanco. Las respuestas sobre violencia se mantienen solo durante esta sesión y no se guardan en el almacenamiento local.</p>
+  <div class="section-tabs" role="tablist" aria-label="Tipo de oportunidades" aria-orientation="horizontal"><button type="button" role="tab" id="tab-ayudas" aria-controls="view-ayudas" aria-selected="true" tabindex="0">Ayudas y subvenciones</button><button type="button" role="tab" id="tab-licitaciones" aria-controls="view-licitaciones" aria-selected="false" tabindex="-1">Licitaciones</button></div>
+  <div id="view-ayudas" role="tabpanel" aria-labelledby="tab-ayudas" tabindex="0">
+  <section class="panel" aria-labelledby="explora-title">
+    <h2 id="explora-title">Explora a tu manera</h2>
+    <p class="sub">Consulta las convocatorias y utiliza los filtros sin hacer el test. Si quieres una orientación más personalizada, puedes abrir el test o preguntar a Subvenly desde el botón flotante.</p>
+    <div class="row">
+      <button class="btn" type="button" id="open-test">Hacer el test de compatibilidad</button>
+      <button class="btn alt" type="button" id="open-chat-from-intro">Preguntar a Subvenly</button>
+    </div>
+  </section>
+  <details class="panel" id="test-panel">
+    <summary style="cursor:pointer;font-weight:600;font-family:Fraunces,serif;font-size:1.15rem">Hacer el test de compatibilidad</summary>
+    <p class="sub" style="margin-top:10px">Es voluntario. Responde solo a las preguntas necesarias para comprobar qué ayudas pueden encajar contigo. Puedes cerrar esta sección y seguir explorando cuando quieras.</p>
     <div id="profile"></div>
     <div class="row"><button class="btn alt" id="reset">Empezar de nuevo</button></div>
-  </section>
+  </details>
 
   <div class="filters" id="filters" role="group" aria-label="Filtrar por tipo de ayuda"></div>
   <div class="filters" id="estf" role="group" aria-label="Filtrar por estado"></div>
   <div class="filters" id="advf" aria-label="Filtros avanzados de ayudas"></div>
-  <div id="list" aria-live="polite"></div>
+  <div id="list" aria-live="polite" tabindex="-1"></div>
   <section id="source-changes" hidden><h2 class="gh">Cambios detectados en fuentes oficiales</h2><div id="source-changes-list" class="grid"></div></section>
   <details id="sources-panel" class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">Fuentes oficiales y cobertura territorial</summary><p class="meta">Abre una fuente para consultar las convocatorias originales. Las fuentes generales no equivalen a convocatorias abiertas.</p><div id="sources-coverage" class="facts"></div><div id="sources-list" class="grid"></div></details>
   <div id="nov"><div id="nov-top"></div><div id="nov-list" aria-live="polite"></div></div>
-  <div id="lic"><div id="lic-top"></div><div id="lic-list" aria-live="polite"></div></div>
+  </div>
+  <div id="view-licitaciones" role="tabpanel" aria-labelledby="tab-licitaciones" tabindex="0" hidden>
+    <div id="lic"><div id="lic-top"></div><div id="lic-list" aria-live="polite"></div></div>
+  </div>
 </div>
+</main>
+
+<section class="subvenly-chat" id="subvenly-chat" aria-label="Orientador de Subvenly">
+  <button type="button" class="subvenly-chat-launcher" id="chat-launcher" aria-expanded="false" aria-controls="subvenly-chat-panel"><span aria-hidden="true">✦</span><span>Pregunta a Subvenly</span></button>
+  <div class="subvenly-chat-panel" id="subvenly-chat-panel" role="dialog" aria-labelledby="subvenly-chat-title" hidden>
+    <header class="subvenly-chat-head"><div><strong id="subvenly-chat-title">Subvenly</strong><small>Orientador de ayudas</small></div><button type="button" id="chat-close" class="subvenly-chat-close" aria-label="Cerrar chat">×</button></header>
+    <div class="subvenly-chat-body">
+      <div class="chat-welcome">¡Hola! Puedes contarme con tus propias palabras qué necesitas. También puedes navegar por la web sin utilizar este chat. Buscaré coincidencias únicamente en las ayudas y subvenciones disponibles en Subvenly.</div>
+      <div id="chat-user-query" class="chat-user-query" hidden></div>
+      <p id="chat-filter-feedback" class="chat-feedback" role="status" aria-live="polite">Por ejemplo: «Soy autónoma y quiero contratar», «busco ayudas para el alquiler» o «quiero abrir un negocio».</p>
+      <div id="chat-followup" class="chat-followup" aria-live="polite"></div>
+    </div>
+    <form id="chat-filter-form" class="chat-form">
+      <label class="sr-only" for="chat-filter-input">Escribe tu consulta para Subvenly</label>
+      <input id="chat-filter-input" class="fld" type="search" maxlength="500" placeholder="Escribe tu consulta…" autocomplete="off">
+      <button class="btn" type="submit">Enviar</button><button class="btn alt" id="chat-filter-reset" type="button">Limpiar</button>
+    </form>
+    <p class="subvenly-chat-note">Orientación basada en el catálogo de Subvenly. Consulta siempre las bases y fuentes oficiales.</p>
+  </div>
+</section>
 
 <p class="foot" style="max-width:1000px;margin:0 auto 40px;padding:0 16px">
   <span class="foot-logo">Subvenly</span><br>
-  Un proyecto de Papelegruba · <a href="mailto:hola@subvenly.com">hola@subvenly.com</a>
+  Un proyecto de Papelegruba · <a href="mailto:hola@subvenly.es">hola@subvenly.es</a>
 </p>
 
 <dialog id="dlg" aria-labelledby="dtitle">
   <div class="dh"><h2 id="dtitle"></h2><button class="x" id="close" aria-label="Cerrar">×</button></div>
-  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Secciones de la ficha" aria-orientation="horizontal"></div>
   <div class="pane" id="pane"></div>
 </dialog>
 
@@ -178,6 +246,37 @@ var QUESTIONS={
   bcn:"¿Esa persona está empadronada en la ciudad de Barcelona?",
   joven:"¿Esa persona tiene menos de 30 años y está inscrita en Garantía Juvenil?",
   situacionPersonal:"¿Qué situación describe mejor lo que necesitas?",
+  bajaSituacion:"¿Qué situación de incapacidad temporal quieres consultar?",
+  bajaFecha:"¿La baja médica comenzó el 01/12/2026 o después?",
+  bajaCotizacion:"Si la baja es por gestación desde la semana 39, ¿cumples los periodos mínimos de cotización exigidos para nacimiento y cuidado de menor?",
+  bajaAlta:"¿Estás trabajando y de alta o en situación asimilada, incluido RETA o un régimen público?",
+  bajaFecha:"Si es menopausia o lesiones por violencia, ¿la baja comenzó el 01/12/2026 o después? Para menstruación, semana 39 o donación, marca «No aplica».",
+  cumeCuidados:"¿Cuidas de una persona menor o joven con cáncer u otra enfermedad grave que requiere cuidado directo y continuo?",
+  cumeEdad:"¿Qué edad tiene la persona causante y qué situación de diagnóstico/discapacidad/dependencia se aplica?",
+  cumeTrabajo:"¿Trabajan ambas personas progenitoras o existe una única persona progenitora en la familia?",
+  cumeReduccion:"¿La reducción de jornada para el cuidado es de al menos el 50 %?",
+  alimentosImpagados:"¿Existe un derecho de alimentos reconocido judicialmente que está impagado?",
+  alimentosBeneficiario:"¿Quién es titular del derecho de alimentos impagado?",
+  alimentosResidencia:"Si el menor no es español ni de la UE, ¿acredita dos años de residencia legal en España? Si no aplica, responde Sí.",
+  alimentosRenta:"¿Los ingresos anuales de la unidad familiar están dentro del límite del Fondo (SMI anual × coeficiente según número de hijos menores)?",
+  pensionesTipo:"¿Qué pensión o protección quieres consultar?",
+  viudedadSituacion:"¿Ha fallecido tu cónyuge o pareja de hecho y quieres comprobar la pensión de viudedad?",
+  viudedadHijosComunes:"¿Tenéis hijos en común?",
+  viudedadConvivencia:"¿Puedes acreditar convivencia estable e ininterrumpida durante al menos dos años (con hijos comunes) o cinco años (sin hijos comunes)?",
+  viudedadFormalizacion:"Si no hay hijos comunes: ¿la pareja estaba inscrita o formalizada en documento público al menos dos años antes del fallecimiento? Si hay hijos comunes, responde Sí.",
+  viudedadTransitoria:"¿El fallecimiento ocurrió antes del 21/10/2026 y necesitas acogerte a la vía transitoria?",
+  orfandadSituacion:"¿La persona causante falleció por violencia contra la mujer o violencia sexual en los términos legales?",
+  orfandadEdad:"¿La persona huérfana cumple el requisito de edad o incapacidad aplicable?",
+  terrorismoSituacion:"¿Han pasado cinco años desde el delito y no existe sentencia firme o no se fijó indemnización por responsabilidad civil, o se trata de un caso anterior a la reforma sin indemnización?",
+  familiaMonoparentalSupuesto:"¿Tu unidad familiar encaja en alguno de los supuestos legales de familia monoparental estatal?",
+  familiaNumerosaNuevoSupuesto:"¿Encajas en alguno de los nuevos supuestos de familia numerosa que entran en vigor en 2027?",
+  cuidadoPaliativo:"¿Necesitas cuidar a tu cónyuge, pareja, familiar hasta segundo grado o persona dependiente conviviente que requiere cuidados paliativos?",
+  empresaIT62:"¿Tienes personas trabajadoras de 62 años o más que estén en incapacidad temporal?",
+  dueloSituacion:"¿Necesitas un permiso por fallecimiento de un familiar o para acompañar a alguien en la prestación de ayuda para morir?",
+  empleoDerecho:"¿Qué derecho laboral quieres consultar?",
+  empleoTransicionTipo:"¿Qué cambio contractual quieres solicitar?",
+  empleoAntiguedad:"Si se trata de otro puesto más estable distinto de las conversiones anteriores, ¿tienes seis meses de antigüedad? Si no aplica, marca «No aplica».",
+  empresaTransparencia:"¿Tienes personas empleadas y quieres revisar las obligaciones de transparencia salarial de la empresa?",
   tipoViolencia:"¿Qué situación de violencia quieres consultar? (Puedes no responder)",
   indemnizacionModalidad:"¿Para quién se solicita la indemnización de Cataluña?",
   indemnizacionPlazo:"¿La resolución o diligencias que acreditan los hechos tienen menos de cinco años?",
@@ -256,32 +355,40 @@ var QUESTIONS={
 var ORDER=["#Sobre ti","alta","sl","sl24","nuevo","jovenyo","paro","desempleado","tarifa","hacienda","#Dónde está tu actividad","ccaa","municipio","amb","lleida","centre","ponent","#Tu empresa y las contrataciones","plantilla","contratar","indefinido","joven","bcn"];
 var DEP={indefinido:"contratar",joven:"contratar",bcn:"contratar",sl24:"sl"};
 var FALTA={
+  familia:"buscar ayudas relacionadas con nacimiento, adopción o hijos a cargo",
+  familiaEvento:"que la situación familiar corresponda al supuesto de la ayuda",
+  municipioMadrid:"residir en el municipio de Madrid",
+  municipioMadrid5:"acreditar cinco años ininterrumpidos de empadronamiento en el municipio de Madrid inmediatamente anteriores al nacimiento o adopción",
+  ccaa:"residir o desarrollar la actividad en la comunidad autónoma indicada",
+  edad:"cumplir el límite de edad de la convocatoria",
+  residenciaLegal:"tener nacionalidad española o residencia legal en España",
   alta:"estar dado de alta como autónomo",nuevo:"ser nuevo autónomo (primera alta o 2 años sin estar de alta)",
   paro:"tener prestación contributiva por desempleo pendiente de cobrar",desempleado:"estar en situación de desempleo",
   tarifa:"haber disfrutado de tarifa plana o cuota reducida como autónomo",hacienda:"estar al corriente con Hacienda y la Seguridad Social",
   catalunya:"que la actividad o el centro de trabajo esté en Cataluña",madrid:"que la actividad o el centro de trabajo esté en la Comunidad de Madrid",
   plantilla:{si:"tener personas trabajadoras en tu empresa",no:"no tener personas trabajadoras a tu cargo (autónomo sin plantilla)"},contratar:"tener previsto contratar a una persona",
-  sl:"tener constituida una sociedad (SL)",sl24:"que la sociedad tenga menos de 24 meses de vida",amb:"tener un centro de trabajo en el Área Metropolitana de Barcelona",centre:"que el local esté en el Centro Histórico de Lleida",jovenyo:"tener entre 18 y 29 años e inscribirte en Garantía Juvenil (como mínimo el día antes del alta)",lleida:"tener el local a pie de calle en la ciudad de Lleida",ponent:"estar en la provincia de Lleida, fuera del Segrià",bcn:"que la persona contratada esté empadronada en la ciudad de Barcelona",indefinido:"que el contrato sea indefinido",joven:"que la persona contratada sea menor de 30 años e inscrita en Garantía Juvenil"
+  beneficiarios:"confirmar en las bases si admite tu tipo de beneficiario y tamaño de empresa",tamanoEmpresa:"tener el tamaño de empresa exigido en las bases",sl:"tener constituida una sociedad (SL)",sl24:"que la sociedad tenga menos de 24 meses de vida",amb:"tener un centro de trabajo en el Área Metropolitana de Barcelona",centre:"que el local esté en el Centro Histórico de Lleida",jovenyo:"tener entre 18 y 29 años e inscribirte en Garantía Juvenil (como mínimo el día antes del alta)",lleida:"tener el local a pie de calle en la ciudad de Lleida",ponent:"estar en la provincia de Lleida, fuera del Segrià",bcn:"que la persona contratada esté empadronada en la ciudad de Barcelona",indefinido:"que el contrato sea indefinido",joven:"que la persona contratada sea menor de 30 años e inscrita en Garantía Juvenil"
 };
 function falta(k,a){var f=FALTA[k];return typeof f==="object"?f[a.reqs[k]]:f}
 var AIDS=[],NOV={items:[]},LIC={items:[]},VIG={};
 
 // ===== LÓGICA =====
-var A={},tipo="Todas",est="Todas",busquedaAyuda="",ambitoAyuda="",organoAyuda="",compatAyuda="",categoriaAyuda="";
-var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-var SENSITIVE_KEYS=["situacionPersonal","tipoViolencia","acreditacionViolencia","dificultadEmpleo","ingresosAyuda27","ingresosArt27","ingresosCatalunya","prestacionesCatalunya","contratoActual","indemnizacionModalidad","indemnizacionPlazo","indemnizacionResidencia","indemnizacionDiscapacidadVIH","indemnizacionEdadHijo","indemnizacionConvivencia","pensionReconocida","pensionImpagada","pensionEjecucion","pensionResidencia","pensionIngresos","alquilerIRPFIngresos","alquilerMenorDiscapacidad","residenciaCatalunya","municipioBarcelona","empleoSituacion","demandaEmpleo","familia","alquiler","ingresosPersonales","unidadFamiliar","ccaa","provincia","municipio"];
-try{A=JSON.parse(LS.get("ans_subvenly")||"{}")||{}}catch(e){A={}}
-if(A.situacionPersonal==="violencia"){SENSITIVE_KEYS.forEach(function(k){delete A[k]});}
-function save(){var safe=Object.assign({},A);if(A.situacionPersonal==="violencia"){SENSITIVE_KEYS.forEach(function(k){delete safe[k]});}LS.set("ans_subvenly",JSON.stringify(safe))}
+var A={},VISTOS_FUENTES={},tipo="Todas",est="Todas",busquedaAyuda="",ambitoAyuda="",organoAyuda="",compatAyuda="",categoriaAyuda="",VER_OTRAS_AYUDAS=false;
+var chatTokens=[];
+// Las respuestas del test solo viven en memoria durante la sesión. Se eliminan
+// los datos heredados de versiones anteriores sin mostrarlos ni reutilizarlos.
+try{localStorage.removeItem("ans_subvenly")}catch(e){}
+try{sessionStorage.removeItem("ans_subvenly")}catch(e){}
+function save(){}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function txt(tag,s){var e=el(tag);e.textContent=s;return e}
 function fmt(d){var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 var LBL={si:["Encaja","b-si"],mid:["Puede encajar","b-mid"],no:["No encaja","b-no"]};
-function seg(key,cb){var w=el("div","seg");
+function seg(key,cb){var w=el("div","seg");w.setAttribute("role","group");w.setAttribute("aria-label",QUESTIONS[key]||key);
   [["si","Sí"],["no","No"],["nose","No sé"]].forEach(function(o){var b=el("button","",o[1]);
     b.type="button";b.setAttribute("aria-pressed",A[key]===o[0]);
     b.onclick=function(){A[key]=o[0];save();cb()};w.appendChild(b)});return w}
-var CCAA=[["Andalucía","andalucia"],["Aragón","aragon"],["Asturias","asturias"],["Illes Balears","balear"],["Canarias","canarias"],["Cantabria","cantabria"],["Castilla y León","castilla y leon"],["Castilla-La Mancha","castilla-la mancha|castilla la mancha"],["Cataluña","cataluna|catalunya"],["Comunitat Valenciana","valencia"],["Extremadura","extremadura"],["Galicia","galicia"],["Comunidad de Madrid","madrid"],["Región de Murcia","murcia"],["Navarra","navarra"],["País Vasco","pais vasco|euskadi"],["La Rioja","rioja"],["Ceuta","ceuta"],["Melilla","melilla"]];
+var CCAA=[["Andalucía","andalucia"],["Aragón","aragon"],["Asturias","asturias|principado de asturias"],["Illes Balears","illes balears|islas baleares"],["Canarias","canarias"],["Cantabria","cantabria"],["Castilla y León","castilla y leon"],["Castilla-La Mancha","castilla-la mancha|castilla la mancha"],["Cataluña","cataluna|catalunya"],["Comunitat Valenciana","comunitat valenciana|comunidad valenciana"],["Extremadura","extremadura"],["Galicia","galicia"],["Comunidad de Madrid","comunidad de madrid"],["Región de Murcia","region de murcia"],["Navarra","navarra|comunidad foral de navarra"],["País Vasco","pais vasco|euskadi"],["La Rioja","la rioja"],["Ceuta","ceuta|ciudad autonoma de ceuta"],["Melilla","melilla|ciudad autonoma de melilla"]];
 var NUTS={ES11:"Galicia",ES12:"Asturias",ES13:"Cantabria",ES21:"País Vasco",ES22:"Navarra",ES23:"La Rioja",ES24:"Aragón",ES30:"Comunidad de Madrid",ES41:"Castilla y León",ES42:"Castilla-La Mancha",ES43:"Extremadura",ES51:"Cataluña",ES52:"Comunitat Valenciana",ES53:"Illes Balears",ES61:"Andalucía",ES62:"Región de Murcia",ES63:"Ceuta",ES64:"Melilla",ES70:"Canarias"};
 var CATONLY=["amb","lleida","centre","ponent"];
 var IMPLICITO={sl:{nuevo:"no",tarifa:"no",jovenyo:"no",paro:"no",desempleado:"no"},aut:{sl:"no",sl24:"no"}};
@@ -309,8 +416,39 @@ function controlPregunta(k){
 }
 function opcionesPregunta(k){
   var opts={
-    situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad, dependencia o cuidados"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
+    tamanoEmpresa:[["micro","Microempresa"],["pequena","Pequeña empresa"],["mediana","Mediana empresa"],["grande","Gran empresa"]],
+    situacionPersonal:[["familia","Nacimiento, adopción o crianza"],["violencia","Violencia de género, sexual o machista; quiero conocer mis derechos"],["incapacidad","Estoy de baja o quiero comprobar una incapacidad temporal especial"],["pensiones","Viudedad, orfandad o protección por terrorismo"],["duelo","Duelo, fallecimiento o acompañamiento en eutanasia"],["empleo","Estoy trabajando y quiero revisar mis derechos laborales o salariales"],["desempleo","Estoy en paro o he agotado el paro"],["ingresos","Tengo ingresos bajos o dificultades económicas"],["retorno","He regresado del extranjero o quiero volver"],["extranjeria","Mi situación es de extranjería o residencia"],["vivienda","Vivienda, alquiler o suministros"],["discapacidad","Discapacidad o dependencia"],["cuidados","Cuido a una persona que necesita cuidados paliativos"],["estudios","Estudios, formación o juventud"],["otra","Otra situación personal"]],
     tipoViolencia:[["violencia_genero","Violencia de género por pareja o expareja"],["violencia_sexual","Violencia sexual"],["violencia_otra","Otra forma de violencia machista"],["nose","Prefiero no especificarlo / No lo sé"]],
+    bajaSituacion:[["baja_general","Baja médica ordinaria por enfermedad común o accidente"],["menstruacion","Menstruación incapacitante secundaria"],["interrupcion","Interrupción del embarazo"],["semana39","Gestación desde la semana 39"],["donacion","Donación de órganos o tejidos"],["menopausia","Patología limitante por trastorno menopáusico secundario"],["violencia","Lesiones por violencia de género de pareja o expareja"],["nose","No lo sé / Prefiero comprobarlo"]],
+    bajaCotizacion:[["si","Sí, cumplo la cotización exigida"],["no","No"],["no_aplica","No aplica a mi supuesto"],["nose","No lo sé"]],
+    bajaAlta:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    bajaFecha:[["si","Sí, comenzó el 01/12/2026 o después"],["no","No, comenzó antes"],["no_aplica","No aplica a mi supuesto"],["nose","No lo sé"]],
+    cumeCuidados:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    cumeEdad:[["menor18","Menor de 18 años"],["18_22_diagnostico","De 18 a 22 años; enfermedad diagnosticada antes de los 18"],["23_25_discapacidad","De 23 a 25 años; discapacidad ≥65 % reconocida antes de los 23"],["mas26_discapacidad_dependencia","Más de 26 años; discapacidad ≥65 % o dependencia grado III"],["no","No se cumple ninguno de estos supuestos"],["nose","No lo sé"]],
+    cumeTrabajo:[["si","Sí, trabajan ambas personas progenitoras o es una familia monoparental"],["no","No"],["nose","No lo sé"]],
+    cumeReduccion:[["si","Sí, al menos el 50 %"],["no","No"],["nose","No lo sé"]],
+    alimentosImpagados:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    alimentosBeneficiario:[["menor_espanol_ue","Menor español o nacional de la UE residente en España"],["menor_no_ue","Menor de fuera de la UE"],["adulto_discapacidad65","Hijo/a mayor de edad español con discapacidad ≥65 %"],["adulto_dependencia","Hijo/a mayor de edad español con dependencia reconocida"],["nose","No lo sé"]],
+    alimentosResidencia:[["si","Sí o no se aplica el requisito de dos años"],["no","No"],["nose","No lo sé"]],
+    alimentosRenta:[["si","Sí, no se supera el límite"],["no","No, se supera"],["nose","No lo sé; necesito calcularlo"]],
+    pensionesTipo:[["viudedad","Pensión de viudedad"],["orfandad","Pensión o prestación de orfandad"],["terrorismo","Indemnización o protección por terrorismo"],["nose","No lo sé"]],
+    viudedadSituacion:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    viudedadHijosComunes:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    viudedadConvivencia:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    viudedadFormalizacion:[["si","Sí o no se exige por existir hijos comunes"],["no","No"],["nose","No lo sé"]],
+    viudedadTransitoria:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    orfandadSituacion:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    orfandadEdad:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    terrorismoSituacion:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    familiaMonoparentalSupuesto:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    familiaNumerosaNuevoSupuesto:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    cuidadoPaliativo:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    empresaIT62:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    dueloSituacion:[["si","Sí"],["no","No"],["nose","No lo sé"]],
+    empleoDerecho:[["salario","Información salarial e igualdad retributiva"],["estabilidad","Solicitar un empleo o contrato más estable"],["varios_empleos","Compatibilidad de varios empleos"],["represalias","Protección frente a represalias por reclamar derechos"],["contrato","Información del contrato, periodo de prueba y horas complementarias"],["todo","Quiero revisar todos estos derechos"]],
+    empleoTransicionTipo:[["tiempo_parcial_a_completo","Aumentar jornada parcial o pasar entre jornada parcial y completa"],["temporal_a_indefinido","Pasar de temporal a indefinido (incluido fijo-discontinuo)"],["fijo_discontinuo_a_indefinido","Pasar de fijo-discontinuo a indefinido ordinario"],["otro_puesto_estable","Solicitar otro puesto más previsible o estable"],["nose","No lo sé"]],
+    empleoAntiguedad:[["si","Sí, al menos seis meses"],["no","No"],["no_aplica","No aplica a mi tipo de conversión"],["nose","No lo sé"]],
+    empresaTransparencia:[["si","Sí"],["no","No"],["nose","No lo sé"]],
     indemnizacionModalidad:[["dona","Soy una mujer víctima de violencia machista"],["fill_feminicidi","Soy hijo/a de una mujer fallecida por feminicidio"],["mare_vicaria","Soy una madre que ha perdido un hijo/a por violencia vicaria"],["nose","No lo sé / Prefiero no responder"]],
     indemnizacionPlazo:[["si","Sí, menos de cinco años"],["no","No, han pasado más de cinco años"],["nose","No lo sé; necesito comprobar la fecha"]],
     indemnizacionResidencia:[["si","Sí"],["no","No"],["nose","No lo sé / Prefiero comprobarlo"]],
@@ -380,8 +518,6 @@ function selectPregunta(k,opts){
 function chips(id,arr,get,set){var f=document.getElementById(id);f.innerHTML="";
   arr.forEach(function(t){var b=el("button","chip",t);b.type="button";b.setAttribute("aria-pressed",get()===t);
     b.onclick=function(){set(t);renderFilters();renderList()};f.appendChild(b)})}
-function alertLink(a,cls){var l=el("a","btn "+cls,"Avísame cuando abra");
-  l.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Avísame cuando abra: "+a.titulo)+"&body="+encodeURIComponent("Hola, me interesa: "+a.titulo+mailBody());return l}
 function mkCard(it,mode,answered){var a=it.a,e=it.e,s=estado(a),closed=s.k==="closed";
   var c=el("article","card"+(mode==="no"?" dim":"")+(closed?" closed":"")),t=el("div","top");
   var lt=el("div","","<h3></h3><div class='meta'></div>");lt.querySelector("h3").textContent=a.titulo;
@@ -389,7 +525,7 @@ function mkCard(it,mode,answered){var a=it.a,e=it.e,s=estado(a),closed=s.k==="cl
   var bg=el("div","badges");bg.appendChild(el("span","st st-"+s.k,s.t));
   if(answered)bg.appendChild(el("span","badge "+LBL[e.s][1],LBL[e.s][0]));
   t.appendChild(bg);c.appendChild(t);
-  c.appendChild(el("p","meta",(a.categoria?a.categoria+" · ":"")+"Plazo: "+a.plazo+" · <span class='amount'>"+a.importe+"</span>"));
+  var meta=el("p","meta");meta.appendChild(document.createTextNode((a.categoria?a.categoria+" · ":"")+"Plazo: "+(a.plazo||"No indicado")+" · "));var amount=txt("span",a.importe||"Importe no indicado");amount.className="amount";meta.appendChild(amount);c.appendChild(meta);
   c.appendChild(txt("p",a.resumen));
   if(a.aviso){var av=el("div","miss m");av.appendChild(txt("strong","Convocatoria pendiente de publicar"));av.appendChild(txt("span",a.aviso));c.appendChild(av)}
   var vg=VIG[String(a.id)];if(vg&&vg.estado==="cambio"){var vb=el("div","miss m");vb.appendChild(txt("strong","Posible cambio en la web oficial"));vb.appendChild(txt("span","Desde el "+fmt(vg.desde)+" la página oficial parece haber cambiado. Confirma importes y condiciones antes de decidir."));c.appendChild(vb)}
@@ -398,22 +534,25 @@ function mkCard(it,mode,answered){var a=it.a,e=it.e,s=estado(a),closed=s.k==="cl
   else{var ul=el("ul");a.requisitos.forEach(function(r){ul.appendChild(txt("li",r))});c.appendChild(ul)}
   var row=el("div","row"),b=el("button","btn"+(mode==="no"?" alt":""),mode==="no"?"Ver qué necesito":"Ver detalle y test");b.type="button";
   b.onclick=function(){openDlg(a,mode==="no"?"test":"resumen")};row.appendChild(b);
-  if(closed)row.appendChild(alertLink(a,"alt"));c.appendChild(row);return c}
+  c.appendChild(row);return c}
 function aplicaPerfil(a){
   if(!A.perfil)return true;
-  if(A.perfil==="particular")return a.perfil==="personal";
-  if(A.perfil==="empresa")return a.perfil!=="personal";
-  if(A.perfil==="autonomo")return a.perfil!=="personal";
+  var b=Array.isArray(a.beneficiarios)?a.beneficiarios:[];
+  if(A.perfil==="particular")return b.indexOf("particulares")>=0||b.indexOf("por_verificar")>=0||a.perfil==="personal";
+  if(A.perfil==="autonomo")return b.indexOf("autonomos")>=0||b.indexOf("por_verificar")>=0||a.perfil==="negocio";
+  if(A.perfil==="empresa")return b.some(function(x){return ["microempresas","pymes","grandes_empresas","empresas"].indexOf(x)>=0})||b.indexOf("por_verificar")>=0||a.perfil==="negocio";
   if(A.perfil==="ambos")return true;
   return true;
 }
-var cur=null,tab="resumen";
-function openDlg(a,t){cur=a;tab=t||"resumen";document.getElementById("dtitle").textContent=a.titulo;drawDlg();
-  var d=document.getElementById("dlg");if(!d.open)d.showModal()}
-function drawDlg(){var a=cur,tabs=document.getElementById("tabs"),pane=document.getElementById("pane"),s=estado(a);tabs.innerHTML="";pane.innerHTML="";
+var cur=null,tab="resumen",lastDialogTrigger=null;
+function openDlg(a,t){lastDialogTrigger=document.activeElement;cur=a;tab=t||"resumen";document.getElementById("dtitle").textContent=a.titulo;drawDlg();
+  var d=document.getElementById("dlg");if(!d.open){d.showModal();var active=document.getElementById("dlg-tab-"+tab);if(active)active.focus()}}
+function drawDlg(){var a=cur,tabs=document.getElementById("tabs"),pane=document.getElementById("pane"),s=estado(a);tabs.innerHTML="";pane.innerHTML="";pane.setAttribute("role","tabpanel");pane.setAttribute("tabindex","0");pane.setAttribute("aria-labelledby","dlg-tab-"+tab);
   [["resumen","Resumen"],["docs","Documentación"],["eval","Evaluación"],["test","¿Me encaja?"],["cambios","Cambios detectados"]].forEach(function(o){
-    var b=el("button","",o[1]);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",tab===o[0]);
-    b.onclick=function(){tab=o[0];drawDlg()};tabs.appendChild(b)});
+    var b=el("button","",o[1]);b.type="button";b.id="dlg-tab-"+o[0];b.setAttribute("role","tab");b.setAttribute("aria-controls","pane");b.setAttribute("aria-selected",tab===o[0]);b.tabIndex=tab===o[0]?0:-1;
+    b.onclick=function(){tab=o[0];drawDlg();var active=document.getElementById("dlg-tab-"+tab);if(active)active.focus()};
+    b.addEventListener("keydown",function(e){var current=Array.from(tabs.querySelectorAll('[role="tab"]')),index=current.indexOf(b),dest=null;if(e.key==="ArrowRight")dest=current[(index+1)%current.length];else if(e.key==="ArrowLeft")dest=current[(index-1+current.length)%current.length];else if(e.key==="Home")dest=current[0];else if(e.key==="End")dest=current[current.length-1];if(dest){e.preventDefault();dest.click()}});
+    tabs.appendChild(b)});
   function list(arr){var u=el("ul");arr.forEach(function(x){u.appendChild(txt("li",x))});return u}
   if(tab==="resumen"){
     var f=el("div","facts");[["Estado",s.t],["Órgano",a.organo],["Ámbito",a.ambito],["Plazo",a.plazo],["Importe",a.importe]].forEach(function(x){
@@ -424,13 +563,13 @@ function drawDlg(){var a=cur,tabs=document.getElementById("tabs"),pane=document.
     pane.appendChild(txt("h4","Para qué es"));pane.appendChild(txt("p",a.resumen));
     pane.appendChild(txt("h4","Requisitos"));pane.appendChild(list(a.requisitos));
     var r=el("div","row");
-    var LK=a.links||(a.link&&a.link!=="#"?[["Trámite oficial",a.link]]:[]);LK.forEach(function(x){var l=el("a","btn alt",x[0]);l.href=x[1];l.target="_blank";l.rel="noopener";r.appendChild(l)});
-    if(s.k==="closed")r.appendChild(alertLink(a,""));pane.appendChild(r)
+    var LK=a.links||(a.link&&a.link!=="#"?[["Trámite oficial",a.link]]:[]);LK.forEach(function(x){if(okUrl(x[1])){var l=txt("a",x[0]);l.className="btn alt";l.href=x[1];l.target="_blank";l.rel="noopener noreferrer";r.appendChild(l)}});
+    pane.appendChild(r)
   }else if(tab==="cambios"){
     pane.appendChild(txt("h4","Cambios detectados en la página oficial"));
     var vgCambios=VIG[String(a.id)];
     if(!vgCambios||!vgCambios.cambios||!vgCambios.cambios.length)pane.appendChild(txt("p","No hay cambios guardados para esta ficha. Esto no garantiza que las bases no hayan cambiado; comprueba el enlace oficial."));
-    else vgCambios.cambios.slice().reverse().forEach(function(ch){var box=el("div","miss m");box.appendChild(txt("strong",(ch.fecha||"Fecha no indicada")+" · "+(ch.tipo==="cambio_cifras_fechas_importes"?"Posibles fechas o importes":"Posible cambio de contenido o bases")));box.appendChild(txt("p","Antes: "+(ch.antes||"Sin captura anterior").slice(0,700)));box.appendChild(txt("p","Ahora: "+(ch.despues||"Sin captura nueva").slice(0,700)));pane.appendChild(box)});
+    else vgCambios.cambios.slice().reverse().forEach(function(ch){var box=el("div","miss m");box.appendChild(txt("strong",(ch.fecha||"Fecha no indicada")+" · "+(ch.tipo==="cambio_cifras_fechas_importes"?"Posibles fechas o importes":"Posible cambio de contenido o bases")));box.appendChild(txt("p","La vigilancia detectó una diferencia en la página oficial. Abre el enlace de la fuente y contrasta las bases, fechas e importes antes de actualizar la ficha."));pane.appendChild(box)});
     pane.appendChild(txt("p","La detección automática solo señala diferencias. Verifica las bases, fechas y requisitos en la fuente oficial antes de cambiar el estado de la ayuda."));
   }else if(tab==="docs"){pane.appendChild(txt("h4","Qué tendrás que presentar"));pane.appendChild(list(a.docs));
   }else if(tab==="eval"){pane.appendChild(txt("h4","Cómo se evalúa"));pane.appendChild(txt("p",a.eval));
@@ -447,11 +586,11 @@ function drawDlg(){var a=cur,tabs=document.getElementById("tabs"),pane=document.
     var r2=el("div","row"),c=el("button","btn","Pedir gestión de esta ayuda");c.type="button";
     var fx=el("div","gestion");fx.hidden=true;c.onclick=function(){fx.hidden=!fx.hidden};r2.appendChild(c);
     gestionForm(a,fx,m);
-    if(s.k==="closed")r2.appendChild(alertLink(a,"alt"));pane.appendChild(r2);pane.appendChild(fx)}
+    if(s.k!=="closed"){pane.appendChild(r2);pane.appendChild(fx)}}
 }
 function gestionForm(a,box,resumen){
   box.appendChild(txt("h4","Pedir gestión"));
-  box.appendChild(txt("p","Déjanos tu nombre y teléfono y te contestamos con el encaje de tu caso. No necesitas registrarte. Tu consulta se envía por correo a Subvenly y no se guarda en la web."));
+  box.appendChild(txt("p","Déjanos tu nombre y teléfono. Se abrirá tu aplicación de correo con el mensaje preparado para hola@subvenly.es; tendrás que revisarlo y enviarlo tú. No necesitas registrarte y los datos no se guardan en la web."));
   var f=el("form");
   function campo(label,tipo,name,req){var w=el("label","campo");w.style.display="block";w.style.margin="8px 0";w.appendChild(txt("span",label+(req?" *":" (opcional)")));var i=el("input");i.type=tipo;i.name=name;i.style.width="100%";i.style.display="block";if(req)i.required=true;w.appendChild(i);return w}
   f.appendChild(campo("Nombre","text","nombre",true));
@@ -462,19 +601,20 @@ function gestionForm(a,box,resumen){
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var d=new FormData(f);
-    var cuerpo="Nombre: "+d.get("nombre")+"\nTeléfono: "+d.get("telefono")+(d.get("correo")?"\nCorreo: "+d.get("correo"):"")+"\n\nAyuda: "+a.titulo+"\n\n"+(resumen||"")+mailBody();
-    location.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Gestión: "+a.titulo)+"&body="+encodeURIComponent(cuerpo);
+    var cuerpo="Nombre: "+d.get("nombre")+"\nTeléfono: "+d.get("telefono")+(d.get("correo")?"\nCorreo: "+d.get("correo"):"")+"\n\nAyuda: "+a.titulo+"\n\n"+(resumen||"");
+    location.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Gestión: "+a.titulo)+"&body="+encodeURIComponent(cuerpo);
   });
   box.appendChild(f);
 }
 document.getElementById("close").onclick=function(){document.getElementById("dlg").close()};
 document.getElementById("dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
+document.getElementById("dlg").addEventListener("close",function(){if(lastDialogTrigger&&lastDialogTrigger.isConnected)lastDialogTrigger.focus();lastDialogTrigger=null});
 document.getElementById("reset").onclick=function(){A={};tipo="Todas";est="Todas";busquedaAyuda="";ambitoAyuda="";organoAyuda="";compatAyuda="";categoriaAyuda="";save();renderProfile();renderFilters();refrescar()};
 var NOV_MAX=15,novQ="",novN1="Todas",novT="Todos";
 function nrm(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 function n1lab(v){var k=nrm(v);if(k.indexOf("union europea")>=0)return"Unión Europea";return k.indexOf("estad")===0||k.indexOf("estatal")>=0?"Estatal":k.indexOf("autonom")>=0?"Autonómica":k.indexOf("local")>=0?"Local":"Otros"}
 function tit(t){t=String(t||"").toLowerCase();return t.replace(/(^|[\s\-\/(])([a-zñáéíóúüç])/g,function(m,a,b){return a+b.toUpperCase()})}
-function ccaaDe(t){var k=nrm(t);for(var i=0;i<CCAA.length;i++){if(CCAA[i][1].split("|").some(function(p){return k.indexOf(p)>=0}))return CCAA[i][0]}return ""}
+function ccaaDe(t){var k=nrm(t).trim().replace(/\s+/g," ");for(var i=0;i<CCAA.length;i++){if(CCAA[i][1].split("|").some(function(p){return k===nrm(p).trim()}))return CCAA[i][0]}return ""}
 var novTodas=false,NOV_OCULTAS=0;
 function fuenteNov(n){
   var id=String(n&&n.id||"").toLowerCase(),link=String(n&&n.link||"").toLowerCase();
@@ -485,13 +625,20 @@ function fuenteNov(n){
   return "Fuente por identificar";
 }
 function estadoNov(n){
-  var e=String(n&&n.estadoConvocatoria||"").toLowerCase();
-  if(e==="por verificar"||e==="próxima"||e==="en plazo"||e==="cerrada"||e==="pendiente")return e;
+  var hoy=new Date().toISOString().slice(0,10),fin=String(n&&(n.plazo_fin||n.cierre)||"").slice(0,10);
+  if(fin&&fin<hoy)return "cerrada";
+  if(n&&n.cierreFechaHora){var limite=new Date(n.cierreFechaHora);if(!isNaN(limite.getTime())&&limite.getTime()<Date.now())return "cerrada"}
+  var e=nrm(n&&(n.estadoConvocatoria||n.estadoManual)||"");
+  if(/cerrad|fuera de plazo|plazo vencido|fin de plazo|agotamiento de credito/.test(e))return "cerrada";
+  if(e.indexOf("proxima")>=0)return "próxima";
+  if(e.indexOf("en plazo")>=0)return "en plazo";
+  if(e.indexOf("pendiente")>=0)return "pendiente";
   return "por verificar";
 }
 function novItems(){var q=nrm(novQ),hoy=new Date().toISOString().slice(0,10),pf=perfilNov();
   var arr=((NOV&&NOV.items)||[]).filter(function(n){
     if(n.plazo_fin&&n.plazo_fin<hoy)return false;
+    if(estadoNov(n)==="cerrada")return false;
     if(novN1!=="Todas"&&n1lab(n.n1)!==novN1)return false;
     if(novT!=="Todos"&&(n.n2||"")!==novT)return false;
     return !q||nrm([n.titulo,n.organo,n.n2,n.n3,n.beneficiarios].join(" ")).indexOf(q)>=0});
@@ -538,13 +685,13 @@ function renderNovedades(){var c=document.getElementById("nov-list");c.innerHTML
     if(d.length)card.appendChild(txt("p",d.join(" · "))).className="meta";
     if(n.beneficiarios)card.appendChild(txt("p","Para: "+n.beneficiarios));
     if(n.finalidad)card.appendChild(txt("p",n.finalidad.length>220?n.finalidad.slice(0,217)+"…":n.finalidad));
-    var r=el("div","row"),a=el("a","btn alt","Ver convocatoria oficial");a.href=n.sede||n.link;a.target="_blank";a.rel="noopener";r.appendChild(a);
-    var q=el("a","btn alt","Que me ayuden a revisarla");q.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Revisar convocatoria: "+n.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta convocatoria: "+n.link+mailBody());r.appendChild(q);
+    var r=el("div","row"),urlNov=n.sede||n.link;if(okUrl(urlNov)){var a=el("a","btn alt","Ver convocatoria oficial");a.href=urlNov;a.target="_blank";a.rel="noopener noreferrer";r.appendChild(a)}
+    var q=el("a","btn alt","Que me ayuden a revisarla");q.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Revisar convocatoria: "+n.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta convocatoria: "+n.link);r.appendChild(q);
     card.appendChild(r);g.appendChild(card)});c.appendChild(g);
   if(all.length>NOV_MAX){var m=el("div","row"),b=el("button","btn alt","Ver más novedades");b.type="button";b.onclick=function(){NOV_MAX+=15;renderNovedades()};m.appendChild(b);c.appendChild(m)}}
 var CPV={"03":"Agricultura y pesca","09":"Energía","15":"Alimentación","18":"Ropa y calzado","22":"Impresos y papel","30":"Equipos informáticos y de oficina","31":"Material eléctrico","32":"Equipos de telecomunicaciones","33":"Material médico","34":"Vehículos y transporte","35":"Seguridad y defensa","37":"Deporte, música y juegos","38":"Instrumentos de laboratorio","39":"Mobiliario y electrodomésticos","42":"Maquinaria industrial","44":"Materiales de construcción","45":"Obras de construcción","48":"Software","50":"Reparación y mantenimiento","51":"Instalación","55":"Hostelería y restauración","60":"Transporte","63":"Servicios auxiliares del transporte","64":"Correos y telecomunicaciones","65":"Suministros públicos","66":"Servicios financieros y seguros","70":"Servicios inmobiliarios","71":"Arquitectura e ingeniería","72":"Servicios informáticos","73":"Investigación y desarrollo","75":"Administración pública","77":"Agricultura y jardinería","79":"Servicios a empresas (consultoría, publicidad, formación…)","80":"Educación y formación","85":"Sanidad y servicios sociales","90":"Limpieza, residuos y medio ambiente","92":"Cultura, ocio y deporte","98":"Otros servicios"};
 var licQ="",licT="",licTipo="",licSec="",licMax=0,licMia=false,LIC_MAX=15;
-function okUrl(u){return /^https?:\/\//i.test(u||"")}
+function okUrl(u){try{var x=new URL(String(u||""));return (x.protocol==="https:"||x.protocol==="http:")&&!!x.hostname}catch(e){return false}}
 function opciones(sel,pares){pares.forEach(function(p){sel.appendChild(new Option(p[1],p[0]))})}
 function buildLicTop(){var c=document.getElementById("lic-top");c.innerHTML="";var it=(LIC&&LIC.items)||[];if(!it.length)return;
   c.appendChild(el("h2","gh","Licitaciones abiertas <small>· en plazo de presentar oferta, sin revisar</small>"));
@@ -581,7 +728,7 @@ function renderLic(){var c=document.getElementById("lic-list");c.innerHTML="";if
     var sc=l.cpv&&CPV[l.cpv.slice(0,2)];if(sc)f.push("Sector: "+sc);
     if(f.length)card.appendChild(txt("p",f.join(" · "))).className="meta";
     var r=el("div","row");if(okUrl(l.link)){var a=el("a","btn alt","Ver licitación");a.href=l.link;a.target="_blank";a.rel="noopener";r.appendChild(a)}
-    var q=el("a","btn alt","Que me ayuden a prepararla");q.href="mailto:hola@subvenly.com?subject="+encodeURIComponent("Licitación: "+l.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta licitación: "+(l.link||l.id)+mailBody());r.appendChild(q);
+    var q=el("a","btn alt","Que me ayuden a prepararla");q.href="mailto:hola@subvenly.es?subject="+encodeURIComponent("Licitación: "+l.titulo.slice(0,80))+"&body="+encodeURIComponent("Hola, me interesa esta licitación: "+(l.link||l.id));r.appendChild(q);
     card.appendChild(r);g.appendChild(card)});c.appendChild(g);
   if(all.length>LIC_MAX){var mm=el("div","row"),b=el("button","btn alt","Ver más licitaciones ("+(all.length-LIC_MAX)+")");b.type="button";b.onclick=function(){LIC_MAX+=15;renderLic()};mm.appendChild(b);c.appendChild(mm)}}
 function cargar(u,def){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u);return r.json()}).catch(function(){return def})}
@@ -593,6 +740,7 @@ var VF={},FUENTES=[],FUENTESDOC={};
 Object.assign(QUESTIONS,{
  perfil:"¿Para quién buscas ayudas?",
  forma:"¿Qué forma jurídica tiene o tendrá el negocio?",
+  tamanoEmpresa:"¿Qué tamaño tiene tu empresa según su plantilla?",
  familia:"¿Buscas ayudas relacionadas con nacimiento, adopción o hijos a cargo?",
  nacimientoFecha:"¿En qué fecha nació el menor o se dictó la resolución de adopción/acogimiento? Si estás embarazada, déjalo sin responder.",
  menores:"¿Cuántos menores tienes a cargo?",
@@ -623,24 +771,76 @@ Object.assign(QUESTIONS,{
  transporte:"¿Tu actividad pertenece al transporte o a un sector con ayudas específicas por carburante?",
  municipioBarcelona:"¿Resides en Barcelona ciudad?",
  municipioMadrid:"¿Resides en Madrid ciudad?",
+  municipioMadrid5:"¿Has estado empadronado/a en el municipio de Madrid durante los cinco años ininterrumpidos inmediatamente anteriores al nacimiento o adopción?",
+  nacimientoAlta:"Al inicio del descanso, ¿estarás trabajando o en una situación asimilada al alta a efectos de esta prestación (por ejemplo, cobrando el paro contributivo)?",
+  nacimientoSubsidio:"¿Cobras únicamente un subsidio asistencial del SEPE, y no la prestación contributiva por desempleo?",
+  nacimientoCotizacionMinima:"¿Cumples la cotización mínima según tu edad? (21-25 años: 90 días en los últimos 7 años o 180 en total; 26 o más: 180 días en los últimos 7 años o 360 en total). Si tienes menos de 21 años no se exige mínimo.",
+  nacimientoRequisitos:"Comprobación de situación de alta/asimilada y cotización mínima según la edad",
  direccionIgual:"¿La dirección fiscal y la del negocio/actividad es la misma?",
  ccaaResidencia:"Comunidad autónoma de residencia:",
  provinciaResidencia:"Provincia de residencia:",
  municipioResidencia:"Municipio de residencia:"
 });
-Object.assign(DEP,{nacimientoFecha:"familia",menores:"familia",contratoAlquiler:"alquiler",empadronamiento:"alquiler",familiaMonoparental:"familia",familiaNumerosa:"familia"});
+Object.assign(DEP,{nacimientoFecha:"familia",menores:"familia",contratoAlquiler:"alquiler",empadronamiento:"alquiler",familiaMonoparental:"familia",familiaNumerosa:"familia",municipioMadrid5:"municipioMadrid",nacimientoSubsidio:"nacimientoAlta",nacimientoCotizacionMinima:"nacimientoSubsidio",cumeEdad:"cumeCuidados",cumeTrabajo:"cumeCuidados",cumeReduccion:"cumeCuidados",alimentosBeneficiario:"alimentosImpagados",alimentosResidencia:"alimentosImpagados",alimentosRenta:"alimentosImpagados"});
 delete DEP.familiaMonoparental;delete DEP.familiaNumerosa;
 Object.assign(FALTA,{
  ccaa:"residir o desarrollar la actividad en la comunidad autónoma indicada",municipioBarcelona:"residir en Barcelona ciudad si la convocatoria lo exige",municipioMadrid:"residir en Madrid ciudad si la convocatoria lo exige",
- familia:"tener una situación familiar contemplada en las bases",nacimientoFecha:"cumplir el plazo correspondiente a la fecha del nacimiento/adopción",menores:"tener menores a cargo según las condiciones",alquiler:"tener gastos de alquiler subvencionables",edad:"cumplir el tramo de edad de la convocatoria",unidad:"cumplir los requisitos de la unidad de convivencia",ingresos:"cumplir los límites de ingresos",contratoAlquiler:"disponer del contrato exigido",empadronamiento:"cumplir el requisito de empadronamiento si lo exige la convocatoria",residenciaLegal:"cumplir los requisitos de residencia",familiaMonoparental:"tener reconocida la condición si se solicita ese supuesto",familiaNumerosa:"tener reconocida la condición si se solicita ese supuesto",social:"cumplir los requisitos de la prestación concreta",fiscal:"cumplir los requisitos fiscales del beneficio concreto",emergencias:"estar dentro del ámbito territorial y acreditar los daños personales o en la vivienda",emergenciasActividad:"estar dentro del ámbito territorial y acreditar los daños sufridos por el negocio o centro de actividad",transporte:"pertenecer al sector y cumplir las condiciones de la medida de combustible"
+ familia:"tener una situación familiar contemplada en las bases",nacimientoFecha:"cumplir el plazo correspondiente a la fecha del nacimiento/adopción",nacimientoRequisitos:"confirmar la situación de alta o asimilada y la cotización mínima según edad; si falta cotización, revisar el subsidio especial no contributivo",menores:"tener menores a cargo según las condiciones",alquiler:"tener gastos de alquiler subvencionables",edad:"cumplir el tramo de edad de la convocatoria",unidad:"cumplir los requisitos de la unidad de convivencia",ingresos:"cumplir los límites de ingresos",contratoAlquiler:"disponer del contrato exigido",empadronamiento:"cumplir el requisito de empadronamiento si lo exige la convocatoria",residenciaLegal:"cumplir los requisitos de residencia",familiaMonoparental:"tener reconocida la condición si se solicita ese supuesto",familiaNumerosa:"tener reconocida la condición si se solicita ese supuesto",social:"cumplir los requisitos de la prestación concreta",fiscal:"cumplir los requisitos fiscales del beneficio concreto",emergencias:"estar dentro del ámbito territorial y acreditar los daños personales o en la vivienda",emergenciasActividad:"estar dentro del ámbito territorial y acreditar los daños sufridos por el negocio o centro de actividad",transporte:"pertenecer al sector y cumplir las condiciones de la medida de combustible",
+ bajaAlta:"estar en alta o situación asimilada en el régimen que cubre la incapacidad temporal",
+ bajaFecha:"que el proceso se iniciara desde 01/12/2026 cuando la norma exige esa fecha; para los supuestos especiales anteriores, no aplica",
+ bajaCotizacion:"cumplir la cotización mínima para la situación especial de gestación desde la semana 39; en los demás supuestos, no aplica",
+ bajaSituacion:"que el proceso corresponda a una situación especial legal",
+ cumeCuidados:"acreditar cuidado directo, continuo y permanente de menor con cáncer u otra enfermedad grave",
+ cumeEdad:"cumplir el tramo de edad y, en su caso, diagnóstico previo y discapacidad/dependencia exigidos",
+ cumeTrabajo:"que ambas personas progenitoras trabajen o exista una única persona progenitora, con las excepciones legales",
+ cumeReduccion:"reducir la jornada al menos un 50 %",
+ alimentosImpagados:"tener alimentos judicialmente reconocidos e impagados",
+ alimentosBeneficiario:"pertenecer a una categoría de beneficiarios del Fondo estatal",
+ alimentosResidencia:"cumplir la residencia legal exigida si el menor es de fuera de la UE",
+ alimentosRenta:"no superar el límite de ingresos calculado con el SMI y el coeficiente por hijos menores",
+ pensionesTipo:"estar consultando el régimen de pensión correspondiente",
+ viudedadSituacion:"ser cónyuge o pareja de hecho de la persona fallecida y reunir los requisitos generales",
+ viudedadHijosComunes:"acreditar si existen hijos comunes",
+ viudedadConvivencia:"acreditar la convivencia legalmente exigida",
+ viudedadFormalizacion:"cumplir la formalización exigida cuando no hay hijos comunes",
+ viudedadTransitoria:"cumplir la fecha de fallecimiento y el plazo de la vía transitoria",
+ orfandadSituacion:"que el fallecimiento se deba a violencia contra la mujer o violencia sexual en los términos legales",
+ orfandadEdad:"cumplir el requisito de edad o incapacidad aplicable",
+ terrorismoSituacion:"encajar en los supuestos de falta de sentencia firme o indemnización y respetar los plazos",
+ familiaMonoparentalSupuesto:"encajar en la definición estatal de familia monoparental",
+ familiaNumerosaNuevoSupuesto:"encajar en uno de los supuestos ampliados de familia numerosa desde 2027",
+ cuidadoPaliativo:"necesitar cuidar a una persona que requiere cuidados paliativos en los términos legales",
+ empresaIT62:"tener personal de 62 años o más en situación de incapacidad temporal",
+ dueloSituacion:"tener un supuesto de permiso por duelo o acompañamiento en ayuda para morir",
+ empleoDerecho:"estar consultando el derecho laboral correspondiente",
+ empleoTransicionTipo:"solicitar una conversión o vacante comprendida en el artículo 21 bis ET",
+ empleoAntiguedad:"acreditar seis meses cuando se trate de otro puesto más estable no incluido en las conversiones específicas",
+ empresaTransparencia:"tener personal contratado y obligaciones de registro e información salarial"
 });
 Object.assign(FALTA,{euskadiNatalidadRequisitos:"tener un hijo de 0 a 4 años, o de 4 a 7 años si es tercero/sucesivo o pertenece a familia monoparental oficial",andaluciaNatalidadRequisitos:"tener parto múltiple o nacimiento del tercer hijo/sucesivo con otro hijo menor de 3 años y cumplir límites de renta",catalunyaResidencia5:"acreditar 5 años de residencia legal en Cataluña, incluidos 2 inmediatamente anteriores",catalunyaRenta:"no superar el límite de renta de la unidad familiar aplicable en 2026",madridNatalidadRequisitos:"cumplir simultáneamente edad máxima, residencia de 5 años en los últimos 10, renta y supuesto de embarazo/nacimiento/adopción",galiciaBenvidaRequisitos:"residir en Galicia, cumplir el supuesto de gestación/nacimiento/adopción de 2026 y los límites de renta",asturiasNatalidadRequisitos:"cumplir periodo de nacimiento/adopción, 12 meses de residencia e ingresos máximos de la convocatoria",maternidadRequisitos:"tener un hijo menor de 3 años y cumplir una de las vías de alta/cotización o prestación por desempleo previstas por la AEAT",familiaNumerosaRequisitos:"tener título oficial en vigor y cumplir los requisitos fiscales y de cotización, desempleo o pensión",perfilFiscalEligible:"estar buscando ayudas como persona particular, autónoma o en ambas situaciones",familiaCategoriaElegible:"tener título oficial de familia numerosa en vigor con categoría general o especial"});
 FALTA.bases="comprobar las bases oficiales completas, los requisitos que faltan y el estado vigente de la convocatoria";
 function valorAid(k,a){
  if(a.perfil==="personal"&&["particular","autonomo","ambos"].indexOf(A.perfil)>=0){
-  // Si la persona ha elegido otra ruta, no se dejan ayudas de familia o alquiler como "por confirmar".
+  // Requisitos derivados de la situación de incapacidad temporal.
+   if(k==="bajaFecha"){
+    if(["baja_general","menopausia","violencia"].indexOf(A.bajaSituacion)>=0)return A.bajaFecha;
+    return "no_aplica";
+   }
+   if(k==="bajaCotizacion"){
+    if(A.bajaSituacion==="semana39")return A.bajaCotizacion;
+    return "no_aplica";
+   }
+   // Si la persona ha elegido otra ruta, no se dejan ayudas de familia o alquiler como "por confirmar".
   if(k==="familia"&&A.situacionPersonal!=="familia"&&A.situacionPersonal!=="violencia")return "no";
   if(k==="perfilFiscalEligible")return ["particular","autonomo","ambos"].indexOf(A.perfil)>=0?"si":"no";
+  if(k==="residenciaLegal"&&A.nacionalidad==="espanola")return "no_aplica";
+  if(k==="municipioMadrid5")return A.municipioMadrid5;
+  if(k==="nacimientoRequisitos"){
+   if(A.nacimientoAlta==="no"||A.nacimientoSubsidio==="si")return "no";
+   if(A.nacimientoAlta!=="si"||A.nacimientoSubsidio!=="no")return undefined;
+   if(Number(A.edad)<21)return "si";
+   return A.nacimientoCotizacionMinima==="si"?"si":undefined;
+  }
   if(k==="catalunyaResidencia5")return A.catalunyaResidencia5;
   if(k==="catalunyaRenta")return A.catalunyaRenta;
   if(k==="madridNatalidadRequisitos")return A.madridNatalidadEdad==="no"||A.madridNatalidadResidencia==="no"||A.madridNatalidadRenta==="no"||A.madridHijoMenor24==="no"?"no":[A.madridNatalidadEdad,A.madridNatalidadResidencia,A.madridNatalidadRenta,A.madridHijoMenor24].every(v=>v==="si")?"si":undefined;
@@ -661,9 +861,9 @@ function valorAid(k,a){
    return undefined;
   }
   if(k==="alquiler"&&A.situacionPersonal!=="vivienda"&&A.situacionPersonal!=="violencia")return "no";
-  if(["autonomo","ambos"].indexOf(A.perfil)>=0){
-   var ccaaRes=A.direccionIgual==="si"?A.ccaa:A.ccaaResidencia;
-   var municipioRes=A.direccionIgual==="si"?A.municipio:A.municipioResidencia;
+  if(["particular","autonomo","ambos"].indexOf(A.perfil)>=0){
+   var ccaaRes=A.perfil==="particular"?A.ccaa:(A.direccionIgual==="si"?A.ccaa:A.ccaaResidencia);
+   var municipioRes=A.perfil==="particular"?A.municipio:(A.direccionIgual==="si"?A.municipio:A.municipioResidencia);
    if(k==="ccaa")return ccaaRes;
    if(k==="municipioBarcelona")return municipioRes?nrm(municipioRes)==="barcelona"?"si":"no":undefined;
    if(k==="municipioMadrid")return municipioRes?(ccaaRes==="Comunidad de Madrid"&&nrm(municipioRes)==="madrid"?"si":"no"):undefined;
@@ -671,7 +871,7 @@ function valorAid(k,a){
  }
  return eff(k);
 }
-function evalAid(a){var bad=[],unk=[];var reqs=a.reqs||{};Object.keys(reqs).forEach(function(k){var v=valorAid(k,a),esperado=reqs[k];if(v===undefined||v===null||v===""||v==="nose"){unk.push(k);return}if(esperado&&typeof esperado==="object"&&!Array.isArray(esperado)){if(Array.isArray(esperado.oneOf)&&esperado.oneOf.indexOf(v)<0){bad.push(k);return}if(esperado.min!==undefined||esperado.max!==undefined){var n=Number(v);if(!Number.isFinite(n)){unk.push(k);return}if((esperado.min!==undefined&&n<esperado.min)||(esperado.max!==undefined&&n>esperado.max))bad.push(k);return}unk.push(k);return}if(v!==esperado)bad.push(k)});if(!Object.keys(reqs).length)unk.push("bases");if(a.pend||a.estadoManual||a.verificacionPendiente)unk.push("bases");unk=Array.from(new Set(unk));return{s:bad.length?"no":unk.length?"mid":"si",bad:bad,unk:unk}}
+function evalAid(a){if(estado(a).k==="closed")return{s:"no",bad:["convocatoria_cerrada"],unk:[]};var bad=[],unk=[];var beneficiarios=Array.isArray(a.beneficiarios)?a.beneficiarios:[];if(!beneficiarios.length||beneficiarios.indexOf("por_verificar")>=0)unk.push("beneficiarios");var reqs=a.reqs||{};Object.keys(reqs).forEach(function(k){var v=valorAid(k,a),esperado=reqs[k];if(v===undefined||v===null||v===""||v==="nose"){unk.push(k);return}if(esperado&&typeof esperado==="object"&&!Array.isArray(esperado)){if(Array.isArray(esperado.oneOf)){if(esperado.oneOf.indexOf(v)<0)bad.push(k);return}if(esperado.min!==undefined||esperado.max!==undefined){var n=Number(v);if(!Number.isFinite(n)){unk.push(k);return}if((esperado.min!==undefined&&n<esperado.min)||(esperado.max!==undefined&&n>esperado.max))bad.push(k);return}unk.push(k);return}if(v!==esperado)bad.push(k)});if(!Object.keys(reqs).length)unk.push("bases");if(a.pend||a.estadoManual||a.verificacionPendiente)unk.push("bases");unk=Array.from(new Set(unk));return{s:bad.length?"no":unk.length?"mid":"si",bad:bad,unk:unk}}
 function camino(){
  if(!A.perfil)return "";
  if(A.perfil==="particular")return "particular";
@@ -684,12 +884,19 @@ function anadirRutaPersonal(l){
  l=l.concat(["#Tu situación personal","situacionPersonal","#Preferencias personales","social","fiscal","emergencias"]);
  if(A.situacionPersonal==="familia"){
   l=l.concat(["#Nacimiento, adopción y crianza","familia","familiaEvento"]);
-  if(A.familia==="si"&&A.familiaEvento){
+  if(A.familia==="si"&&A.familiaEvento==="titulo_familiar")l=l.concat(["#Nuevos títulos familiares desde 2027","familiaMonoparentalSupuesto","familiaNumerosaNuevoSupuesto"]);
+  if(A.familia==="si"&&["primer_hijo","otro_hijo","crianza"].indexOf(A.familiaEvento)>=0){
+   l=l.concat(["#Cuidados y alimentos reconocidos judicialmente","cumeCuidados","alimentosImpagados"]);
+   if(A.cumeCuidados==="si")l=l.concat(["#Prestación por cuidado de menor con enfermedad grave","cumeEdad","cumeTrabajo","cumeReduccion"]);
+   if(A.alimentosImpagados==="si")l=l.concat(["#Fondo estatal de garantía de alimentos","alimentosBeneficiario","alimentosResidencia","alimentosRenta"]);
+  }
+  if(A.familia==="si"&&["primer_hijo","otro_hijo","embarazo","crianza"].indexOf(A.familiaEvento)>=0){
    if(["primer_hijo","otro_hijo"].indexOf(A.familiaEvento)>=0)l.push("nacimientoFecha");
+   l=l.concat(["#Situación laboral para nacimiento y cuidado de menor","nacimientoAlta","nacimientoSubsidio"]);
    if(["otro_hijo","crianza"].indexOf(A.familiaEvento)>=0)l.push("menores");
-   l=l.concat(["#Composición familiar y títulos","familiaComposicion","hijosTotal","hijosEdad","hijosDependencia","hijosDiscapacidad","progenitorDiscapacidad","partoMultiple","familiaNumerosa","familiaCategoria","familiaMonoparental","edad","unidad","ingresos","ingresosPorMiembro","menores14SinDni","tsiMenor","nacionalidad","residenciaLegal","unidadFamiliar"]);
+   l=l.concat(["#Composición familiar y títulos","familiaComposicion","hijosTotal","hijosEdad","hijosDependencia","hijosDiscapacidad","progenitorDiscapacidad","partoMultiple","familiaNumerosa","familiaCategoria","familiaMonoparental","edad","unidad","ingresos","ingresosPorMiembro","menores14SinDni","tsiMenor","nacionalidad","residenciaLegal","unidadFamiliar"]);if(A.nacimientoAlta==="si"&&A.nacimientoSubsidio==="no"&&Number(A.edad)>=21)l.push("nacimientoCotizacionMinima");
    if(A.ccaa==="Cataluña")l=l.concat(["#Ayuda autonómica por nacimiento (Cataluña)","catalunyaResidencia5","catalunyaRenta"]);
-   if(A.ccaa==="Comunidad de Madrid")l=l.concat(["#Ayuda autonómica por gestación, nacimiento o adopción (Madrid)","madridNatalidadEdad","madridHijoMenor24","madridNatalidadResidencia","madridNatalidadRenta"]);
+   if(A.ccaa==="Comunidad de Madrid")l=l.concat(["#Ayuda autonómica por gestación, nacimiento o adopción (Madrid)","madridNatalidadEdad","madridHijoMenor24","madridNatalidadResidencia","madridNatalidadRenta","#Ayuda municipal por nacimiento o adopción (Madrid)","municipioMadrid","municipioMadrid5"]);
    if(A.ccaa==="Galicia")l=l.concat(["#Tarjeta Benvida (Galicia)","embarazoSemana","galiciaRenta","galiciaMunicipio"]);
    if(A.ccaa==="Asturias")l=l.concat(["#Ayuda autonómica por nacimiento o adopción (Asturias)","asturiasResidencia","asturiasRenta","asturiasMunicipio"]);
    if(A.ccaa==="País Vasco")l=l.concat(["#Ayudas mensuales a familias (País Vasco)","euskadiEdadMenor"]);
@@ -698,7 +905,8 @@ function anadirRutaPersonal(l){
   }
  }
  if(A.situacionPersonal==="violencia"){
-  l=l.concat(["#Violencia y derechos (respuestas opcionales)","tipoViolencia","acreditacionViolencia"]);
+  l=l.concat(["#Violencia y derechos (respuestas opcionales)","tipoViolencia","acreditacionViolencia","#Fondo estatal de garantía de alimentos","alimentosImpagados"]);
+  if(A.alimentosImpagados==="si")l=l.concat(["#Requisitos del Fondo estatal","alimentosBeneficiario","alimentosResidencia","alimentosRenta"]);
   if(A.tipoViolencia==="violencia_genero")l=l.concat(["#Ayudas económicas: comprueba cada régimen por separado","dificultadEmpleo","ingresosArt27","ingresosCatalunya","prestacionesCatalunya"]);
   if(A.ccaa==="Cataluña")l=l.concat(["#Indemnización catalana: modalidad y requisitos específicos","indemnizacionModalidad","indemnizacionPlazo","indemnizacionResidencia"]);
   if(A.ccaa==="Cataluña"&&A.indemnizacionModalidad==="dona")l.push("indemnizacionDiscapacidadVIH");
@@ -728,11 +936,49 @@ function anadirRutaPersonal(l){
   if(A.alquiler==="si")l=l.concat(["contratoAlquiler","empadronamiento"]);
   l=l.concat(["edad","ingresosPersonales","unidadFamiliar","tramitar"]);
  }
- if(A.situacionPersonal==="discapacidad")l=l.concat(["#Cuidados y apoyos","nacionalidad","residenciaLegal","edad","ingresosPersonales","unidadFamiliar","tramitar"]);
+ if(A.situacionPersonal==="discapacidad")l=l.concat(["#Cuidados y apoyos","nacionalidad","residenciaLegal","edad","ingresosPersonales","unidadFamiliar","cuidadoPaliativo","tramitar"]);
+ if(A.situacionPersonal==="cuidados")l=l.concat(["#Cuidados paliativos","cuidadoPaliativo","tramitar"]);
+ if(A.situacionPersonal==="incapacidad"){
+  l=l.concat(["#Incapacidad temporal especial","bajaSituacion"]);
+  if(A.bajaSituacion&&A.bajaSituacion!=="nose"){
+   l.push("bajaAlta");
+   if(["baja_general","menopausia","violencia"].indexOf(A.bajaSituacion)>=0)l.push("bajaFecha");
+   if(A.bajaSituacion==="semana39")l.push("bajaCotizacion");
+  }
+  l.push("tramitar");
+ }
+ if(A.situacionPersonal==="duelo")l=l.concat(["#Permiso por duelo y acompañamiento","dueloSituacion","tramitar"]);
+ if(A.situacionPersonal==="empleo"){
+  l=l.concat(["#Derechos laborales y salariales","empleoDerecho"]);
+  if(A.empleoDerecho==="estabilidad"||A.empleoDerecho==="todo")l=l.concat(["empleoTransicionTipo","empleoAntiguedad"]);
+  l.push("tramitar");
+ }
+ if(A.situacionPersonal==="pensiones"){
+  l=l.concat(["#Pensiones y protección por supervivencia","pensionesTipo"]);
+  if(A.pensionesTipo==="viudedad")l=l.concat(["viudedadSituacion","viudedadHijosComunes","viudedadConvivencia","viudedadFormalizacion","viudedadTransitoria"]);
+  if(A.pensionesTipo==="orfandad")l=l.concat(["orfandadSituacion","orfandadEdad"]);
+  if(A.pensionesTipo==="terrorismo")l.push("terrorismoSituacion");
+  l.push("tramitar");
+ }
  if(A.situacionPersonal==="estudios")l=l.concat(["#Estudios y juventud","nacionalidad","residenciaLegal","edad","ingresosPersonales","tramitar"]);
  if(A.situacionPersonal==="otra")l=l.concat(["#Tu situación","nacionalidad","residenciaLegal","ingresosPersonales","unidadFamiliar","tramitar"]);
  return l;
 }
+function requisitoEnCatalogo(k,grupo){
+ var empresariales=["microempresas","pymes","grandes_empresas","empresas"];
+ var entidades=empresariales.concat(["entidades_sin_animo_de_lucro","sociedades_civiles","comunidades_bienes","agrupaciones","sector_publico"]);
+ return AIDS.some(function(a){
+  if(!a||!a.reqs||!Object.prototype.hasOwnProperty.call(a.reqs,k))return false;
+  var b=Array.isArray(a.beneficiarios)?a.beneficiarios:[];
+  if(!b.length||b.indexOf("por_verificar")>=0)return true;
+  if(grupo==="aut")return b.indexOf("autonomos")>=0;
+  if(grupo==="sl")return b.some(function(x){return empresariales.indexOf(x)>=0});
+  if(grupo==="empresaotra")return b.some(function(x){return entidades.indexOf(x)>=0});
+  if(grupo==="nuevo"||grupo==="actividad")return b.some(function(x){return ["autonomos"].concat(entidades).indexOf(x)>=0});
+  return true;
+ });
+}
+function preguntasActivas(keys,grupo){return keys.filter(function(k){return requisitoEnCatalogo(k,grupo)})}
 function secuencia(){
  var c=camino(),l=["#Sobre ti","perfil"];
  if(!A.perfil)return l;
@@ -743,12 +989,13 @@ function secuencia(){
  }
  if(A.perfil==="empresa"){l.push("forma");if(!c)return l}
  else {l.push("alta");if(A.alta==="no"||A.alta==="nose"){l.push("sl");if(A.sl==="no"||A.sl==="nose")l.push("proyecto")}if(!c&&["autonomo","ambos"].indexOf(A.perfil)<0)return l}
- if(c==="aut")l=l.concat(["#Tu situación como autónomo","nuevo","jovenyo","paro","desempleado","tarifa","hacienda"]);
- if(c==="sl")l=l.concat(["#Tu sociedad","sl24","hacienda"]);
- if(c==="empresaotra")l=l.concat(["#Tu empresa o entidad","hacienda"]);
- if(c==="nuevo"&&A.perfil==="empresa")l=l.concat(["#Preparar la constitución de tu empresa"]);else if(c==="nuevo")l=l.concat(["#Preparar el inicio de actividad","nuevo","jovenyo","paro","desempleado","hacienda"]);
- l=l.concat(["#Dónde resides o desarrollas la actividad","ccaa","provincia","municipio","amb","lleida","centre","ponent"]);
- if(c==="aut"||c==="sl"||c==="empresaotra")l=l.concat(["#Tu equipo y las contrataciones","plantilla","contratar","indefinido","joven","bcn","#Otras ayudas de actividad","transporte","emergenciasActividad"]);
+ if(c==="aut")l=l.concat(["#Tu situación como autónomo"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"],"aut"));
+ if(c==="sl")l=l.concat(["#Tu sociedad"],preguntasActivas(["sl24","hacienda","tamanoEmpresa"],"sl"));
+ if(c==="empresaotra")l=l.concat(["#Tu empresa o entidad"],preguntasActivas(["hacienda","tamanoEmpresa"],"empresaotra"));
+ if(c==="nuevo"&&A.perfil==="empresa")l=l.concat(["#Preparar la constitución de tu empresa"]);else if(c==="nuevo")l=l.concat(["#Preparar el inicio de actividad"],preguntasActivas(["nuevo","jovenyo","paro","desempleado","tarifa","hacienda","tamanoEmpresa"],"nuevo"));
+ l=l.concat(["#Dónde resides o desarrollas la actividad","ccaa","provincia","municipio"],preguntasActivas(["amb","lleida","centre","ponent"],c||"actividad"));
+ var equipo=preguntasActivas(["plantilla","contratar","indefinido","joven","bcn","empresaIT62","empresaTransparencia"],c||"actividad");
+ if(equipo.length)l=l.concat(["#Tu equipo y las contrataciones"],equipo);
  if(A.perfil==="autonomo"||A.perfil==="ambos"){
   l=l.concat(["#Dirección fiscal y residencia","direccionIgual"]);
   if(A.direccionIgual==="no")l=l.concat(["#Dónde resides","ccaaResidencia","provinciaResidencia","municipioResidencia"]);
@@ -770,6 +1017,7 @@ function mostrar(k){
  if(k==="familia"&&A.situacionPersonal!=="familia"&&A.situacionPersonal!=="violencia")return false;
  if(k==="familiaEvento"&&(A.situacionPersonal!=="familia"||A.familia!=="si"))return false;
  if(k==="nacimientoFecha"&&(A.situacionPersonal!=="familia"||A.familia!=="si"||["primer_hijo","otro_hijo"].indexOf(A.familiaEvento)<0))return false;
+ if(k==="nacimientoCotizacionMinima"&&Number(A.edad)<21)return false;
  if(k==="menores"&&(A.situacionPersonal!=="familia"||A.familia!=="si"||["otro_hijo","crianza"].indexOf(A.familiaEvento)<0))return false;
  if(["familiaComposicion","hijosTotal","hijosEdad","hijosDependencia","hijosDiscapacidad","progenitorDiscapacidad","partoMultiple","familiaNumerosa","familiaMonoparental","ingresosPorMiembro","menores14SinDni"].indexOf(k)>=0&&(A.situacionPersonal!=="familia"||A.familia!=="si"||!A.familiaEvento))return false;
  if(k==="familiaCategoria"&&A.familiaNumerosa!=="si")return false;
@@ -868,7 +1116,7 @@ function selMunicipioResidencia(){
 }
 function renderProfile(){
  var p=document.getElementById("profile");p.innerHTML="";
- if(A.situacionPersonal==="violencia"){var safeBox=el("div","notice");safeBox.textContent="Privacidad: las respuestas de esta ruta no se guardan en este dispositivo ni se envían a terceros. La salida rápida abre Google, pero no borra el historial del navegador.";var exit=el("a","btn alt","Salir rápidamente");exit.href="https://www.google.com/";exit.rel="noopener";exit.style.marginBottom="12px";p.appendChild(exit);p.appendChild(safeBox);}
+ if(A.situacionPersonal==="violencia"){var exit=el("a","btn alt","Salir rápidamente");exit.href="https://www.google.com/";exit.rel="noopener noreferrer";exit.style.marginBottom="12px";p.appendChild(exit);}
  secuencia().forEach(function(k){
   if(k[0]==="#"){p.appendChild(el("h3","gh",k.slice(1)));return}
   if(!mostrar(k))return;
@@ -1000,11 +1248,13 @@ function renderList(){
  var qAyuda=nrm(busquedaAyuda);
  var items=AIDS.filter(function(a){
   var k=estado(a).k;
+  if(k==="closed")return false;
   var pasaEstado=est==="Todas"||(est==="Cerradas"&&k==="closed")||(est==="Abiertas"&&(k==="open"||k==="perm"||k==="soon"))||(est==="Pendientes"&&k==="pending")||(est==="Por verificar"&&k==="verify");
-  var texto=nrm([a.titulo,a.organo,a.ambito,a.tipo,a.categoria,a.resumen,a.importe,(a.requisitos||[]).join(" ")].join(" "));
+  var texto=nrm([a.titulo,a.organo,a.ambito,a.tipo,a.categoria,a.resumen,a.finalidad,a.objeto,a.importe,Array.isArray(a.beneficiarios)?a.beneficiarios.join(" "):a.beneficiarios,(a.requisitos||[]).join(" ")].join(" "));
   var pasaTexto=!qAyuda||texto.indexOf(qAyuda)>=0;
+  var pasaChat=coincideConsultaChat(texto);
   var pasaCompat=!compatAyuda||evalAid(a).s===compatAyuda;
-  return aplicaPerfil(a)&&(tipo==="Todas"||a.tipo===tipo)&&pasaEstado&&pasaTexto&&
+  return aplicaPerfil(a)&&(tipo==="Todas"||a.tipo===tipo)&&pasaEstado&&pasaTexto&&pasaChat&&
    (!categoriaAyuda||a.categoria===categoriaAyuda)&&(!ambitoAyuda||a.ambito===ambitoAyuda)&&
    (!organoAyuda||a.organo===organoAyuda)&&pasaCompat;
  }).map(function(a){return{a:a,e:evalAid(a)}});
@@ -1018,12 +1268,32 @@ function renderList(){
  if(!items.length){l.appendChild(el("div","empty","No hay fichas con estos filtros."));return}
  var answered=!!A.perfil;
  if(!answered){var g=el("div","grid");items.forEach(function(it){g.appendChild(mkCard(it,"si",false))});l.appendChild(g);return}
- [["si","Te encajan","cumples los requisitos"],["mid","Pueden encajar","falta confirmar algo"],["no","Casi. Mira qué te falta.","mira qué necesitarías"]].forEach(function(gr){
-  var grp=items.filter(function(it){return it.e.s===gr[0]});
-  l.appendChild(el("h2","gh",gr[1]+" ("+grp.length+") <small>· "+gr[2]+"</small>"));
-  if(!grp.length){l.appendChild(el("div","empty","Ninguna en este grupo."));return}
-  var g=el("div","grid");grp.forEach(function(it){g.appendChild(mkCard(it,gr[0],true))});l.appendChild(g);
- });
+ var confirmadas=items.filter(function(it){return it.e.s==="si"});
+ var otras=items.filter(function(it){return it.e.s!=="si"});
+ var mostrarOtras=VER_OTRAS_AYUDAS||compatAyuda==="mid"||compatAyuda==="no";
+ if(confirmadas.length){
+  l.appendChild(el("h2","gh","Te encajan ("+confirmadas.length+") <small>· cumplen los requisitos comprobados</small>"));
+  var gsi=el("div","grid");confirmadas.forEach(function(it){gsi.appendChild(mkCard(it,"si",true))});l.appendChild(gsi);
+ }else{
+  l.appendChild(el("div","empty","Con estas respuestas todavía no podemos confirmar ninguna ayuda. No te mostraremos opciones dudosas como si tuvieras derecho a ellas."));
+ }
+ if(otras.length&&!mostrarOtras){
+  var rowO=el("div","row"),btnO=el("button","btn alt","Ver otras opciones ("+otras.length+") que requieren comprobaciones adicionales");
+  btnO.type="button";btnO.onclick=function(){VER_OTRAS_AYUDAS=true;renderList()};rowO.appendChild(btnO);l.appendChild(rowO);
+  return;
+ }
+ if(mostrarOtras){
+  [["mid","Otras opciones por confirmar","faltan requisitos o datos por comprobar"],["no","No encajan con tus respuestas","no cumplen uno o más requisitos comprobados"]].forEach(function(gr){
+   var grp=items.filter(function(it){return it.e.s===gr[0]});
+   if(!grp.length)return;
+   l.appendChild(el("h2","gh",gr[1]+" ("+grp.length+") <small>· "+gr[2]+"</small>"));
+   var gg=el("div","grid");grp.forEach(function(it){gg.appendChild(mkCard(it,gr[0],true))});l.appendChild(gg);
+  });
+  if(VER_OTRAS_AYUDAS&&compatAyuda===""){
+   var rowHide=el("div","row"),btnHide=el("button","btn alt","Ocultar otras opciones");
+   btnHide.type="button";btnHide.onclick=function(){VER_OTRAS_AYUDAS=false;renderList()};rowHide.appendChild(btnHide);l.appendChild(rowHide);
+  }
+ }
 }
 function perfilNov(){
  var c=camino(),aut=A.perfil==="autonomo"||A.perfil==="ambos"||c==="aut"||c==="nuevo",soc=A.perfil==="empresa"||c==="sl"||c==="empresaotra",misma=A.direccionIgual==="si";
@@ -1047,7 +1317,7 @@ function encajeNov(n,pf){
   }else if(!de){unk=true;why.push("comprueba el territorio")}
  }
  else if(amb==="Local"){
-  if(candidatosMunicipio.some(function(m){return textoLocal.indexOf(m)>=0})){
+  if(candidatosMunicipio.some(function(m){return textoLocal.indexOf(nrm(m))>=0})){
    // Una coincidencia con la residencia o con la actividad evita excluir por el territorio equivocado.
   }else if(ubicacionIndeterminada){
    if(candidatosMunicipio.length>=2)bad=true;
@@ -1061,10 +1331,101 @@ function encajeNov(n,pf){
  else {var coincide=(pf.aut&&c.aut)||(pf.soc&&c.soc)||(pf.particular&&c.persona);if(!coincide){if(pf.perfil==="particular"&&!c.persona)unk=true;else if(pf.aut||pf.soc)bad=true;else unk=true;why.push("comprueba los beneficiarios exactos")}}
  return{s:bad?"no":unk?"mid":"si",why:why};
 }
+var CHAT_CONCEPTOS={
+ autonom:{palabras:["autonom","autonomo","autonoma","autonomos","autonomas","cuenta propia","trabajador por cuenta propia","alta de autonom"]},
+ empresa:{palabras:["empresa","sociedad","pyme","pymes","negocio","comercio","microempresa","pequena empresa","mediana empresa","gran empresa"]},
+ contrat:{palabras:["contrat","contratacion","contratar","trabajador","trabajadora","emplead","crear empleo","nueva contratacion"]},
+ desempleo:{palabras:["desemple","paro","subsidio","prestacion contributiva","sin trabajo","perdi mi empleo","perder el empleo","despido","despedido","despedida","me despidieron","fin de contrato","sepe","buscar empleo","cese de actividad"]},
+ vivienda:{palabras:["vivienda","alquiler","arrendamiento","arrendat","casa","hipoteca","suministros","habitual","habitacion"]},
+ familia:{palabras:["familia","nacimiento","nacer","bebe","adopcion","hijo","hija","hijos","crianza","maternidad","paternidad","monoparental","familia numerosa"]},
+ discapacidad:{palabras:["discapacidad","incapacidad","dependencia","cuidador","cuidados","movilidad reducida"]},
+ estudio:{palabras:["estudio","estudios","beca","formacion","formacion profesional","universidad","matricula","estudiante","joven"]},
+ energia:{palabras:["energia","energet","placas solares","solar","eficiencia energetica","rehabilitacion energetica"]},
+ digital:{palabras:["digital","digitalizacion","informat","software","tecnologia","comercio electronico"]},
+ inversion:{palabras:["inversion","maquinaria","equipamiento","equipos","modernizacion","reforma","innovacion"]},
+ crear:{palabras:["crear","iniciar","emprender","emprendimiento","nuevo negocio","abrir","constitucion","puesta en marcha"]},
+ jubilacion:{palabras:["jubilacion","pension","cotizacion","cotizaciones","vida laboral","bases de cotizacion","retiro"]},
+ violencia:{palabras:["violencia","maltrato","agresion sexual","victima","proteccion"]},
+ fiscal:{palabras:["fiscal","impuesto","irpf","deduccion","tribut","hacienda"]},
+ internacional:{palabras:["union europea","europea","internacional","exportacion","exportar"]}
+};
+var CHAT_STOP=("para por con sin una uno unas unos el la los las de del al y o que necesito quiero busco tengo soy estoy mi me en sobre ayuda ayudas subvencion subvenciones puedo podria necesito saber si busco busca buscar persona personas soy somos").split(" ");
+function normalizarConsultaChat(t){return String(t||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function tokenizarConsultaChat(texto){
+ var limpio=normalizarConsultaChat(texto),vistos={},cubiertas={},tokens=[];
+ Object.keys(CHAT_CONCEPTOS).forEach(function(concepto){
+  CHAT_CONCEPTOS[concepto].palabras.forEach(function(p){
+   var frase=normalizarConsultaChat(p);
+   if(limpio.indexOf(frase)>=0){vistos[concepto]=true;frase.split(/\s+/).forEach(function(parte){cubiertas[parte]=true})}
+  });
+ });
+ limpio.split(/\s+/).forEach(function(p){
+  if(p.length>3&&CHAT_STOP.indexOf(p)<0&&!cubiertas[p]&&!vistos[p]){vistos[p]=true;tokens.push(p)}
+ });
+ return Object.keys(vistos).filter(function(k){return vistos[k]&&CHAT_CONCEPTOS[k]}).concat(tokens).slice(0,8);
+}
+function coincideConsultaChat(texto){
+ if(!chatTokens.length)return true;
+ var coincidencias=chatTokens.filter(function(concepto){
+  var grupo=CHAT_CONCEPTOS[concepto];
+  if(!grupo)return texto.indexOf(concepto)>=0;
+  return grupo.palabras.some(function(p){return texto.indexOf(normalizarConsultaChat(p))>=0});
+ }).length;
+ return coincidencias>=Math.max(1,Math.ceil(chatTokens.length*0.5));
+}
+function pintarSeguimientoChat(mensaje,opciones){
+ var c=document.getElementById("chat-followup");if(!c)return;c.innerHTML="";
+ if(mensaje)c.appendChild(txt("p",mensaje)).className="chat-feedback";
+ (opciones||[]).forEach(function(o){
+  var b=el("button","",o.label);b.type="button";b.onclick=o.onClick;c.appendChild(b);
+ });
+}
+function initChatFilter(){
+ var form=document.getElementById("chat-filter-form"),input=document.getElementById("chat-filter-input"),feedback=document.getElementById("chat-filter-feedback");
+ var reset=document.getElementById("chat-filter-reset");if(!form||!input||!feedback||!reset)return;
+ var consultaActual="",userQuery=document.getElementById("chat-user-query");
+ function abrirTest(){var panel=document.getElementById("test-panel");if(panel){panel.open=true;var summary=panel.querySelector("summary"),reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});if(summary)summary.focus({preventScroll:true})}}
+ function cerrarChat(){var panel=document.getElementById("subvenly-chat-panel"),launcher=document.getElementById("chat-launcher");if(panel)panel.hidden=true;if(launcher){launcher.setAttribute("aria-expanded","false");launcher.focus()}}
+ function buscar(texto){
+  consultaActual=String(texto||"").trim();if(userQuery){userQuery.textContent=consultaActual;userQuery.hidden=!consultaActual}chatTokens=tokenizarConsultaChat(consultaActual);
+  busquedaAyuda="";tipo="Todas";est="Todas";categoriaAyuda="";ambitoAyuda="";organoAyuda="";compatAyuda="";
+  renderFilters();renderList();
+  var total=document.querySelectorAll("#list .card").length;
+  if(!chatTokens.length){
+   feedback.textContent="Cuéntame un poco más: por ejemplo, si buscas apoyo para tu vivienda, tu familia, tu actividad o una contratación.";
+  }else if(total){
+   feedback.textContent="He filtrado el catálogo de Subvenly con los temas que mencionas. Hay "+total+" ficha(s) coincidentes. Puedes abrir las fichas para consultar requisitos, plazos y fuentes oficiales.";
+  }else{
+   feedback.textContent="No encuentro coincidencias claras en las fichas disponibles. Prueba con otras palabras o abre el test voluntario para afinar la búsqueda.";
+  }
+  var acciones=[];
+  if(chatTokens.length)acciones.push({label:"Ver resultados",onClick:function(){cerrarChat();var list=document.getElementById("list"),reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;list.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});list.focus({preventScroll:true})}});
+  acciones.push({label:"Hacer el test",onClick:function(){cerrarChat();abrirTest()}});
+  if(!A.perfil){
+   pintarSeguimientoChat("Puedes seguir explorando sin indicar tu perfil. Si quieres afinar la compatibilidad, puedes seleccionar una opción en el test.",acciones.concat([
+    {label:"Particular o familia",onClick:function(){A.perfil="particular";save();renderProfile();refrescar();cerrarChat();abrirTest()}},
+    {label:"Actividad económica o empresa",onClick:function(){A={};save();renderProfile();refrescar();cerrarChat();abrirTest()}}
+   ]));
+  }else{
+   pintarSeguimientoChat("He aplicado tu consulta al catálogo. Si falta territorio u otro dato, puedes completarlo voluntariamente en el test.",acciones);
+  }
+ }
+ form.addEventListener("submit",function(e){e.preventDefault();buscar(input.value);input.value=""});
+ reset.addEventListener("click",function(){input.value="";consultaActual="";chatTokens=[];busquedaAyuda="";if(userQuery){userQuery.textContent="";userQuery.hidden=true}pintarSeguimientoChat("");renderFilters();renderList();feedback.textContent="Consulta limpiada. Puedes volver a contarme qué necesitas."});
+ var panel=document.getElementById("subvenly-chat-panel"),launcher=document.getElementById("chat-launcher"),close=document.getElementById("chat-close");
+ function abrirChat(){panel.hidden=false;launcher.setAttribute("aria-expanded","true");input.focus()}
+ function cerrar(){cerrarChat();launcher.focus()}
+ window.subvenlyAbrirChat=abrirChat;
+ launcher.addEventListener("click",function(){if(panel.hidden)abrirChat();else cerrar()});
+ close.addEventListener("click",cerrar);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden)cerrar()});
+ var openIntro=document.getElementById("open-chat-from-intro");if(openIntro)openIntro.addEventListener("click",abrirChat);
+ var openTest=document.getElementById("open-test");if(openTest)openTest.addEventListener("click",abrirTest);
+}
 function renderFilters(){
  var tipos=["Todas"].concat(Array.from(new Set(AIDS.map(function(a){return a.tipo}).filter(Boolean))).sort());
  chips("filters",tipos,function(){return tipo},function(t){tipo=t});
- chips("estf",["Todas","Abiertas","Pendientes","Por verificar","Cerradas"],function(){return est},function(t){est=t});
+ chips("estf",["Todas","Abiertas","Pendientes","Por verificar"],function(){return est},function(t){est=t});
  var f=document.getElementById("advf");f.innerHTML="";
  var q=el("input","fld");q.type="search";q.placeholder="Buscar por nombre, organismo, objetivo o importe…";q.setAttribute("aria-label","Buscar ayudas");q.value=busquedaAyuda;
  q.oninput=function(){busquedaAyuda=q.value;renderList()};f.appendChild(q);
@@ -1077,18 +1438,18 @@ function renderFilters(){
  sel("Administración u organismo",organoAyuda,[["","Todos los organismos"]].concat(organos.map(function(x){return[x,x]})),function(v){organoAyuda=v});
  sel("Compatibilidad según el test",compatAyuda,[["","Todas las compatibilidades"],["si","Encaja"],["mid","Puede encajar / por verificar"],["no","No encaja"]],function(v){compatAyuda=v});
 }
-function mailBody(){var o=[],labels={si:"Sí",no:"No",nose:"No sé"};secuencia().forEach(function(k){if(k[0]==="#"||A[k]===undefined||A[k]===""||!mostrar(k))return;var v=Object.prototype.hasOwnProperty.call(labels,A[k])?labels[A[k]]:String(A[k]);o.push((QUESTIONS[k]||k)+" "+v)});return o.length?"\n\nMis respuestas del test:\n"+o.join("\n"):""}
+
 function renderSourceChanges(){
  var section=document.getElementById("source-changes"),list=document.getElementById("source-changes-list");if(!section||!list)return;list.innerHTML="";
- var vistos={};try{vistos=JSON.parse(LS.get("subvenly_fuentes_revisadas")||"{}")||{}}catch(e){}
+ var vistos=VISTOS_FUENTES;
  var ids=Object.keys(VF||{}).filter(function(id){var v=VF[id];if(!v||v.estado!=="cambio")return false;var c=(v.cambios||[]);var last=c.length?(c[c.length-1].despues_hash||c[c.length-1].fecha):(v.hash||v.comprobado||"");return vistos[id]!==last});
  section.hidden=!ids.length;if(!ids.length)return;
  ids.forEach(function(id){var v=VF[id],src=FUENTES.find(function(x){return x.id===id})||{},ch=(v.cambios||[]),last=ch.length?ch[ch.length-1]:null;
   var card=el("article","card"),h=txt("h3",src.nombre||id);card.appendChild(h);
   card.appendChild(txt("p","Posible cambio detectado · última comprobación: "+(v.comprobado||"fecha no indicada")+". Revisa las fechas, requisitos y bases antes de actualizar la ficha."));
-  if(last){card.appendChild(txt("p","Cambio detectado el "+(last.fecha||"fecha no indicada")));if(last.antes)card.appendChild(txt("p","Texto anterior: "+last.antes.slice(0,350)));if(last.despues)card.appendChild(txt("p","Texto actual: "+last.despues.slice(0,350)))}
+  if(last){card.appendChild(txt("p","Cambio detectado el "+(last.fecha||"fecha no indicada")))}
   var row=el("div","row"),link=el("a","btn alt","Abrir fuente oficial");link.href=v.url||src.url||"#";link.target="_blank";link.rel="noopener";row.appendChild(link);
-  var b=el("button","btn","Marcar revisado en este dispositivo");b.type="button";b.onclick=function(){vistos[id]=last?(last.despues_hash||last.fecha||""):(v.hash||v.comprobado||"");LS.set("subvenly_fuentes_revisadas",JSON.stringify(vistos));renderSourceChanges()};row.appendChild(b);card.appendChild(row);list.appendChild(card);
+  var b=el("button","btn","Marcar revisado");b.type="button";b.onclick=function(){vistos[id]=last?(last.despues_hash||last.fecha||""):(v.hash||v.comprobado||"");renderSourceChanges()};row.appendChild(b);card.appendChild(row);list.appendChild(card);
  });
 }
 
@@ -1104,8 +1465,12 @@ function renderSources(){
   var row=el("div","row"),link=el("a","btn alt","Abrir fuente");link.href=src.url;link.target="_blank";link.rel="noopener";row.appendChild(link);card.appendChild(row);list.appendChild(card);
  });
 }
+function cambiarSeccion(nombre){var ayudas=nombre==="ayudas",tabAyudas=document.getElementById("tab-ayudas"),tabLicitaciones=document.getElementById("tab-licitaciones");document.getElementById("view-ayudas").hidden=!ayudas;document.getElementById("view-licitaciones").hidden=ayudas;tabAyudas.setAttribute("aria-selected",String(ayudas));tabLicitaciones.setAttribute("aria-selected",String(!ayudas));tabAyudas.tabIndex=ayudas?0:-1;tabLicitaciones.tabIndex=ayudas?-1:0}
+var tabAyudas=document.getElementById("tab-ayudas"),tabLicitaciones=document.getElementById("tab-licitaciones");
+tabAyudas.onclick=function(){cambiarSeccion("ayudas")};tabLicitaciones.onclick=function(){cambiarSeccion("licitaciones")};
+[tabAyudas,tabLicitaciones].forEach(function(tab){tab.addEventListener("keydown",function(e){var destino=null;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){destino=tab===tabAyudas?tabLicitaciones:tabAyudas}else if(e.key==="Home"){destino=tabAyudas}else if(e.key==="End"){destino=tabLicitaciones}if(destino){e.preventDefault();destino.focus();destino.click()}})});
 function init(){
- [["perfil",renderProfile],["filtros",renderFilters],["fichas",renderList],["cabecera de novedades",buildNovTop],["novedades",renderNovedades],["cabecera de licitaciones",buildLicTop],["licitaciones",renderLic],["cambios en fuentes",renderSourceChanges],["fuentes",renderSources]].forEach(function(paso){
+ [["orientador",initChatFilter],["perfil",renderProfile],["filtros",renderFilters],["fichas",renderList],["cabecera de novedades",buildNovTop],["novedades",renderNovedades],["cabecera de licitaciones",buildLicTop],["licitaciones",renderLic],["cambios en fuentes",renderSourceChanges],["fuentes",renderSources]].forEach(function(paso){
   try{paso[1]()}catch(e){console.error("Subvenly: no se ha podido renderizar la sección '"+paso[0]+"'.",e)}
  });
 }
@@ -1121,3 +1486,4 @@ Promise.all([cargar("data/fichas.json",null),cargar("data/novedades.json",{items
 
 </body>
 </html>
+<!-- Revisión normativa Subvenly: 09/12/2026 · RDL31, RDL39, RDL42 e IT actualizada -->
