@@ -1,12 +1,12 @@
 {
- "fecha": "2026-12-11",
- "recibidas": 2548,
- "relevantes": 2059,
+ "fecha": "2026-12-12",
+ "recibidas": 2637,
+ "relevantes": 2016,
  "detalles_pedidos": 100,
  "detalle_funciona": true,
  "estado": "correcta",
- "retroceso_desde": "2026-10-22",
- "retroceso_hasta": "2026-10-28",
+ "retroceso_desde": "2026-10-15",
+ "retroceso_hasta": "2026-10-21",
  "error_retroceso": "",
  "claves_primer_elemento": [
   "codigoInvente",
@@ -21,15 +21,15 @@
   "numeroConvocatoria"
  ],
  "ejemplo": {
-  "id": 1149821,
+  "id": 1149836,
   "mrr": false,
-  "numeroConvocatoria": "948260",
-  "descripcion": "Subvención directa al Ayuntamiento de Banyoles por Real Decreto 614/2026, de 22 de julio, por el que se regula la concesión directa de subvenciones a entidades relacionadas con el patrimonio cultural y las bellas artes en el año 2026.",
+  "numeroConvocatoria": "948275",
+  "descripcion": "CONVOCATORIA Y BASES REGULADORAS DE BECAS PARA LA REALIZACIÓN DE ACTIVIDADES SOCIOEDUCATIVAS EN DÍAS NO LECTIVOS DE NAVIDAD, CURSO 2026-2027.",
   "descripcionLeng": null,
-  "fechaRecepcion": "2026-12-11",
-  "nivel1": "ESTADO",
-  "nivel2": "MINISTERIO DE CULTURA",
-  "nivel3": "DIRECCIÓN GENERAL DE PATRIMONIO CULTURAL Y BELLAS ARTES",
+  "fechaRecepcion": "2026-12-12",
+  "nivel1": "LOCAL",
+  "nivel2": "ARANJUEZ",
+  "nivel3": "AYUNTAMIENTO DE ARANJUEZ",
   "codigoInvente": null
  }
 }
